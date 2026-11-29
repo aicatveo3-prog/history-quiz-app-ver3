@@ -1,0 +1,22 @@
+{
+  "generatedAt": "2026-11-29T01:22:31.404225+00:00",
+  "totalExams": 21,
+  "totalQuestions": 1050,
+  "totalSharedPassages": 7,
+  "bySource": {
+    "pdf-text": 450,
+    "winrt-ocr": 600
+  },
+  "byType": {
+    "text-choices": 985,
+    "image-choices": 45,
+    "map-or-label-choices": 20,
+    "needs-review": 0
+  },
+  "hasVisualMaterialCount": 1015,
+  "emptyStemCount": 0,
+  "emptyStemIds": [],
+  "needsReviewCount": 0,
+  "needsReviewItems": [],
+  "sharedPassagesEmptyText": []
+}

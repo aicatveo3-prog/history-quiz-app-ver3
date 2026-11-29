@@ -1,0 +1,126 @@
+{
+  "generatedAt": "2026-11-29T06:32:43.265230+00:00",
+  "totalAtoms": 6307,
+  "countsByKind": {
+    "shared": 7,
+    "stimulus": 1050,
+    "choice": 4615,
+    "choice-symbol": 410,
+    "artifact": 225
+  },
+  "aiReviewedCount": 3688,
+  "changedFromStage1Count": 1225,
+  "atomsRoutedToDifferentThemeThanParentQuestion": 2798,
+  "atomsRoutedToDifferentEraThanParentQuestion": 1391,
+  "zeroCountThemes": [],
+  "eraTotals": [
+    {
+      "id": "01",
+      "name": "선사 · 고조선 · 여러 나라",
+      "count": 273,
+      "byKind": {
+        "stimulus": 46,
+        "choice": 206,
+        "artifact": 6,
+        "choice-symbol": 15
+      }
+    },
+    {
+      "id": "02",
+      "name": "삼국 시대 · 가야",
+      "count": 589,
+      "byKind": {
+        "stimulus": 80,
+        "choice": 410,
+        "artifact": 74,
+        "choice-symbol": 25
+      }
+    },
+    {
+      "id": "03",
+      "name": "남북국 시대 · 후삼국",
+      "count": 416,
+      "byKind": {
+        "stimulus": 81,
+        "choice": 289,
+        "artifact": 36,
+        "choice-symbol": 10
+      }
+    },
+    {
+      "id": "04",
+      "name": "고려 시대",
+      "count": 964,
+      "byKind": {
+        "stimulus": 166,
+        "choice": 649,
+        "choice-symbol": 95,
+        "artifact": 54
+      }
+    },
+    {
+      "id": "05",
+      "name": "조선 전기",
+      "count": 557,
+      "byKind": {
+        "stimulus": 88,
+        "choice": 446,
+        "choice-symbol": 15,
+        "artifact": 8
+      }
+    },
+    {
+      "id": "06",
+      "name": "조선 후기",
+      "count": 737,
+      "byKind": {
+        "stimulus": 111,
+        "choice": 540,
+        "choice-symbol": 40,
+        "artifact": 46
+      }
+    },
+    {
+      "id": "07",
+      "name": "개항기 · 대한제국",
+      "count": 966,
+      "byKind": {
+        "stimulus": 142,
+        "choice": 758,
+        "artifact": 1,
+        "choice-symbol": 65
+      }
+    },
+    {
+      "id": "08",
+      "name": "일제 강점기",
+      "count": 913,
+      "byKind": {
+        "stimulus": 162,
+        "choice": 726,
+        "choice-symbol": 25
+      }
+    },
+    {
+      "id": "09",
+      "name": "현대사",
+      "count": 747,
+      "byKind": {
+        "stimulus": 122,
+        "choice": 585,
+        "choice-symbol": 40
+      }
+    },
+    {
+      "id": "10",
+      "name": "시대 통합 · 지역사",
+      "count": 145,
+      "byKind": {
+        "stimulus": 52,
+        "choice": 6,
+        "choice-symbol": 80,
+        "shared": 7
+      }
+    }
+  ]
+}

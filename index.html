@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" id="meta-theme-color" content="#F5F7F3">
+  <meta name="description" content="한국사능력검정시험 심화 제61~81회(1,050문항) 기출문제를 한 문제씩 풀고 정답을 확인하는 한국사 학습 사이트">
+  <title>한국사 기출 학습 · 심화 61–81회</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23185B4C'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='serif' font-size='18' font-weight='700' fill='%23E0EFB1'%3E史%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&display=swap">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/app.css">
+  <link rel="stylesheet" href="styles/theory.css">
+  <script defer src="data/bundle/manifest.js"></script>
+  <script defer src="data/bundle/units.js"></script>
+  <script defer src="data/bundle/corpus-meta.js"></script>
+  <script defer src="data/bundle/theory.js"></script>
+  <script defer src="data/bundle/artifacts.js"></script>
+  <script defer src="js/theory.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+  <div id="app" class="app-shell">
+    <div class="boot-loading" role="status" aria-live="polite">기출 데이터를 불러오는 중…</div>
+  </div>
+
+  <!-- Full-resolution Image Lightbox -->
+  <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox-bar">
+      <span id="lightbox-caption" class="lightbox-caption"></span>
+      <button type="button" class="icon-btn" id="lightbox-close" aria-label="확대 창 닫기">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        <span>닫기</span>
+      </button>
+    </div>
+    <div class="lightbox-stage">
+      <img id="lightbox-img" alt="확대된 기출문제 이미지">
+    </div>
+  </dialog>
+
+  <!-- Backup / Restore Modal -->
+  <dialog id="backup-dialog" class="modal-dialog" aria-labelledby="backup-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="backup-title">학습 기록 백업 및 복원</h2>
+        <button type="button" class="icon-btn icon-only" id="backup-close" aria-label="백업 창 닫기">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="modal-desc">
+        모든 풀이 진도, 오답, 북마크, 개인 메모는 이 브라우저에 자동 저장됩니다.
+        다른 기기나 브라우저로 옮길 때 JSON 파일로 내보내거나 가져오세요.
+      </p>
+      <div class="modal-actions-col">
+        <button type="button" class="btn btn-primary" id="btn-export-json">학습 기록 JSON 내보내기</button>
+        <label class="btn btn-secondary file-label" for="input-import-json">
+          학습 기록 JSON 가져오기
+          <input type="file" id="input-import-json" accept="application/json,.json" class="sr-only">
+        </label>
+        <hr class="modal-divider">
+        <button type="button" class="btn btn-danger-ghost" id="btn-reset-all">전체 학습 기록 초기화</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Confirmation Modal -->
+  <dialog id="confirm-dialog" class="modal-dialog" aria-labelledby="confirm-title">
+    <div class="modal-card">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-message" class="modal-desc"></p>
+      <div class="modal-actions-row">
+        <button type="button" class="btn btn-secondary" id="confirm-cancel">취소</button>
+        <button type="button" class="btn btn-primary" id="confirm-ok">확인</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>기출문제를 풀려면 브라우저에서 JavaScript를 활성화해 주세요.</noscript>
+</body>
+</html>

@@ -1,0 +1,2130 @@
+{
+  "id": 67,
+  "title": "제67회 한국사능력검정시험 심화",
+  "shortTitle": "제67회 심화",
+  "extractionMode": "winrt-ocr",
+  "totalQuestions": 50,
+  "sharedPassages": [
+    {
+      "id": "shared_47_48",
+      "questions": [
+        47,
+        48
+      ],
+      "page": 12,
+      "column": "L",
+      "image": "assets/67/shared_47_48.webp",
+      "text": "[47 ~ 48] 다음 자료를 읽고 물음에 답하시오.\n(가) 만적 등 6명이 북산에서 나무하다가 공사 노비를 불러 모아\n모의하기를, “국가에서 경인년 • 계사년 이후로 높은 벼슬이 천한\n노비에게서 많이 나왔으니, 장수와 재상이 어찌 종자가 있으라.\n• 그 주인을 죽이고 노비 문서를 불태워 삼한에서 천인을\n없애면 모두 공경 장상이 될 수 있을 것이다. '과고 하였다.\n(나) 왕 7년, 노비를 안검하여 그 시비를 분별하도록 명하자, 노비로\n주인을 배반한 자가 매우 많아지고 윗사람을 능멸하는 풍조가 크게\n행해졌다. 사람들이 모두 탄식하고 원망하였다. 대목왕후가 이를\n간절히 간언하였으나 왕은 받아들이지 않았다.\n(다) 1. 문벌, 양반과 상인들의 등급을 없애고 귀천에 관계없이 인재를\n선발하여 등용한다.\n1. 괴부가 재가하는 것은 귀천을 막론하고 자신의 의사대로 하게\n한다.\n1. 공노비와 사노비에 관한 법을 일체 혁파하고 사람을 사고파는\n일을 금지한다.\n(라) “임금이 백성을 대할 때는 귀천이 없고 내외 없이 고루 균등하게\n적자(赤子)로 여겨야 하는데, 노(奴)와 비(婢)라고 하여 구분히는\n것이 어찌 똑같이 동포로 여기는 뜻이겠는가. 내노비 36,974명과\n시노비 29,093명을 모두 양민으로 삼도록 하라 그리고 승정원으로\n하여금 노비 문서를 거두어 돈회문 밖에서 불태우도록 하라.\""
+    }
+  ],
+  "questions": [
+    {
+      "id": "67-01",
+      "examId": 67,
+      "number": 1,
+      "points": 1,
+      "answer": 4,
+      "acceptedAnswers": [
+        4
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q01.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "(가) 시대의 생활 모습으로 옳은 것은?",
+      "stimulus": "계급이 출현한 시대의 생활상을 엿볼 수 있는 환호, 고인돌,\n민무늬 토기 등이 울주 검단리 유적에서 발굴되었습니다. 특히 마을의 방어\n시설로 보이는 환호는 우리나라의 (가) 시대 유적에서 처음 확인된\n것O크 둘레가 약 300미터에 달합니다.",
+      "choices": [
+        {
+          "index": 1,
+          "text": "철제 무기로 정복 활동을 벌였다."
+        },
+        {
+          "index": 2,
+          "text": "주로 동굴이나 막집에서 거주하였다."
+        },
+        {
+          "index": 3,
+          "text": "소를 이용한 깊이갈이가 일반화되었다."
+        },
+        {
+          "index": 4,
+          "text": "비파형 동검과 청동 거울 등을 제작하였다."
+        },
+        {
+          "index": 5,
+          "text": "빗살무늬 토기에 음식을 저장하기 시작하였다."
+        }
+      ]
+    },
+    {
+      "id": "67-02",
+      "examId": 67,
+      "number": 2,
+      "points": 2,
+      "answer": 4,
+      "acceptedAnswers": [
+        4
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q02.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "(가)~(라)에 들어갈 내용으로 옳은 것을 〈보기〉에서 고른 것은?",
+      "stimulus": "〈여러 나라의 제전 행사〉\n나라 내용\n부여 (개\n고구려 (나)\n동예 (다)\n상하 (라)\n〈보기〉\n기 (가) _ 무천이라는 제천 행사에서 밤낮으로 음주가무를즐겼다.\nL. (나) -10월에 지내는 제천 행시는 국중대회로 동맹이라 하였다.\n드 (다) _ 영고라는 제천 행시를 열고 죄수를 풀어주기도 하였다.\n근. (라) - 씨뿌리기가 끝난 5월과농시를 마친 10월에 제시를 지냈다.\n(0 기, L 기 亡 ㉭ 亡 (0 L, 근 ㉭ 근",
+      "choices": [
+        {
+          "index": 1,
+          "text": "ㄱ, ㄴ"
+        },
+        {
+          "index": 2,
+          "text": "ㄱ, ㄷ"
+        },
+        {
+          "index": 3,
+          "text": "ㄴ, ㄷ"
+        },
+        {
+          "index": 4,
+          "text": "ㄴ, ㄹ"
+        },
+        {
+          "index": 5,
+          "text": "ㄷ, ㄹ"
+        }
+      ],
+      "choicesVerified": true
+    },
+    {
+      "id": "67-03",
+      "examId": 67,
+      "number": 3,
+      "points": 1,
+      "answer": 1,
+      "acceptedAnswers": [
+        1
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q03.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "다음 자료에 해당하는 왕에 대한 설명으로 옳은 것은?",
+      "stimulus": "100%| ㉭ 100%| ㉧ 100%|\n백제 제26대 왕 명농, 웅진에서 사비로 구천(관산성 부권에서\n지혜와 식견이 뛰어나고 도읍을 옮기고 신라의 복병에게\n결단력이 있었다. 백제의 중흥을 꾀했다 . 목숨을 잃었다.\n1/3 2/3 3/3",
+      "choices": [
+        {
+          "index": 1,
+          "text": "국호를 남부여로 개칭하였다."
+        },
+        {
+          "index": 2,
+          "text": "(기 금마저에 미륵시를 창건하였다."
+        },
+        {
+          "index": 3,
+          "text": "고흥에게 서기를 편찬하게 하였다."
+        },
+        {
+          "index": 4,
+          "text": "윤충을 보내 대야성을 함락하였다."
+        },
+        {
+          "index": 5,
+          "text": "동진에서 온 마라난타를 통해 불교를 수용하였다."
+        }
+      ]
+    },
+    {
+      "id": "67-04",
+      "examId": 67,
+      "number": 4,
+      "points": 3,
+      "answer": 4,
+      "acceptedAnswers": [
+        4
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q04.webp",
+      "source": "winrt-ocr",
+      "questionType": "image-choices",
+      "hasVisualMaterial": true,
+      "stem": "(가)에 해당하는 문화유산으로 옳은 것은?",
+      "stimulus": "국보로 지정된 현존하는 신라 탑 중에 가장 오래된 것으로\n평가받습니다. 이 탑은 돌을 벽돌 모양으로 다듬어 쌓았다는 특징이 있으며,\n선덕여왕 3년에 건립된 것으로 추정됩니다.\n〈가람 배치도〉\n금동약사\n여래입상\n당간지주",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 경주 불국사 삼층석탑(석가탑)",
+          "isImage": true,
+          "artifactLabel": "경주 불국사 삼층석탑(석가탑)",
+          "era": "통일 신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 부여 정림사지 오층석탑",
+          "isImage": true,
+          "artifactLabel": "부여 정림사지 오층석탑",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 발해 영광탑",
+          "isImage": true,
+          "artifactLabel": "발해 영광탑",
+          "era": "발해",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 경주 분황사 모전석탑",
+          "isImage": true,
+          "artifactLabel": "경주 분황사 모전석탑",
+          "era": "신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 익산 미륵사지 석탑",
+          "isImage": true,
+          "artifactLabel": "익산 미륵사지 석탑",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ],
+      "choicesVerified": true
+    },
+    {
+      "id": "67-05",
+      "examId": 67,
+      "number": 5,
+      "points": 3,
+      "answer": 2,
+      "acceptedAnswers": [
+        2
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q05.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "(가)에 들어갈 내용으로 가장 적절한 것은?",
+      "stimulus": "1 한국사 동영상 제작 계획안\n삼국이 하나 되다\n0학년 0반 0모둠\n제작 의도\n삼국 통일 과정을 사건의 발생 순서대로 구성하여 그 의의와\n한계를 살펴본다.\n㈄ 장면별 구성 내용\n#1. 김춘추가 당과의 군사 동맹을 성사시기다\n#2. 백제의 결사대 5천 명이 황산벌에서 패하다\n#3. 연개소문이 죽고 내분이 일어나다\n#5. 신라 수군이 기벌포에서 승리하다",
+      "choices": [
+        {
+          "index": 1,
+          "text": "흑치상지가 당의 유인궤에게 항복하다"
+        },
+        {
+          "index": 2,
+          "text": "문무왕이 안승을 보덕국왕으로 책봉하다"
+        },
+        {
+          "index": 3,
+          "text": "을지문덕이 살수에서 수의 군대를 물리치다"
+        },
+        {
+          "index": 4,
+          "text": "부여풍이 백강에서 왜군과 함/게 당군에 맞서 싸우다"
+        },
+        {
+          "index": 5,
+          "text": "개로왕이 북위에 사신을 보내 고구려 공격을 요청하다"
+        }
+      ]
+    },
+    {
+      "id": "67-06",
+      "examId": 67,
+      "number": 6,
+      "points": 2,
+      "answer": 5,
+      "acceptedAnswers": [
+        5
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q06.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "밑줄 그은 '이 승려'에 대한 설명으로 옳은 것은?",
+      "stimulus": "POST CARD\nOO에게\n나는 지금 영수 부석사에 다 。最역. 이끗은 탕에\n가서 호胷13수딉 굥무굴t 승려가 세웊 질리약.\n선모7수고十 무ß:q으균 그가 선모 당사리 도웊딉 받악 4\nKF살으균 견맇맺다는 더됩릴 수 。心1역.\n보내는 사람\n그리고 무량수전 u쇄흼2,』기뚱에 기대에 일리\n퓽경딉 보니, 너다 3t7비 다시 다보고 싶다는\n생자의 딉뛌역. 그렆 쉽。』게. 0t%. 卜느 사근卜",
+      "choices": [
+        {
+          "index": 1,
+          "text": "황룡사 구층 목탑의 건립을 건의하였다."
+        },
+        {
+          "index": 2,
+          "text": "무이1기를 지어 불교 대중화에 노력하였다."
+        },
+        {
+          "index": 3,
+          "text": "유식의 교의를 담은 해심밀경소를 저술하였다."
+        },
+        {
+          "index": 4,
+          "text": "승려들의 전기를 정리한 해동고승전을 편찬하였다."
+        },
+        {
+          "index": 5,
+          "text": "현세의 고난에서 구제받고자 하는 관음 신앙을 강조하였다."
+        }
+      ]
+    },
+    {
+      "id": "67-07",
+      "examId": 67,
+      "number": 7,
+      "points": 2,
+      "answer": 2,
+      "acceptedAnswers": [
+        2
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q07.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "(가) 왕의 업적으로 옳은 것은?",
+      "stimulus": "대왕암이 내려다 보이는 이곳은 경주 이견대입니다. 선왕을 기리며\n감은사를 완공한 이곳에서 용을 만나는 신묘한 일을 겪었고,\n이를 통해 검은 옥대와 만파식적의 재료가 된 대나무를 얻었다고 합니다.\n: ;:화뗜y目띨쪄수麟}&f한력까좋ä및- 그” i특?.&«xㆍ흐=繼7\n및••?별晷돈;까화츻누",
+      "choices": [
+        {
+          "index": 1,
+          "text": "향가 모음집인 삼대목을 편찬하였다."
+        },
+        {
+          "index": 2,
+          "text": "관료전을 지급하고 녹 을 폐지하였다."
+        },
+        {
+          "index": 3,
+          "text": "인사를 담당히는 위화부를 창설하였다."
+        },
+        {
+          "index": 4,
+          "text": "건원이라는 독자적인 연호를 사용하였다."
+        },
+        {
+          "index": 5,
+          "text": "시장을 감독하기 위해 동시전을 설치하였다."
+        }
+      ]
+    },
+    {
+      "id": "67-08",
+      "examId": 67,
+      "number": 8,
+      "points": 2,
+      "answer": 4,
+      "acceptedAnswers": [
+        4
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q08.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": false,
+      "stem": "다음 상황 이후에 전개된 사실로 옳은 것은?",
+      "stimulus": "이찬 김지정이 반역하여 무리를 모아 궁궐을 에워싸고 침범하였다.\n여름 4월에 상대등 김양상이 이찬 경신과 함/게 군사를 일으켜 김지정\n등을 죽였으나, 왕과 왕비는 반관군에게 살해되었다. 양상 등이 왕의\n시호를 해공왕이라 하였다.\n- 『삼국사기』 -",
+      "choices": [
+        {
+          "index": 1,
+          "text": "김흠돌이 반란을 도모하였다."
+        },
+        {
+          "index": 2,
+          "text": "이사부가 우산국을 복속하였다."
+        },
+        {
+          "index": 3,
+          "text": "김대성이 불국사 조성을 주도하였다."
+        },
+        {
+          "index": 4,
+          "text": "장보고가 왕위 쟁탈전에 가담하였다."
+        },
+        {
+          "index": 5,
+          "text": "거칠부가 왕명에 의해 국시를 편찬하였다."
+        }
+      ]
+    },
+    {
+      "id": "67-09",
+      "examId": 67,
+      "number": 9,
+      "points": 2,
+      "answer": 1,
+      "acceptedAnswers": [
+        1
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q09.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "(가) 국가에 대한 설명으로 옳은 것은?",
+      "stimulus": "이 글은 양태사가 지은 ‘밤에 다듬이 소리를 듣고’라는 한시로, 정효 공주 묘지(墓誌) 등과 함께 (가) 의 한문학 수준을 보여주는 대표적인 사례입니다. 이 시에는 문왕 때 일본에 사신으로 파견된 그가 다듬이 소리를 듣고 고국을 그리워하는 마음이 잘 표현되어 있습니다.\n서리 기운 가득한 하늘에 달빛 비치니 은하수도 밝은데\n나그네 돌아갈 일 생각하니 감회가 새롭네\n홀로 앉아 지새는 긴긴 밤 근심에 젖어 마음 아픈데\n홀연히 들리누나 이웃집 아낙네 다듬이질 소리\n바람결에 그 소리 끊기는 듯 이어지는 듯\n밤 깊어 별빛 기우는데 잠시도 쉬지 않네\n나라 떠나온 뒤로 아무 소리 듣지 못하더니\n이제 타향에서 고향 소리 듣는구나\n⋮",
+      "choices": [
+        {
+          "index": 1,
+          "text": "교육 기관으로 주자감을 설립하였다."
+        },
+        {
+          "index": 2,
+          "text": "?기 골품제라는 엄격한 신분제를 마련하였다."
+        },
+        {
+          "index": 3,
+          "text": "정사암에 모여 국가 중대시를 논의하였다."
+        },
+        {
+          "index": 4,
+          "text": "관리 선발을 위해 독서삼품괴를 시행하였다."
+        },
+        {
+          "index": 5,
+          "text": "청연각과 보문각을 설치하여 학문 연구를 장려하였다."
+        }
+      ]
+    },
+    {
+      "id": "67-10",
+      "examId": 67,
+      "number": 10,
+      "points": 3,
+      "answer": 4,
+      "acceptedAnswers": [
+        4
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q10.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": false,
+      "stem": "다음 상황 이후에 있었던 사실로 옳은 것은?",
+      "stimulus": "파진찬 신덕, 영순등이 신검에게 견훤을 금산사에 유폐하고 사람을\n보내 금강을 죽이도록 권하였다. 신검이 대왕을 자칭하고 국내에\n대사면령을 내렸다. 교서에서 이르기를, “ •••••• 왕위를 어리석은\n아이에게 줄 뻔하였다. 다행스러운 것은 상제께서 진정한 미험을\n내리시니 군자들이 허물을 고쳤고 맏아들인 나에게 명하여 이\n한 나라를 다스리게 하셨다는 점이다. •••••• ”라고 하였다.",
+      "choices": [
+        {
+          "index": 1,
+          "text": "궁예가 광평성을 설치하였다."
+        },
+        {
+          "index": 2,
+          "text": "장문휴가 당의 등주를 공격하였다."
+        },
+        {
+          "index": 3,
+          "text": "(기 신승겸이 공산 전투에서 전사하였다."
+        },
+        {
+          "index": 4,
+          "text": "왕건이 일리천 전투에서 승리하였다."
+        },
+        {
+          "index": 5,
+          "text": "김헌창이 웅천주에서 반란을 일으켰다."
+        }
+      ]
+    },
+    {
+      "id": "67-11",
+      "examId": 67,
+      "number": 11,
+      "points": 1,
+      "answer": 1,
+      "acceptedAnswers": [
+        1
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q11.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": false,
+      "stem": "(가) 왕이 추진한 정책으로 옳은 것은?",
+      "stimulus": "한국사 묻고 답하기 조회 수: 123\n고려 시대 연호에 대하여 질문합니다.\n&렴 고려는 중국의 연호를 주로 사용한 것으로 알고 있는데,\n중국과 다른 연호를 쓴 사례가 있나요?\n니 태조가 고려를 건국한 후 천수라는 연호를 사용했습니다.\n왕권을 강화하기 위해 광덕, 준풍이라는\n연호를 제정하고, 개경을 황도라 칭하기도 하였습니다.",
+      "choices": [
+        {
+          "index": 1,
+          "text": "과거제를 도입하였다."
+        },
+        {
+          "index": 2,
+          "text": "흑장을 처음 설지하였다."
+        },
+        {
+          "index": 3,
+          "text": "전시과 제도를 시행하였다."
+        },
+        {
+          "index": 4,
+          "text": "삼국사기 편찬을 명령하였다."
+        },
+        {
+          "index": 5,
+          "text": "12목에 지방관을 파견하였다."
+        }
+      ]
+    },
+    {
+      "id": "67-12",
+      "examId": 67,
+      "number": 12,
+      "points": 3,
+      "answer": 2,
+      "acceptedAnswers": [
+        2
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q12.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "(가) 왕의 재위 기간에 있었던 사실로 옳은 것은?",
+      "stimulus": "〈역사 연극 시나리오 구상〉\n제목: 험난한 피란길\n0학년 0반 0모듬\n장면1: 강조의 정변을 구실로 침입한 거란군이 서경까지\n이르자 강감찬이 왕에게 남쪽으로 피란할 것을 권유\n한다.\n장면2: 왕이 개경을 떠나 전라도 삼례에 이르는 동안 호위군이\n도망가는 등의 어려움을 겪는다.\n장면3: 나주에 도착한 왕은 강화가 성립되어 거란군이 물러\n간다는 소식을 듣고 안도한다.",
+      "choices": [
+        {
+          "index": 1,
+          "text": "만부교 사건이 일어났다."
+        },
+        {
+          "index": 2,
+          "text": "(기 초조대장경 조판이 시작되었다."
+        },
+        {
+          "index": 3,
+          "text": "사신 저고여가 귀국 길에 피살되었다."
+        },
+        {
+          "index": 4,
+          "text": "공주 명학소에서 망이 • 망소이가 봉기하였다."
+        },
+        {
+          "index": 5,
+          "text": "신돈을 중심으로 전민변정 사업이 추진되었다."
+        }
+      ]
+    },
+    {
+      "id": "67-13",
+      "examId": 67,
+      "number": 13,
+      "points": 2,
+      "answer": 2,
+      "acceptedAnswers": [
+        2
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q13.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "(가) 인물의 활동으로 옳은 것은?",
+      "stimulus": "이것은 이의민을 제거하고 정권을 장악한 묘지명\n탁본입니다. 여기에는 그가 명종의 퇴위와 신종의 즉위에 관여한 사실\n등이 기록되어 있습니다.",
+      "choices": [
+        {
+          "index": 1,
+          "text": "인사 행정을 담당하던 정방을 폐지하였다."
+        },
+        {
+          "index": 2,
+          "text": "교정도감을 두어 국가의 중요한 사무를 처리하였다."
+        },
+        {
+          "index": 3,
+          "text": "삼별초를 이끌고 진도로 이동하여 대몽 항쟁을 펼쳤다."
+        },
+        {
+          "index": 4,
+          "text": "화약과 화포 제작을 위한 회통도감 설치를 건의하였다."
+        },
+        {
+          "index": 5,
+          "text": "후세의 정책 방향을 제시하기 위해 흔요 10조를 남겼다."
+        }
+      ]
+    },
+    {
+      "id": "67-14",
+      "examId": 67,
+      "number": 14,
+      "points": 2,
+      "answer": 4,
+      "acceptedAnswers": [
+        4
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q14.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": false,
+      "stem": "(가), (나) 사이의 시기에 있었던 사실로 옳은 것은?",
+      "stimulus": "(가) 윤관이 포로 346구와 말 96필, 소 300여 마리를 바쳤다. 의주와\n통태진쳔경융진에 성을 쌓고, 함주죎주긍주낄주뾱주,\n공험진과 함께 북계 얘이라 하였다.\n(나) 그해 12월 16일에 처인부굑의 작은 성에서 적과 씨우던 중 회살로\n적의 괴수인 살리티를 쏘아 죽였습니다. 사로잡은 지들이 문땄으며\n나머지 무리는 무너져 흩어졌습니다.",
+      "choices": [
+        {
+          "index": 1,
+          "text": "외침에 대비하여 광군을 조직하였다."
+        },
+        {
+          "index": 2,
+          "text": "서희의 활약으로 강동 6주를 획득하였다."
+        },
+        {
+          "index": 3,
+          "text": "이제현이 만권당에서 유학자들과 교유하였다."
+        },
+        {
+          "index": 4,
+          "text": "묘청 등이 칭제 건원과 금 정벌을 주장하였다."
+        },
+        {
+          "index": 5,
+          "text": "압록강에서 도련포까지 천리장성을 축조하였다."
+        }
+      ]
+    },
+    {
+      "id": "67-15",
+      "examId": 67,
+      "number": 15,
+      "points": 2,
+      "answer": 2,
+      "acceptedAnswers": [
+        2
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q15.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "다음 자료를 활용한 탐구 활동으로 가장 적절한 것은?",
+      "stimulus": "시중 김방경과 대장군 인공수를 [상국(上國)에] 파견하여 표는\n올렸다. “우리나라는 근래 역적을 소탕하는 대군에 군량을 공급하는\n일로 이미 해마다 백성에게서 양식을 거두어들였습니다. 게다가\n일본 정벌에 필요한 전함을 건조하는 데 장정들이 모두 징발\n되었고 노약자들만 겨우 밭 갈고 씨 뿌리는 일을 하고 있습니다.\"",
+      "choices": [
+        {
+          "index": 1,
+          "text": "삼전도비가 건립된 계기를 찾아본다."
+        },
+        {
+          "index": 2,
+          "text": "정동행성이 설치되는 배경을 살펴본다."
+        },
+        {
+          "index": 3,
+          "text": "사심관 제도가 시행된 원인을 조사한다."
+        },
+        {
+          "index": 4,
+          "text": "조위총의 난이 전개되는 과정을 알아본다."
+        },
+        {
+          "index": 5,
+          "text": "권수정혜결사문이 작성된 목적을 파악한다."
+        }
+      ]
+    },
+    {
+      "id": "67-16",
+      "examId": 67,
+      "number": 16,
+      "points": 2,
+      "answer": 3,
+      "acceptedAnswers": [
+        3
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q16.webp",
+      "source": "winrt-ocr",
+      "questionType": "image-choices",
+      "hasVisualMaterial": true,
+      "stem": "밑줄 그은 '불상에 해당하는 문화유산으로 옳은 것은?",
+      "stimulus": "이것은 이색의 목은집에 실린 시의 일부입니다. 그는 관측사에서 열린\n법회에 참여하고 그곳에서 보았던 불상을 떠올리며 이 시를 지었습니다.\n한산의 동쪽으로 백여 리쯤 되는 곳에\n은진현이라 그 안에 관족사*가 있다네\n여기엔 크나큰 석상 미륵존이 있으니\n내 나간다 나간다며 땅속에서 솟。갔다네\n*관족사: 현재의 관흑사",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 파주 용미리 마애이불입상",
+          "isImage": true,
+          "artifactLabel": "파주 용미리 마애이불입상",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 경산 팔공산 관봉 석조여래좌상(갓바위)",
+          "isImage": true,
+          "artifactLabel": "경산 팔공산 관봉 석조여래좌상(갓바위)",
+          "era": "통일 신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 논산 관촉사 석조 미륵보살 입상(은진미륵)",
+          "isImage": true,
+          "artifactLabel": "논산 관촉사 석조 미륵보살 입상(은진미륵)",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 서산 용현리 마애여래삼존상",
+          "isImage": true,
+          "artifactLabel": "서산 용현리 마애여래삼존상",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 안동 이천동 마애여래입상",
+          "isImage": true,
+          "artifactLabel": "안동 이천동 마애여래입상",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ],
+      "choicesVerified": true
+    },
+    {
+      "id": "67-17",
+      "examId": 67,
+      "number": 17,
+      "points": 2,
+      "answer": 4,
+      "acceptedAnswers": [
+        4
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q17.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "(가) 교육 기관에 대한 설명으로 옳은 것은?",
+      "stimulus": "닙학 자격 공고\n1. 국자학생은 문 • 무관 3품 이상인 자의 이들과 손자 및\n훈관 2품으로 현공 이상을 지닌 자의 아들, 이울러\n경관 4품으로 3품 이상의 훈봉을 지닌 자의 이들로\n한다.\n2. 태학생은 문斝관 5품 이상인 자의 아들과 손자,\n정 •종 3품관의 증손자 및 훈관 3품 이상의 봉작이\n있는 자의 이들로 한다.\n3. 시문학생은 흔관 3품 이상으로서 봉작이 없는 자의\n아들, 4품으로서 봉작이 있는 자 및 문 무관 7품\n이상인 자의 이들로 한다.",
+      "choices": [
+        {
+          "index": 1,
+          "text": "문헌공도로 불리기도 하였다."
+        },
+        {
+          "index": 2,
+          "text": "중앙에서 교수나 훈도가 파견되었다."
+        },
+        {
+          "index": 3,
+          "text": "전국의 부뾱군• 현에 하나씩 설치되었다."
+        },
+        {
+          "index": 4,
+          "text": "장학 기금 마련을 위해 양현고가 설립되었다."
+        },
+        {
+          "index": 5,
+          "text": "사가독서제를 시행하여 학문에 전념하게 하였다."
+        }
+      ]
+    },
+    {
+      "id": "67-18",
+      "examId": 67,
+      "number": 18,
+      "points": 2,
+      "answer": 1,
+      "acceptedAnswers": [
+        1
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q18.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "㉠~㉣ 기구에 대한 설명으로 옳은 것을 〈보기〉에서 고른 것은?",
+      "stimulus": "기은2\nP 역사 돋보기 왕실과의 혼인을 통한 이자겸의 출세\n음서로 관직에 진출한 이자겸은 1108년 둘째 딸이 예종의\n비가 되면서 삐른 속도로 출세하였다.\n1109년 ㉠추밀원(중추원) 부사, 1111년 ㉡어사대의 대부가\n된다. 1113년에는 ㉢상서성의 죄복야에 임명되었고, 1118년\n재신으로서 핀이부시를 맡았으며, 1122년 ㉣중서문하성 중서령에\n오른다.\n〈보기〉\n기. ㉠ -군사 기밀과 왕명 출납을 담당하였다.\nL. ㉡_소속 관원이 당사와 함/게 서경권을 행사하였다.\n㉢-화폐 • 곡식의 출납과 회계를 담당하였다.\n근. ㉣_ 원 간섭기에 도평의사사로 개편되었다.\n(0 기, L 기 亡 ㉭ 亡 (0 L, 근 ㉭ 근",
+      "choices": [
+        {
+          "index": 1,
+          "text": "ㄱ, ㄴ"
+        },
+        {
+          "index": 2,
+          "text": "ㄱ, ㄷ"
+        },
+        {
+          "index": 3,
+          "text": "ㄴ, ㄷ"
+        },
+        {
+          "index": 4,
+          "text": "ㄴ, ㄹ"
+        },
+        {
+          "index": 5,
+          "text": "ㄷ, ㄹ"
+        }
+      ],
+      "choicesVerified": true
+    },
+    {
+      "id": "67-19",
+      "examId": 67,
+      "number": 19,
+      "points": 2,
+      "answer": 3,
+      "acceptedAnswers": [
+        3
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q19.webp",
+      "source": "winrt-ocr",
+      "questionType": "map-or-label-choices",
+      "hasVisualMaterial": true,
+      "stem": "다음 상황이 나타난 시기를 연표에서 옳게 고른 것은?",
+      "stimulus": "명 황제가 말하기를, “철령을 따라 이어진 북쪽과 -동쪽과 서쪽은\n원래 개원로(開元路)*가 관할하던 군민(軍民)이 속하던 곳이니, 한인 •\n여진인 • 달달인 • 고려인을 그대로 요동에 소속시켜라.\"라고 하였다.\n•• 왕은 최영과 함/게 요동을 공격하기로 계책을 결정하였으나,\n감히 드러내어 말하지 못하고 사냥 간다는 핑계를 대고 서쪽으로\n해주에 행자하였다.\n*개원로(開元路): 원이 설치한 행정 구역\n(가) (나) (다) (라) (마)\n1351 1359 1380 1391 1394 1400\n공민왕 홍건적 황산 과전법 한양 태종\n즉위 침입 대첩 실시 천도 즉위",
+      "choices": [
+        {
+          "index": 1,
+          "text": "(가)"
+        },
+        {
+          "index": 2,
+          "text": "(나)"
+        },
+        {
+          "index": 3,
+          "text": "(다)"
+        },
+        {
+          "index": 4,
+          "text": "(라)"
+        },
+        {
+          "index": 5,
+          "text": "(마)"
+        }
+      ]
+    },
+    {
+      "id": "67-20",
+      "examId": 67,
+      "number": 20,
+      "points": 3,
+      "answer": 5,
+      "acceptedAnswers": [
+        5
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q20.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "밑줄 그은 '이 역사서'에 대한 설명으로 옳은 것은?",
+      "stimulus": "대개 이미 지나간 나라의 흥망은 장래의 교훈이 되기\n때문에 이 역사서를 편찬하여 올리는 바입니다. •••••• 범례는\n사마천의 『사기를 따르고, 대의(大義)는 모두 왕께 아뢰어\n재가를 얻었습니다. 본기(本紀)라는 이름을 피하고\n세가(世家)라고 한 것은 명분의 중요성을 나타내기 위함이며,\n가짜 왕인 신씨들[신우, 신창]을 세가에 넣지 않고 열전으로\n내린 것은 그들이 왕위를 도둑질한 사실을 엄히 논죄하려는\n것입니다.",
+      "choices": [
+        {
+          "index": 1,
+          "text": "발해시를 우리 역사로 체계화하였다."
+        },
+        {
+          "index": 2,
+          "text": "(기 고구려 시조의 일대기를 서사시로 표현하였다."
+        },
+        {
+          "index": 3,
+          "text": "불교사를 중심으로 고대의 민간 설회를 수록하였다."
+        },
+        {
+          "index": 4,
+          "text": "고조선부터 고려 말까지의 역시를 연대순으로 기록하였다."
+        },
+        {
+          "index": 5,
+          "text": "조선 건국을 정당화하는 입장에서 고려의 역시를 정리하였다."
+        }
+      ]
+    },
+    {
+      "id": "67-21",
+      "examId": 67,
+      "number": 21,
+      "points": 2,
+      "answer": 2,
+      "acceptedAnswers": [
+        2
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q21.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "(가) 기구에 대한 설명으로 옳은 것은?",
+      "stimulus": "우부-승지 김종직이 아뢰기를, “고려 태조는 여러 고을에 영을\n내려 공변되고 청렴한 선비를 뽑아서 향리들의 불법을 규찰하게\n하였으므로 간사한 향리가 저절로 없어져 5백 년간 풍회를 유지할\n수 있었습니다. 우리 조정에서는 이시애의 난 이후 口〈가까〔阿/가\n혁파되자 간으l-한 향리들이 불의를 자행하여서 건국한 지 1백 년도\n못 되어 풍속이 쇠되해졌습니다.\n다시 설립하쇼1 향풍(畵대;屈10을 규찰하게 하소서. '과고 하였다.\n_ 『성종실록』 _",
+      "choices": [
+        {
+          "index": 1,
+          "text": "조광조 일파의 건의로 폐지되었다."
+        },
+        {
+          "index": 2,
+          "text": "(기 죄수와 별감을 중심으로 운영되었다."
+        },
+        {
+          "index": 3,
+          "text": "풍기 군수 주세붕이 처음 설립하였다."
+        },
+        {
+          "index": 4,
+          "text": "대사성 이하 좨주, 직강 등의 관직을 두었다."
+        },
+        {
+          "index": 5,
+          "text": "매향(t里香) 활동 등 각종 불교 행사를 주관하였다."
+        }
+      ]
+    },
+    {
+      "id": "67-22",
+      "examId": 67,
+      "number": 22,
+      "points": 2,
+      "answer": 1,
+      "acceptedAnswers": [
+        1
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q22.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "다음 검색장에 들어갈 인물의 활동으로 옳은 것은?",
+      "stimulus": "검색어\nI검색 결과 I관련 이미지\n0 생몰: 1383년~1453년\n0 호: 절재(節齋)\n0 생애\n_ 태종 5년 문괴에 급제함\n- 세종 17년 함길도 병마도절제시에 임명됨\n_ 문종 2년 고려사절요를 찬술함\n고려사절요\n- 단종 1년 계유정난 때 실해됨",
+      "choices": [
+        {
+          "index": 1,
+          "text": "여진을 정벌하고 6진을 개척하였다."
+        },
+        {
+          "index": 2,
+          "text": "불씨잡변을 지어 불교를 비판하였다."
+        },
+        {
+          "index": 3,
+          "text": "반정 공신의 위훈 삭제를 주장하였다."
+        },
+        {
+          "index": 4,
+          "text": "왜구의 근거지인 쓰시마심을 정벌하였다."
+        },
+        {
+          "index": 5,
+          "text": "충청도 지역까지 대동법의 확대 실시를 건의하였다."
+        }
+      ]
+    },
+    {
+      "id": "67-23",
+      "examId": 67,
+      "number": 23,
+      "points": 1,
+      "answer": 5,
+      "acceptedAnswers": [
+        5
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q23.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "다음 가상 대화가 이루어진 시기에 볼 수 있는 모습으로 적절 하지 않은 것은?",
+      "stimulus": "만상 임상옥이 인삼 무역으로 그러게. 중국 상인들이 연행사를\n큰 수익을 거두었다고 하네. 따라오는 상인들에게 인삼을 대량으로\n구매하려고 인삼국을 차렸다는군.",
+      "choices": [
+        {
+          "index": 1,
+          "text": "담배 농사를 짓고 있는 농민"
+        },
+        {
+          "index": 2,
+          "text": "관청에 종이를 납품하는 공인"
+        },
+        {
+          "index": 3,
+          "text": "시사(詩社)에서 시를 낭송하는 중인"
+        },
+        {
+          "index": 4,
+          "text": "장시에서 판소리 공연을 하는 소리꾼"
+        },
+        {
+          "index": 5,
+          "text": "솔빈부의 특산품인 말을 수입하는 상인"
+        }
+      ]
+    },
+    {
+      "id": "67-24",
+      "examId": 67,
+      "number": 24,
+      "points": 2,
+      "answer": 2,
+      "acceptedAnswers": [
+        2
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q24.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "다음 기사에 보도된 전투 이후의 사실로 옳은 것은?",
+      "stimulus": "역사 신문\n제스스호 0000년 00월 OO일\n조 . 명 연하구 교태0늍人하 타화\n평안도 도체잘사 류성룡, 도원수 김명원이 이끄는 괸군이 명 제독\n이여송 부대에 합세히여 평양성을 되찾았다. 이번 전투에서 이군의\n불랑기포를 비롯한 화포가 위력을 발휘하여 일본군은 크게 패하고\n남쪽으로 내려갔다. 이 전투의 승리는 향후 전쟁의 판도를 비꿀\n것으로 기대된다.",
+      "choices": [
+        {
+          "index": 1,
+          "text": "송상현이 동래성에서 항전하였다."
+        },
+        {
+          "index": 2,
+          "text": "권율이 행주산성에서 적군을 격퇴하였다."
+        },
+        {
+          "index": 3,
+          "text": "이순신이 한산도 앞바다에서 대승을 거두었다."
+        },
+        {
+          "index": 4,
+          "text": "신립이 탄금대 앞에서 배수의 진을 치고 싸웠다."
+        },
+        {
+          "index": 5,
+          "text": "최윤덕이 올라산성에서 이만주 부대를 정벌하였다."
+        }
+      ]
+    },
+    {
+      "id": "67-25",
+      "examId": 67,
+      "number": 25,
+      "points": 2,
+      "answer": 4,
+      "acceptedAnswers": [
+        4
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q25.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "(가), (나) 인물에 대한 설명으로 옳은 것은?",
+      "stimulus": "오늘은 실학자 두 분을\n북학의를 저술한 저는 모시고 어떤 활동을 하셨 저는 경세유표를 저술\n청의 문물 도입과 소비 는지 들어 보겠습니다. 하여 국가 제도의 개혁\n촉진을 통한 생산력 방향을 제시하였습니다.",
+      "choices": [
+        {
+          "index": 1,
+          "text": "(가) - 100리 척을 사용하여 동국지도를 제작하였다."
+        },
+        {
+          "index": 2,
+          "text": "(가) - 곽유룍에서 토지 매매를 제한하는 한전론을 제시하였다."
+        },
+        {
+          "index": 3,
+          "text": "(나) - 의산문답에서 중국 중심의 세계관을 비판하였다."
+        },
+        {
+          "index": 4,
+          "text": "(나) - 여전론을 통해 미을 단위의 공동 경작을 주장하였다."
+        },
+        {
+          "index": 5,
+          "text": "(가), (나) - 양명학을 연구하여 강화학파를 형성하였다."
+        }
+      ]
+    },
+    {
+      "id": "67-26",
+      "examId": 67,
+      "number": 26,
+      "points": 2,
+      "answer": 3,
+      "acceptedAnswers": [
+        3
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q26.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "(가)~(다)를 일어난 순서대로 옳게 나열한 것은?",
+      "stimulus": "조선 후기 군사 조직의 정비\n(가) (나) (다)\n이괄의 난 이후 포수, 살수, 사수의 국왕의 호위와\n수도 외곽의 방어를 삼수병 체제로 구성 도성 수비 강화를\n위해 총융청을 설치 된 훈련도감을 조직 목적으로 금위영을\n하였다. 하였다. 창설하였다.",
+      "choices": [
+        {
+          "index": 1,
+          "text": "(가) - (나) - (다)"
+        },
+        {
+          "index": 2,
+          "text": "(가) - (다) - (나)"
+        },
+        {
+          "index": 3,
+          "text": "(나) - (가) - (다)"
+        },
+        {
+          "index": 4,
+          "text": "(나) - (다) - (가)"
+        },
+        {
+          "index": 5,
+          "text": "(다) - (나) - (가)"
+        }
+      ],
+      "choicesVerified": true
+    },
+    {
+      "id": "67-27",
+      "examId": 67,
+      "number": 27,
+      "points": 1,
+      "answer": 3,
+      "acceptedAnswers": [
+        3
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q27.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "(가) 왕의 재위 기간에 있었던 사실로 옳은 것은?",
+      "stimulus": "이 그림은 화성능행도 8폭 중 일부로. :",
+      "choices": [
+        {
+          "index": 1,
+          "text": "자의 대비의 복상 문제로 예송이 전개되었다."
+        },
+        {
+          "index": 2,
+          "text": "명의 신종을 제사 지내는 만동묘가 설지되었다."
+        },
+        {
+          "index": 3,
+          "text": "문신을 재교육하기 위한 초계문신제가 실시되었다."
+        },
+        {
+          "index": 4,
+          "text": "붕당의 폐해를 경계하는 탕평비가 성균관에 건립되었다."
+        },
+        {
+          "index": 5,
+          "text": "비변사의 혁파로 의정부와 삼군부의 기능이 정상화되었다."
+        }
+      ]
+    },
+    {
+      "id": "67-28",
+      "examId": 67,
+      "number": 28,
+      "points": 3,
+      "answer": 3,
+      "acceptedAnswers": [
+        3
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q28.webp",
+      "source": "winrt-ocr",
+      "questionType": "map-or-label-choices",
+      "hasVisualMaterial": true,
+      "stem": "다음 상황이 나타난 시기를 연표에서 옳게 고른 것은?",
+      "stimulus": "사학(邪學) 죄인 황사영은 사족으로서 사술(牙l耳기ii)에 미혹됨이 가장\n심한 자였다. [그는] 의금부에서 체포하려는 것을 미리 알고 피신\n하였는데, 상틕을 입고 성명을 바꾸거나 토굴에 숨어서 종적을 감춘\n지 반년이 지났다. 포청에서 은밀히 염탐하여 지금에야 제천 땅에서\n붙잡았다. 그의 문서를 수색하던 중 백서를 짖았는데, 장차 북경의\n천주당에 전하려고 한 것이었다.\n」그」그二」그巨」그匡」그」」\n1728 1746 1791 1811 1834 1862\n이인좌의 속대전 신해 홍경래의 현종 임술 농민\n편찬 박해 즉위 봉기",
+      "choices": [
+        {
+          "index": 1,
+          "text": "(가)"
+        },
+        {
+          "index": 2,
+          "text": "(나)"
+        },
+        {
+          "index": 3,
+          "text": "(다)"
+        },
+        {
+          "index": 4,
+          "text": "(라)"
+        },
+        {
+          "index": 5,
+          "text": "(마)"
+        }
+      ]
+    },
+    {
+      "id": "67-29",
+      "examId": 67,
+      "number": 29,
+      "points": 1,
+      "answer": 5,
+      "acceptedAnswers": [
+        5
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q29.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "(가) 사건에 대한 설명으로 옳은 것은?",
+      "stimulus": "이 척화비는 자연석에 비문을 새긴 것이 특징입니다. 척화비는 제너럴 셔먼호\n사건을 구실로 일어난 이후 전국 각지에 세워졌습니다. 이를 통해\n서양 세력과의 통상 수교를 거부한 역사의 한 장면을 엿볼 수 있습니다",
+      "choices": [
+        {
+          "index": 1,
+          "text": "청군의 개입으로 종결되었다."
+        },
+        {
+          "index": 2,
+          "text": "외기구장각 도서가 약탈되는 결괴를 가져왔다."
+        },
+        {
+          "index": 3,
+          "text": "에도 막부에 통신사가 파견되는 계기가 되었다."
+        },
+        {
+          "index": 4,
+          "text": "사태 수습을 위해 박규수가 안핵사로 파견되었다."
+        },
+        {
+          "index": 5,
+          "text": "전개 과정에서 이재연 부대가 광성보에서 항전하였다."
+        }
+      ]
+    },
+    {
+      "id": "67-30",
+      "examId": 67,
+      "number": 30,
+      "points": 3,
+      "answer": 3,
+      "acceptedAnswers": [
+        3
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q30.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "(가), (나) 조약에 대한 설명으로 옳은 것은?",
+      "stimulus": "(가) 제4조 • 조선 상인이 북경에서 규정에 따라 교역하고,\n중국 상인이 조선의 양화진과 서울에 들어가 영업소를\n개설한 경우를 제외하고 각종 회물을 내지로 운반하여\n상점을 자리고 파는 것을 허가하지 않는다.\n(나) 제37관 조선국에서 기품과 홍수, 전쟁 등의 일로 국내에 양식이\n부족할 것을 우려하여 일시 쌀 수출을 금지하려고 할\n때에는 1개월 전에 지방관이 일본 영사관에 통지하고,\n미리 그 기간을 항구에 있는 일본 상인들에게 전달하여\n일률적으로 준수하는 데 편리하게 한다.",
+      "choices": [
+        {
+          "index": 1,
+          "text": "(가) - 통감부가 설치되는 계기가 되었다."
+        },
+        {
+          "index": 2,
+          "text": "(기 (가) - 조선의 관세 자주권을 최초로 인정하였다."
+        },
+        {
+          "index": 3,
+          "text": "(나) - 최혜국 대우를 규정한 조항을 담고 있다."
+        },
+        {
+          "index": 4,
+          "text": "(나) - 일본 공사관의 경비병 주둔을 명시하였다."
+        },
+        {
+          "index": 5,
+          "text": "(가), (나) - 갑신정변의 영향으로 체결되었다."
+        }
+      ]
+    },
+    {
+      "id": "67-31",
+      "examId": 67,
+      "number": 31,
+      "points": 2,
+      "answer": 5,
+      "acceptedAnswers": [
+        5
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q31.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "다음 검색장에 들어갈 신문에 대한 설명으로 옳은 것은?",
+      "stimulus": "문화유산 DB 문화유산 검색 교과서 속 문화유산 30 문화유산\n문화유산 검색\n검색\n문화재 종목별 검색\n• 국기등록문화재\n문화재 정보 • 소개• 1883년 박문국에서 창간된 근대 신문으로,\n우리 지역 문화재 세계 정서를 폭넓게 전하고 정부의 개화 정책을\n「년 유형 분류 홍보하였다.",
+      "choices": [
+        {
+          "index": 1,
+          "text": "여권통문을 처음 보도하였다."
+        },
+        {
+          "index": 2,
+          "text": "국채 보상 운동의 확산에 기여하였다."
+        },
+        {
+          "index": 3,
+          "text": "의병 투쟁에 호의적인 기사를 게재하였다."
+        },
+        {
+          "index": 4,
+          "text": "외국인이 읽을 수 있도록 영문으로도 발행되었다."
+        },
+        {
+          "index": 5,
+          "text": "순 한문 신문으로 열흘마다 발행하는 것이 원칙이었다."
+        }
+      ]
+    },
+    {
+      "id": "67-32",
+      "examId": 67,
+      "number": 32,
+      "points": 1,
+      "answer": 1,
+      "acceptedAnswers": [
+        1
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q32.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "다음 가상 뉴스에서 보도하는 사건 이후에 전개된 사실로",
+      "stimulus": "-이으 거으2\n근亏 1-2` 1- .\n지난달 전주성을 점령한 동학 농민군이\n마침내 정부와 화약을 체결하였습니다.\n농민군은 곧 집강소를 중심으로 폐정\n개혁에 착수할 것으로 예상됩니다.\n속보 전주 화약 체결",
+      "choices": [
+        {
+          "index": 1,
+          "text": "남접과 북접이 논산에서 연합하였다."
+        },
+        {
+          "index": 2,
+          "text": "농민군이 황룡촌 전투에서 관군에 승리하였다."
+        },
+        {
+          "index": 3,
+          "text": "교조 신원을 요구하는 보은 집회가 개최되었다."
+        },
+        {
+          "index": 4,
+          "text": "사태 수습을 위해 안핵사 이용태가 파견되었다."
+        },
+        {
+          "index": 5,
+          "text": "전영준이 농민을 이끌고 고부 관이를 습격하였다."
+        }
+      ]
+    },
+    {
+      "id": "67-33",
+      "examId": 67,
+      "number": 33,
+      "points": 2,
+      "answer": 5,
+      "acceptedAnswers": [
+        5
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q33.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "다음 대화에 해당하는 교육 기관에 대한 설명으로 옳은 것은?",
+      "stimulus": "주제: 근대 교육 기관\n젊은 관리가 주요 과목으로\n이 학교는 소속된 좌원과 명문7 卜의 영어, 산학, 지리 등이\n신학문을 가르치는 자제를 선발한 우원으로 있었어.\n관립 교육 기관이야. 구성되었어.",
+      "choices": [
+        {
+          "index": 1,
+          "text": "7재라는 전문 강좌가 개설되었다."
+        },
+        {
+          "index": 2,
+          "text": "조선 총독부의 탄압으로 폐교되었다."
+        },
+        {
+          "index": 3,
+          "text": "교육 입국 조서에 근거하여 세우니졌다."
+        },
+        {
+          "index": 4,
+          "text": "주요 건물로 대성전과 명륜당을 두었다."
+        },
+        {
+          "index": 5,
+          "text": "혈버트, 길모어 등이 교사로 초빙되었다."
+        }
+      ]
+    },
+    {
+      "id": "67-34",
+      "examId": 67,
+      "number": 34,
+      "points": 3,
+      "answer": 5,
+      "acceptedAnswers": [
+        5
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q34.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "(가) 인물의 활동으로 옳은 것은?",
+      "stimulus": "초대 주미 공사인 〔전가기〔〔胷는 미국 대통령에게 고종의 국서를\n전달하는 등 외교 활동을 필진 후 귀국하여 미속습유를 집필하였습니다.\n그는 이 책에서 미국의 문물과 제도를 소개하였으며, 미국과의 외교\n관계를 강조하였습니다.\n초대 4nl 홍시 특별전",
+      "choices": [
+        {
+          "index": 1,
+          "text": "샌프란시스코에서 흥사단을 장립하였다."
+        },
+        {
+          "index": 2,
+          "text": "황준현이 쓴 조선책략을 국내에 들여왔다."
+        },
+        {
+          "index": 3,
+          "text": "인재 양성을 위해 오산 학교를 설립하였다."
+        },
+        {
+          "index": 4,
+          "text": "국문 연구소를 설립하고 연구위원으로 활동하였다."
+        },
+        {
+          "index": 5,
+          "text": "독립 협회의 제안을 받이들여 중추원 관제 개편을 추진하였다."
+        }
+      ]
+    },
+    {
+      "id": "67-35",
+      "examId": 67,
+      "number": 35,
+      "points": 2,
+      "answer": 4,
+      "acceptedAnswers": [
+        4
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q35.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "(가)에 들어갈 내용으로 가장 적절한 것은?",
+      "stimulus": "한국사 특강\n우리 학회에서는 고종이 황제로 즉위한 이후 구본신참에\n입각하여 추진한 정책을 주제로 강조를 마련하였습니다. 많은\n관심과 참여 바랍니다.\n回 강좌 내용 回\n제함\n제2강 대호나 국제 반포와 황제 중심 정지 구조\n제3강 지계 발급과 근대적 토지 소유권\n• 기간: 2023년 10월 00일~OO일\n• 일시: 매주 토요일 14:00~1 6:00\n• 장소: AA 연구원",
+      "choices": [
+        {
+          "index": 1,
+          "text": "통역관 양성을 위한 동문학 설립"
+        },
+        {
+          "index": 2,
+          "text": "개혁 방향을 제시한 홍범 14조 반포"
+        },
+        {
+          "index": 3,
+          "text": "통리기무아문 설치와 개화 정책 추진"
+        },
+        {
+          "index": 4,
+          "text": "원수부 창설과 황제의 군 통수권 강화"
+        },
+        {
+          "index": 5,
+          "text": "23부로의 지방 제도 개편과 지방관 권한 축소"
+        }
+      ]
+    },
+    {
+      "id": "67-36",
+      "examId": 67,
+      "number": 36,
+      "points": 2,
+      "answer": 5,
+      "acceptedAnswers": [
+        5
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q36.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "(가), (나) 사이의 시기에 있었던 사실로 옳은 것은?",
+      "stimulus": "(가) (나)\n두 달 전 체결된 지난달 군대를\n협약에 따라 일본이 해산한다는 들었네.\n메가타가 우리 정부의 조칙이 발표된 일부는 의병에\n탁지부의 재정 재정권을 이후 군인들의 합류하여 일본에\n고문으로 침해하려는 반발이 계속되고 저항하는 활동을\n온다는군. 의도인 것 같네. 있다는군. 전개한다고 하네.",
+      "choices": [
+        {
+          "index": 1,
+          "text": "데라우치가 초대 총독으로 부임하였다."
+        },
+        {
+          "index": 2,
+          "text": "13도 창의군이 서울 진공 작전을 전개하였다."
+        },
+        {
+          "index": 3,
+          "text": "기유각서를 통해 일제에 사법권을 박탈당하였다."
+        },
+        {
+          "index": 4,
+          "text": "상권 수호를 위해 황국 중앙 총상회가 조직되었다."
+        },
+        {
+          "index": 5,
+          "text": "해이그에서 열린 만국 평화 회의에 특사가 파견되었다."
+        }
+      ]
+    },
+    {
+      "id": "67-37",
+      "examId": 67,
+      "number": 37,
+      "points": 2,
+      "answer": 3,
+      "acceptedAnswers": [
+        3
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q37.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "(가) 단체에 대한 설명으로 옳은 것은?",
+      "stimulus": "판결군\n피고: 오복영 외 1인\n주군: 피고 두 명을 각 징역 7년에 처한다.\n이유\n제1. 피고 오복영은 이전부터 조선 독립을 희망하고 있었다.\n1. 대정 11년(1922) 11월 중 김상옥, 안홍한 등이 조선 독립지금\n강탈을 목적으로 권총, 불온문서 등을 가지고 조선에 오는 것을\n알고 천진에서 여비 40원을 조달함으로써 동인 등으로 하여금\n조선으로 들어오게 하고\n2. 대정 12년(1923) 8월 초순 (가) 단원으로 횔으누할 목적으로\n피고 이영주의 권유에 의해 동 단에 가입하고\n3. 이어서 피고 이영주와함끼1 (개 단장 김원봉 및 단원\n우,우근의 지휘 하에 피고 두 명은 조선 내 관리를 암실하고 주요\n괸아, 공서를 폭파함으로 민심의 동요를 초래하고 •",
+      "choices": [
+        {
+          "index": 1,
+          "text": "일제의 황무지 개간권 요구를 저지하였다."
+        },
+        {
+          "index": 2,
+          "text": "(기 일제가 조작한 105인 사건으로 큰 타격을 입었다."
+        },
+        {
+          "index": 3,
+          "text": "단원인 나석주가 동양 적식 주식회사에 폭탄을 던졌다."
+        },
+        {
+          "index": 4,
+          "text": "조선 총독부에 국권 반환 요구서를 제출하고자 하였다."
+        },
+        {
+          "index": 5,
+          "text": "이륭양행에 교통국을 설치하여 국내와 연락을 취하였다."
+        }
+      ]
+    },
+    {
+      "id": "67-38",
+      "examId": 67,
+      "number": 38,
+      "points": 1,
+      "answer": 2,
+      "acceptedAnswers": [
+        2
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q38.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "밑줄 그은 '이 운두에 대한 설명으로 옳은 것을 〈보기〉에서 고른 것은?",
+      "stimulus": "이것은 1929년 11월 한일 학생 간의 충돌을 계기로 시작된 이 운동을\n기념하는 탑입니다. 당시 민족 차별에 분노한 광주 지역 학생들이 대규모\n시위를 전개하였고, 전국의 많은 학교가 동맹 휴학으로 동참하였습니다.\n이 기념탑은 학생들의 단결된 의지를 타오르는 횃불로 형상화한 것입니다.\n4.\n4\n• `十i뇩『\n〈보기〉\n. 조선인 본위의 교육 제도 확립 등-을 요구하였다.\nL. 대한매일신보의 후원 속에 전국으로 확산하였다.\n드. 신간회에서 진상 조사단을 파견하여 지원하였다.\n근. 일제가 이른바 문화통치를 실시하는 배경이 되었다.",
+      "choices": [
+        {
+          "index": 1,
+          "text": "ㄱ, ㄴ"
+        },
+        {
+          "index": 2,
+          "text": "ㄱ, ㄷ"
+        },
+        {
+          "index": 3,
+          "text": "ㄴ, ㄷ"
+        },
+        {
+          "index": 4,
+          "text": "ㄴ, ㄹ"
+        },
+        {
+          "index": 5,
+          "text": "ㄷ, ㄹ"
+        }
+      ],
+      "choicesVerified": true
+    },
+    {
+      "id": "67-39",
+      "examId": 67,
+      "number": 39,
+      "points": 2,
+      "answer": 5,
+      "acceptedAnswers": [
+        5
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q39.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "(가) 부대에 대한 설명으로 옳은 것은?",
+      "stimulus": "대전자령은 태평령이라고도 하는데, 일본군이 서남부의 왕칭현\n쪽으로 가려면 반드시 지나가야 하는 지점이었다. 대전자령의\n양쪽은 험준한 절벽과 울창한 산림 지대로 되어 있어 적을\n공격하기에 알맞은 곳이었다. 이 전투에 주력 부대\n500여 명, 자이시잉(柴肚榮)이 거느리는 중국 의용군인 길림구국군\n기000여 명이 참가하였다. 한중 연합군은 계곡 양편 산기슭에\n구축되어 있는 참호 속에 미리 매복• 대기하여 일본군 습격 준비를\n마쳤다.\n- 『청천장군의 혁명투쟁사』 -",
+      "choices": [
+        {
+          "index": 1,
+          "text": "영국군의 요청으로 인도 • 미안마 전선에 투입되었다."
+        },
+        {
+          "index": 2,
+          "text": "간도 참변 이후 조직을 정비하고 자유시로 이동하였다."
+        },
+        {
+          "index": 3,
+          "text": "중국 관내(關內)에서 결성된 최초의 한인 무장 부대였다."
+        },
+        {
+          "index": 4,
+          "text": "홍범도 부대와 연합하여 청산리에서 일본군과 교전하였다."
+        },
+        {
+          "index": 5,
+          "text": "한국 독립당의 군사 조직으로 북만주 지역에서 활약하였다."
+        }
+      ]
+    },
+    {
+      "id": "67-40",
+      "examId": 67,
+      "number": 40,
+      "points": 1,
+      "answer": 5,
+      "acceptedAnswers": [
+        5
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q40.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "밑줄 그은 '이 시가에 있었던 사실로 옳은 것은?",
+      "stimulus": "문학으로 만나는 한국사\n“이제 곧 창씨개명이 문제가 아닌 날이 닥칠 겁니다.\n그때는 사느냐 죽느냐, 이 문제가 턱에 걸려서 아무것도\n뵈지 않을낄요. 아 왜 거년(去年) 칠월에 국기총동원법\n제4조라고 허면서, 국민 징용령이 안 떨어졌습니까?\n일본 본토는 그렇다 치고, 조선, 대만, 사할린, 남양\n군도에까지 그 징용령이 시행되고 있는 판에,\n징병령인들 떨어지지 않겄습니까? 지금 지원병 제도는\n장차 징병 문제를 결정하려는 시험으로 해 보는\n것이라고 허드구만요 ”\n이기채는 7씀이 까닭 없이 덜컥, 내려앉는다\n亡巨』\n[해설] 이 작품에는 일제가 국가 총동원법을 제정하고\n노동력 수탈을 위해 국민 징용령 등을 시행하던 이 시기\n우리 민족의 삶이 잘 표현되어 있다.",
+      "choices": [
+        {
+          "index": 1,
+          "text": "조선 태형령이 공포되었다."
+        },
+        {
+          "index": 2,
+          "text": "헌병 경찰 제도가 실시되었다."
+        },
+        {
+          "index": 3,
+          "text": "경성 제국 대학이 설립되었다."
+        },
+        {
+          "index": 4,
+          "text": "조선 농민 총동맹이 조직되었다."
+        },
+        {
+          "index": 5,
+          "text": "횡국 신민 서사 암송이 강요되었다."
+        }
+      ]
+    },
+    {
+      "id": "67-41",
+      "examId": 67,
+      "number": 41,
+      "points": 2,
+      "answer": 2,
+      "acceptedAnswers": [
+        2
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q41.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "(가) 종교에 대한 설명으로 옳은 것은?",
+      "stimulus": "기획 전시\n방정환이 꿈꾼 어린이를 위한 나라\n우리 박물관에서는 『어린이』 창간 100주년을 기념하는 특별전을\n준비하였습니다. 동학을 계승한종교인 (가) 계열의 방정환 등이\n어린이들에게 다양한 읽을거리를 제공하기 위해 발간한 잡지 『어린이』의\n전시와 함께 여러 체험 행사를 준비하였으니 많은 관심 바랍니다.\n• 기간: 2023.00.00.~OO.00.\n• 장소: AA 박물관 특별 전시실\n• 전시 자료 소개\nA 『어린이』 제7권 제3호 A 『어린이』 제9권 제1호",
+      "choices": [
+        {
+          "index": 1,
+          "text": "한용운 등이 사잘령 폐지를 주장하였다."
+        },
+        {
+          "index": 2,
+          "text": "만세보를 발행하여 민중 계몽에 앞장섰다."
+        },
+        {
+          "index": 3,
+          "text": "박중빈을 중심으로 새생활 운동을 펼졌다."
+        },
+        {
+          "index": 4,
+          "text": "배재 학당을 세워 신학문을 보급하고자 힘썼다."
+        },
+        {
+          "index": 5,
+          "text": "의민단을 조직하여 항일 무장 투쟁을 전개하였다."
+        }
+      ]
+    },
+    {
+      "id": "67-42",
+      "examId": 67,
+      "number": 42,
+      "points": 3,
+      "answer": 1,
+      "acceptedAnswers": [
+        1
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q42.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "(가)에 들어갈 내용으로 가장 적절한 것은?",
+      "stimulus": "000 한국 근대사 강의실 十\n전체글보기 이미지 모이보기 I 카페 태그 보기 카파 결린더 i\n冒 전체 글보기(91) 回 조별 과제 안내\n카페북 책꽂이\n공지사항 일제 강점기에 민족 문화를 수호하고자 노력한 인물의\n冒 카페 회식 활동을 주제로 보고서를 작성한 후 제목과 함께 게시판에\n冒 강의 계획서 올려주세요.\n口 과제 제출방\nI@I Q&A 게시판\n번호 제 목\n1 조 - 이윤재, 한글 맞춤법 통일안 제정에 참여하다\n2 2조 _ 최현배, 조선어 연구회 회원으로 한글을 연구하다\n3 3조 - 신채호 고대사 연구에 주력하여 조선사를 연재하다\n4 4조 - (가)",
+      "choices": [
+        {
+          "index": 1,
+          "text": "정인보, 민족의 얼을 강조하고 조선학 운동을 전개하다"
+        },
+        {
+          "index": 2,
+          "text": "장지연, 황성신문에 시일야방성대곡이라는 논설을 싣다"
+        },
+        {
+          "index": 3,
+          "text": "유길준, 서유견문을 집필하여 서양 근대 문명을 소개하다"
+        },
+        {
+          "index": 4,
+          "text": "최익현, 지부복궐척화의소를 올려 왜양일체론을 주장하다"
+        },
+        {
+          "index": 5,
+          "text": "신헌, 강화도 조약 체결의 전말을 기록한 심행일기를 남기다"
+        }
+      ]
+    },
+    {
+      "id": "67-43",
+      "examId": 67,
+      "number": 43,
+      "points": 2,
+      "answer": 3,
+      "acceptedAnswers": [
+        3
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q43.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "밑줄 그은 '이 지역'에서 있었던 민족 운동으로 옳은 것은?",
+      "stimulus": "이것은 1923년 이 지역에서 발생한 지진 당시 희생된 조선인을 위로하기\n위해 세운 추도비입니다. 지진이 일어나자 “조선인이 불을 질렀다”\n“조선인이 공격해 온다” 등의 유언비어가 퍼졌고, 이에 현흑된 사람들이\n조직한 자경단 등에 의해 수많은 조선인이 학살되었습니다.",
+      "choices": [
+        {
+          "index": 1,
+          "text": "한인 자지 기구인 경학시를 설립하였다."
+        },
+        {
+          "index": 2,
+          "text": "민족 교육을 위해 서전서숙을 건립하였다."
+        },
+        {
+          "index": 3,
+          "text": "유학생을 중심으로 2 • 8 독립 선언서를 발표하였다."
+        },
+        {
+          "index": 4,
+          "text": "대조선 국민 군단을 결성하여 군사 훈련을 실시하였다."
+        },
+        {
+          "index": 5,
+          "text": "대한 광복군 정부를 세워 무장 독립 투쟁을 준비하였다."
+        }
+      ]
+    },
+    {
+      "id": "67-44",
+      "examId": 67,
+      "number": 44,
+      "points": 2,
+      "answer": 1,
+      "acceptedAnswers": [
+        1
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q44.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "(가) 인물에 대한 설명으로 옳은 것은?",
+      "stimulus": "口口이E\n제스스호 2023년 00월 00일\n'몽양 (가) 장례식 만장' 117점 국가등록문화재 등록 예고\n1918년 중국에서 신한 청년당을 조직하고\n해방 후 죄우 합작 운동-을 추진한 (가)\n선생의 마지막 길에 내걸린 만장(輓章)이\n14t국鞏 국가등록문화재가 된다. 만장이란 망자를\n주:卜苳•국1 추모하는 글을 비단이나 종이에 적어 만든\n깃발로, 1947년 거행된 그의 장례식에는\n각계각층이 에도히는 만장이 내걸렸다.\n이 만장은 독립운동에 헌신하고 광복 후 좌우대통합을 위해\n노력했던 그에 대한 대중들의 인식과 평기를 담은 자료로서 중요한\n역사적 가지가 있다.",
+      "choices": [
+        {
+          "index": 1,
+          "text": "조선 건국 동맹을 결성하였다."
+        },
+        {
+          "index": 2,
+          "text": "한국독립운동지혈시를 저술하였다."
+        },
+        {
+          "index": 3,
+          "text": "권업회의 초대 회장으로 선출되었다."
+        },
+        {
+          "index": 4,
+          "text": "대한 광복회를 조직하여 친일파를 처단하였다."
+        },
+        {
+          "index": 5,
+          "text": "백산 상회를 설립하여 독립운동 자금을 마련하였다."
+        }
+      ]
+    },
+    {
+      "id": "67-45",
+      "examId": 67,
+      "number": 45,
+      "points": 2,
+      "answer": 5,
+      "acceptedAnswers": [
+        5
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q45.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "밑줄 그은 '개헌안'의 시행 결과로 옳은 것은?",
+      "stimulus": "오진 10:50 58%\n현법 이야기\n헌법 개정의 역사\n제한*현법 제1차개정 제2차개정 제3차개정 제4차개정 제5치기|정 제6지기|정 제/차카정 제g차개정 제gx|개정\n제2차 개정 배경\n1954년 실시된 의원 선거에서 압도적으로 승리한 여당인\n자유당은 대통령의 장기 집권을 위해 헌법 개정안을 제출\n하였다. 국회 표결에서 재적 의원 203명 중 135명이\n찬성하여 부결이 선언되었다. 그러나 이들 뒤 자유당은\n야당 의원들이 총퇴장한 상황에서 사사오입의 논리를\n내세워 부결 선언을 취소하고 의사록을 수정하여 개헌안\n가결을 선포하였다.",
+      "choices": [
+        {
+          "index": 1,
+          "text": "통일 주체 국민 회의에서 대통령이 선출되었다."
+        },
+        {
+          "index": 2,
+          "text": "5년 단임의 대통령이 직선제에 의해 선출되었다."
+        },
+        {
+          "index": 3,
+          "text": "대통령이 국회의원의 3분의 1을 추천하게 되었다."
+        },
+        {
+          "index": 4,
+          "text": "국회에서 간접 선거 방식으로 대통령이 선출되었다."
+        },
+        {
+          "index": 5,
+          "text": "개헌 당시의 대통령에 한하여 중임 제한이 철폐되었다."
+        }
+      ]
+    },
+    {
+      "id": "67-46",
+      "examId": 67,
+      "number": 46,
+      "points": 1,
+      "answer": 3,
+      "acceptedAnswers": [
+        3
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q46.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "(가)~(마)에 들어갈 내용으로 적절하지 않읕 것은?",
+      "stimulus": "스스로 탐구하는 역사 수업\n우리 역사에서 사용된 화폐를 주제로 보고서를 작성한 후\n제목과 함께 올려주세요.\n※ 과제 마감일은 10월 기일입니다.\n번호 제 목\n1모둠 - 명도전,\n2 2모둠 - 해동통보, (나)\n3 3모둠 _ 으벼 (다)\n4 4모둠 - 상평통보, (라)\n5 5모둠 - 백동화, (마)",
+      "choices": [
+        {
+          "index": 1,
+          "text": "(가) - 중국 연과의 교류 관계를 보여주다"
+        },
+        {
+          "index": 2,
+          "text": "(기 (나) - 의천의 건의로 화폐가 주조되다"
+        },
+        {
+          "index": 3,
+          "text": "(다) - 경복궁 중건을 위해 제작되다"
+        },
+        {
+          "index": 4,
+          "text": "(라) - 법화로 발행되어 전국적으로 유통되다"
+        },
+        {
+          "index": 5,
+          "text": "(마) - 전환국에서 화폐가 발행되다"
+        }
+      ]
+    },
+    {
+      "id": "67-47",
+      "examId": 67,
+      "number": 47,
+      "points": 3,
+      "answer": 3,
+      "acceptedAnswers": [
+        3
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": "shared_47_48",
+      "image": "assets/67/q47.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": false,
+      "stem": "(가)~(라)를 일어난 순서대로 옳게 나열한 것은?",
+      "stimulus": "",
+      "choices": [
+        {
+          "index": 1,
+          "text": "(가) - (나) - (다) - (라)"
+        },
+        {
+          "index": 2,
+          "text": "(가) - (나) - (라) - (다)"
+        },
+        {
+          "index": 3,
+          "text": "(나) - (가) - (라) - (다)"
+        },
+        {
+          "index": 4,
+          "text": "(나) - (다) - (가) - (라)"
+        },
+        {
+          "index": 5,
+          "text": "(다) - (라) - (나) - (가)"
+        }
+      ],
+      "choicesVerified": true
+    },
+    {
+      "id": "67-48",
+      "examId": 67,
+      "number": 48,
+      "points": 2,
+      "answer": 1,
+      "acceptedAnswers": [
+        1
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": "shared_47_48",
+      "image": "assets/67/q48.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": false,
+      "stem": "(가)~(라)를 활용한 탐구 활동으로 적절한 것을 〈보기〉에서",
+      "stimulus": "그 근 거으2\n〈보 기〉\n기. (가) - 무신 집권기에 발생한 하층민의 봉기에 대해 알아본다.\n1-. (나) - 호족의 경제적 기반을 약화시킨 제도를 살펴본다.\n(다) - 균역법이 시행되는 배경을 파악한다.\n근. (라) _ 삼정이정청이 설지된 계기를 조사한다.\n기, 亡 ㉭ 亡 근 ㉭ 亡,",
+      "choices": [
+        {
+          "index": 1,
+          "text": "ㄱ, ㄴ"
+        },
+        {
+          "index": 2,
+          "text": "ㄱ, ㄷ"
+        },
+        {
+          "index": 3,
+          "text": "ㄴ, ㄷ"
+        },
+        {
+          "index": 4,
+          "text": "ㄴ, ㄹ"
+        },
+        {
+          "index": 5,
+          "text": "ㄷ, ㄹ"
+        }
+      ],
+      "choicesVerified": true
+    },
+    {
+      "id": "67-49",
+      "examId": 67,
+      "number": 49,
+      "points": 2,
+      "answer": 4,
+      "acceptedAnswers": [
+        4
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q49.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "(가) 정부 시기에 있었던 사실로 옳은 것은?",
+      "stimulus": "정부의 민주화 운동 탄압 사례 중의 하나로 알려진\n전국 민주 청년 학생 총연맹 사건의 관련 기록물이 세상에\n나왔습니다. 국가기록원은 사건이 발생한 지 40여 년 만에 관련\n인물 180명의 재판 기록과 수사 기록을 공개했습니다.\n'민청학련 사건' 기록물, 세상 밖°구",
+      "choices": [
+        {
+          "index": 1,
+          "text": "정부에 비판적인 경향신문이 폐간되었다."
+        },
+        {
+          "index": 2,
+          "text": "국민의 요구에 굴복하여 대통령이 하야하였다."
+        },
+        {
+          "index": 3,
+          "text": "민주화 시위 도중 대학생 강경대가 희생되었다."
+        },
+        {
+          "index": 4,
+          "text": "장기 독재에 저항한 3 • 1 민주 구국 선언이 발표되었다."
+        },
+        {
+          "index": 5,
+          "text": "기존의 헌법을 유지하는 4 • 13 호헌 조치가 선언되었다."
+        }
+      ]
+    },
+    {
+      "id": "67-50",
+      "examId": 67,
+      "number": 50,
+      "points": 2,
+      "answer": 5,
+      "acceptedAnswers": [
+        5
+      ],
+      "specialRuling": null,
+      "rulingNote": null,
+      "sharedPassageId": null,
+      "image": "assets/67/q50.webp",
+      "source": "winrt-ocr",
+      "questionType": "text-choices",
+      "hasVisualMaterial": true,
+      "stem": "다음 연설이 있었던 정부의 통일 노력으로 옳은 것은?",
+      "stimulus": "진작부터 꼭 한 번 와 보고 싶었습니다. 참여 정부 와서 첫 삽을 떴기\n때문에 지금 개성 공단이 매출액의 증가 속도, 그리고 근로자의 증가\n속도 같은 것이 눈부시지요. 경제적으로 공단이 성공하고, 그것이 남북\n관계에서 평화에 대한 믿음을 우리가 가질 수 있게 만드는 것이거든요.\n또 함께 번영해 갈 수 있는 가능성에 대해서 우리가 믿음을 갖게 되는\n것이기 때문에, 이것이 선순환 되면 앞으로 정말 좋은 결과가 있을 것입니다.\n환 개성공단 여\n㉦ 남북한이 국제 연합(UN)에 동시 가입하였다.\n민족 자존과 통일 번영을 위한 7 • 7 선언을 발표하였다.",
+      "choices": [
+        {
+          "index": 1,
+          "text": "남북 이산가족 고향 방문단의 교환 방문을 최초로 성사시켰다."
+        },
+        {
+          "index": 2,
+          "text": "7•4 남북 공동 성명 실천을 위해 남북 조절 위원회를 구성"
+        },
+        {
+          "index": 3,
+          "text": "하였다."
+        },
+        {
+          "index": 4,
+          "text": "남북 관계 발전과 평화 번영을 위한 10•4 남북 정상 선언을"
+        },
+        {
+          "index": 5,
+          "text": "발표하였다."
+        }
+      ]
+    }
+  ]
+}

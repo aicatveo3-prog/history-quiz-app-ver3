@@ -1,0 +1,196 @@
+{
+  "totalExams": 21,
+  "totalQuestions": 1050,
+  "totalImages": 1057,
+  "totalImageSizeMB": 86.14,
+  "avgImageSizeKB": 83.5,
+  "heightStats": {
+    "min": 222,
+    "p05": 673,
+    "median": 921,
+    "p95": 1208,
+    "max": 1380
+  },
+  "sharedPassages": [
+    {
+      "examId": 61,
+      "id": "shared_29_30",
+      "questions": [
+        29,
+        30
+      ],
+      "width": 814,
+      "height": 1476
+    },
+    {
+      "examId": 62,
+      "id": "shared_49_50",
+      "questions": [
+        49,
+        50
+      ],
+      "width": 814,
+      "height": 902
+    },
+    {
+      "examId": 63,
+      "id": "shared_47_48",
+      "questions": [
+        47,
+        48
+      ],
+      "width": 814,
+      "height": 1387
+    },
+    {
+      "examId": 66,
+      "id": "shared_30_31",
+      "questions": [
+        30,
+        31
+      ],
+      "width": 814,
+      "height": 1553
+    },
+    {
+      "examId": 67,
+      "id": "shared_47_48",
+      "questions": [
+        47,
+        48
+      ],
+      "width": 814,
+      "height": 1144
+    },
+    {
+      "examId": 69,
+      "id": "shared_47_48",
+      "questions": [
+        47,
+        48
+      ],
+      "width": 814,
+      "height": 714
+    },
+    {
+      "examId": 72,
+      "id": "shared_47_48",
+      "questions": [
+        47,
+        48
+      ],
+      "width": 814,
+      "height": 953
+    }
+  ],
+  "specialRulings": [
+    {
+      "id": "63-42",
+      "ruling": "all_correct",
+      "acceptedAnswers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "note": "※ 문항이의심사 결과 42번 문항이 오류로 판정되어 ‘정답 없음’으로 정정하고 응시자 전원 정답 처리함"
+    }
+  ],
+  "errorCount": 0,
+  "errors": [],
+  "warningCount": 13,
+  "warnings": [
+    {
+      "id": "61-29",
+      "type": "short_crop",
+      "height": 243,
+      "page": 7,
+      "col": "R"
+    },
+    {
+      "id": "61-30",
+      "type": "short_crop",
+      "height": 437,
+      "page": 7,
+      "col": "R"
+    },
+    {
+      "id": "62-49",
+      "type": "short_crop",
+      "height": 441,
+      "page": 12,
+      "col": "R"
+    },
+    {
+      "id": "62-50",
+      "type": "short_crop",
+      "height": 385,
+      "page": 12,
+      "col": "R"
+    },
+    {
+      "id": "63-47",
+      "type": "short_crop",
+      "height": 344,
+      "page": 12,
+      "col": "L"
+    },
+    {
+      "id": "63-48",
+      "type": "short_crop",
+      "height": 335,
+      "page": 12,
+      "col": "L"
+    },
+    {
+      "id": "66-31",
+      "type": "short_crop",
+      "height": 375,
+      "page": 8,
+      "col": "R"
+    },
+    {
+      "id": "67-47",
+      "type": "short_crop",
+      "height": 222,
+      "page": 12,
+      "col": "L"
+    },
+    {
+      "id": "67-48",
+      "type": "short_crop",
+      "height": 445,
+      "page": 12,
+      "col": "L"
+    },
+    {
+      "id": "69-47",
+      "type": "short_crop",
+      "height": 392,
+      "page": 12,
+      "col": "L"
+    },
+    {
+      "id": "69-48",
+      "type": "short_crop",
+      "height": 331,
+      "page": 12,
+      "col": "L"
+    },
+    {
+      "id": "72-47",
+      "type": "short_crop",
+      "height": 343,
+      "page": 12,
+      "col": "L"
+    },
+    {
+      "id": "72-48",
+      "type": "short_crop",
+      "height": 444,
+      "page": 12,
+      "col": "L"
+    }
+  ]
+}

@@ -1,0 +1,765 @@
+{
+  "id": 78,
+  "title": "제78회 한국사능력검정시험 심화",
+  "shortTitle": "제78회 심화",
+  "sourceProblemPdf": "한국사능력검정시험 제78회 심화 문제.pdf",
+  "sourceAnswerPdf": "한국사능력검정시험 제78회 심화 정답.pdf",
+  "totalQuestions": 50,
+  "totalPoints": 100,
+  "extractionMode": "ocr",
+  "pageFormat": "729x1032",
+  "footnotes": [],
+  "sharedPassages": [],
+  "questions": [
+    {
+      "id": "78-01",
+      "examId": 78,
+      "number": 1,
+      "answer": 5,
+      "acceptedAnswers": [
+        5
+      ],
+      "points": 1,
+      "page": 1,
+      "column": "L",
+      "image": "assets/78/q01.webp",
+      "width": 814,
+      "height": 1041
+    },
+    {
+      "id": "78-02",
+      "examId": 78,
+      "number": 2,
+      "answer": 2,
+      "acceptedAnswers": [
+        2
+      ],
+      "points": 3,
+      "page": 1,
+      "column": "L",
+      "image": "assets/78/q02.webp",
+      "width": 814,
+      "height": 835
+    },
+    {
+      "id": "78-03",
+      "examId": 78,
+      "number": 3,
+      "answer": 1,
+      "acceptedAnswers": [
+        1
+      ],
+      "points": 2,
+      "page": 1,
+      "column": "R",
+      "image": "assets/78/q03.webp",
+      "width": 814,
+      "height": 898
+    },
+    {
+      "id": "78-04",
+      "examId": 78,
+      "number": 4,
+      "answer": 5,
+      "acceptedAnswers": [
+        5
+      ],
+      "points": 3,
+      "page": 1,
+      "column": "R",
+      "image": "assets/78/q04.webp",
+      "width": 814,
+      "height": 787
+    },
+    {
+      "id": "78-05",
+      "examId": 78,
+      "number": 5,
+      "answer": 2,
+      "acceptedAnswers": [
+        2
+      ],
+      "points": 2,
+      "page": 2,
+      "column": "L",
+      "image": "assets/78/q05.webp",
+      "width": 814,
+      "height": 1002
+    },
+    {
+      "id": "78-06",
+      "examId": 78,
+      "number": 6,
+      "answer": 4,
+      "acceptedAnswers": [
+        4
+      ],
+      "points": 2,
+      "page": 2,
+      "column": "L",
+      "image": "assets/78/q06.webp",
+      "width": 814,
+      "height": 1022
+    },
+    {
+      "id": "78-07",
+      "examId": 78,
+      "number": 7,
+      "answer": 4,
+      "acceptedAnswers": [
+        4
+      ],
+      "points": 1,
+      "page": 2,
+      "column": "R",
+      "image": "assets/78/q07.webp",
+      "width": 814,
+      "height": 832
+    },
+    {
+      "id": "78-08",
+      "examId": 78,
+      "number": 8,
+      "answer": 3,
+      "acceptedAnswers": [
+        3
+      ],
+      "points": 2,
+      "page": 2,
+      "column": "R",
+      "image": "assets/78/q08.webp",
+      "width": 814,
+      "height": 786
+    },
+    {
+      "id": "78-09",
+      "examId": 78,
+      "number": 9,
+      "answer": 3,
+      "acceptedAnswers": [
+        3
+      ],
+      "points": 2,
+      "page": 3,
+      "column": "L",
+      "image": "assets/78/q09.webp",
+      "width": 814,
+      "height": 1203
+    },
+    {
+      "id": "78-10",
+      "examId": 78,
+      "number": 10,
+      "answer": 4,
+      "acceptedAnswers": [
+        4
+      ],
+      "points": 2,
+      "page": 3,
+      "column": "L",
+      "image": "assets/78/q10.webp",
+      "width": 814,
+      "height": 960
+    },
+    {
+      "id": "78-11",
+      "examId": 78,
+      "number": 11,
+      "answer": 4,
+      "acceptedAnswers": [
+        4
+      ],
+      "points": 2,
+      "page": 3,
+      "column": "R",
+      "image": "assets/78/q11.webp",
+      "width": 814,
+      "height": 704
+    },
+    {
+      "id": "78-12",
+      "examId": 78,
+      "number": 12,
+      "answer": 3,
+      "acceptedAnswers": [
+        3
+      ],
+      "points": 1,
+      "page": 3,
+      "column": "R",
+      "image": "assets/78/q12.webp",
+      "width": 814,
+      "height": 1006
+    },
+    {
+      "id": "78-13",
+      "examId": 78,
+      "number": 13,
+      "answer": 5,
+      "acceptedAnswers": [
+        5
+      ],
+      "points": 1,
+      "page": 4,
+      "column": "L",
+      "image": "assets/78/q13.webp",
+      "width": 814,
+      "height": 677
+    },
+    {
+      "id": "78-14",
+      "examId": 78,
+      "number": 14,
+      "answer": 3,
+      "acceptedAnswers": [
+        3
+      ],
+      "points": 2,
+      "page": 4,
+      "column": "L",
+      "image": "assets/78/q14.webp",
+      "width": 814,
+      "height": 1156
+    },
+    {
+      "id": "78-15",
+      "examId": 78,
+      "number": 15,
+      "answer": 4,
+      "acceptedAnswers": [
+        4
+      ],
+      "points": 2,
+      "page": 4,
+      "column": "R",
+      "image": "assets/78/q15.webp",
+      "width": 814,
+      "height": 1083
+    },
+    {
+      "id": "78-16",
+      "examId": 78,
+      "number": 16,
+      "answer": 3,
+      "acceptedAnswers": [
+        3
+      ],
+      "points": 2,
+      "page": 4,
+      "column": "R",
+      "image": "assets/78/q16.webp",
+      "width": 814,
+      "height": 869
+    },
+    {
+      "id": "78-17",
+      "examId": 78,
+      "number": 17,
+      "answer": 5,
+      "acceptedAnswers": [
+        5
+      ],
+      "points": 2,
+      "page": 5,
+      "column": "L",
+      "image": "assets/78/q17.webp",
+      "width": 814,
+      "height": 1092
+    },
+    {
+      "id": "78-18",
+      "examId": 78,
+      "number": 18,
+      "answer": 4,
+      "acceptedAnswers": [
+        4
+      ],
+      "points": 2,
+      "page": 5,
+      "column": "L",
+      "image": "assets/78/q18.webp",
+      "width": 814,
+      "height": 1042
+    },
+    {
+      "id": "78-19",
+      "examId": 78,
+      "number": 19,
+      "answer": 1,
+      "acceptedAnswers": [
+        1
+      ],
+      "points": 3,
+      "page": 5,
+      "column": "R",
+      "image": "assets/78/q19.webp",
+      "width": 814,
+      "height": 916
+    },
+    {
+      "id": "78-20",
+      "examId": 78,
+      "number": 20,
+      "answer": 5,
+      "acceptedAnswers": [
+        5
+      ],
+      "points": 3,
+      "page": 5,
+      "column": "R",
+      "image": "assets/78/q20.webp",
+      "width": 814,
+      "height": 975
+    },
+    {
+      "id": "78-21",
+      "examId": 78,
+      "number": 21,
+      "answer": 1,
+      "acceptedAnswers": [
+        1
+      ],
+      "points": 3,
+      "page": 6,
+      "column": "L",
+      "image": "assets/78/q21.webp",
+      "width": 814,
+      "height": 627
+    },
+    {
+      "id": "78-22",
+      "examId": 78,
+      "number": 22,
+      "answer": 4,
+      "acceptedAnswers": [
+        4
+      ],
+      "points": 2,
+      "page": 6,
+      "column": "L",
+      "image": "assets/78/q22.webp",
+      "width": 814,
+      "height": 822
+    },
+    {
+      "id": "78-23",
+      "examId": 78,
+      "number": 23,
+      "answer": 1,
+      "acceptedAnswers": [
+        1
+      ],
+      "points": 3,
+      "page": 6,
+      "column": "L",
+      "image": "assets/78/q23.webp",
+      "width": 814,
+      "height": 627
+    },
+    {
+      "id": "78-24",
+      "examId": 78,
+      "number": 24,
+      "answer": 5,
+      "acceptedAnswers": [
+        5
+      ],
+      "points": 1,
+      "page": 6,
+      "column": "R",
+      "image": "assets/78/q24.webp",
+      "width": 814,
+      "height": 1145
+    },
+    {
+      "id": "78-25",
+      "examId": 78,
+      "number": 25,
+      "answer": 1,
+      "acceptedAnswers": [
+        1
+      ],
+      "points": 2,
+      "page": 6,
+      "column": "R",
+      "image": "assets/78/q25.webp",
+      "width": 814,
+      "height": 846
+    },
+    {
+      "id": "78-26",
+      "examId": 78,
+      "number": 26,
+      "answer": 5,
+      "acceptedAnswers": [
+        5
+      ],
+      "points": 1,
+      "page": 7,
+      "column": "L",
+      "image": "assets/78/q26.webp",
+      "width": 814,
+      "height": 1247
+    },
+    {
+      "id": "78-27",
+      "examId": 78,
+      "number": 27,
+      "answer": 2,
+      "acceptedAnswers": [
+        2
+      ],
+      "points": 2,
+      "page": 7,
+      "column": "L",
+      "image": "assets/78/q27.webp",
+      "width": 814,
+      "height": 811
+    },
+    {
+      "id": "78-28",
+      "examId": 78,
+      "number": 28,
+      "answer": 2,
+      "acceptedAnswers": [
+        2
+      ],
+      "points": 2,
+      "page": 7,
+      "column": "R",
+      "image": "assets/78/q28.webp",
+      "width": 814,
+      "height": 793
+    },
+    {
+      "id": "78-29",
+      "examId": 78,
+      "number": 29,
+      "answer": 1,
+      "acceptedAnswers": [
+        1
+      ],
+      "points": 2,
+      "page": 7,
+      "column": "R",
+      "image": "assets/78/q29.webp",
+      "width": 814,
+      "height": 1211
+    },
+    {
+      "id": "78-30",
+      "examId": 78,
+      "number": 30,
+      "answer": 2,
+      "acceptedAnswers": [
+        2
+      ],
+      "points": 3,
+      "page": 8,
+      "column": "L",
+      "image": "assets/78/q30.webp",
+      "width": 814,
+      "height": 891
+    },
+    {
+      "id": "78-31",
+      "examId": 78,
+      "number": 31,
+      "answer": 4,
+      "acceptedAnswers": [
+        4
+      ],
+      "points": 2,
+      "page": 8,
+      "column": "L",
+      "image": "assets/78/q31.webp",
+      "width": 814,
+      "height": 1039
+    },
+    {
+      "id": "78-32",
+      "examId": 78,
+      "number": 32,
+      "answer": 3,
+      "acceptedAnswers": [
+        3
+      ],
+      "points": 2,
+      "page": 8,
+      "column": "R",
+      "image": "assets/78/q32.webp",
+      "width": 814,
+      "height": 729
+    },
+    {
+      "id": "78-33",
+      "examId": 78,
+      "number": 33,
+      "answer": 2,
+      "acceptedAnswers": [
+        2
+      ],
+      "points": 2,
+      "page": 8,
+      "column": "R",
+      "image": "assets/78/q33.webp",
+      "width": 814,
+      "height": 611
+    },
+    {
+      "id": "78-34",
+      "examId": 78,
+      "number": 34,
+      "answer": 4,
+      "acceptedAnswers": [
+        4
+      ],
+      "points": 1,
+      "page": 8,
+      "column": "R",
+      "image": "assets/78/q34.webp",
+      "width": 814,
+      "height": 718
+    },
+    {
+      "id": "78-35",
+      "examId": 78,
+      "number": 35,
+      "answer": 3,
+      "acceptedAnswers": [
+        3
+      ],
+      "points": 3,
+      "page": 9,
+      "column": "L",
+      "image": "assets/78/q35.webp",
+      "width": 814,
+      "height": 1002
+    },
+    {
+      "id": "78-36",
+      "examId": 78,
+      "number": 36,
+      "answer": 1,
+      "acceptedAnswers": [
+        1
+      ],
+      "points": 1,
+      "page": 9,
+      "column": "L",
+      "image": "assets/78/q36.webp",
+      "width": 814,
+      "height": 814
+    },
+    {
+      "id": "78-37",
+      "examId": 78,
+      "number": 37,
+      "answer": 3,
+      "acceptedAnswers": [
+        3
+      ],
+      "points": 3,
+      "page": 9,
+      "column": "R",
+      "image": "assets/78/q37.webp",
+      "width": 814,
+      "height": 1018
+    },
+    {
+      "id": "78-38",
+      "examId": 78,
+      "number": 38,
+      "answer": 4,
+      "acceptedAnswers": [
+        4
+      ],
+      "points": 2,
+      "page": 9,
+      "column": "R",
+      "image": "assets/78/q38.webp",
+      "width": 814,
+      "height": 896
+    },
+    {
+      "id": "78-39",
+      "examId": 78,
+      "number": 39,
+      "answer": 2,
+      "acceptedAnswers": [
+        2
+      ],
+      "points": 2,
+      "page": 10,
+      "column": "L",
+      "image": "assets/78/q39.webp",
+      "width": 814,
+      "height": 817
+    },
+    {
+      "id": "78-40",
+      "examId": 78,
+      "number": 40,
+      "answer": 4,
+      "acceptedAnswers": [
+        4
+      ],
+      "points": 2,
+      "page": 10,
+      "column": "L",
+      "image": "assets/78/q40.webp",
+      "width": 814,
+      "height": 914
+    },
+    {
+      "id": "78-41",
+      "examId": 78,
+      "number": 41,
+      "answer": 2,
+      "acceptedAnswers": [
+        2
+      ],
+      "points": 2,
+      "page": 10,
+      "column": "R",
+      "image": "assets/78/q41.webp",
+      "width": 814,
+      "height": 1060
+    },
+    {
+      "id": "78-42",
+      "examId": 78,
+      "number": 42,
+      "answer": 1,
+      "acceptedAnswers": [
+        1
+      ],
+      "points": 2,
+      "page": 10,
+      "column": "R",
+      "image": "assets/78/q42.webp",
+      "width": 814,
+      "height": 1012
+    },
+    {
+      "id": "78-43",
+      "examId": 78,
+      "number": 43,
+      "answer": 1,
+      "acceptedAnswers": [
+        1
+      ],
+      "points": 2,
+      "page": 11,
+      "column": "L",
+      "image": "assets/78/q43.webp",
+      "width": 814,
+      "height": 1031
+    },
+    {
+      "id": "78-44",
+      "examId": 78,
+      "number": 44,
+      "answer": 5,
+      "acceptedAnswers": [
+        5
+      ],
+      "points": 2,
+      "page": 11,
+      "column": "L",
+      "image": "assets/78/q44.webp",
+      "width": 814,
+      "height": 846
+    },
+    {
+      "id": "78-45",
+      "examId": 78,
+      "number": 45,
+      "answer": 5,
+      "acceptedAnswers": [
+        5
+      ],
+      "points": 1,
+      "page": 11,
+      "column": "R",
+      "image": "assets/78/q45.webp",
+      "width": 814,
+      "height": 872
+    },
+    {
+      "id": "78-46",
+      "examId": 78,
+      "number": 46,
+      "answer": 2,
+      "acceptedAnswers": [
+        2
+      ],
+      "points": 2,
+      "page": 11,
+      "column": "R",
+      "image": "assets/78/q46.webp",
+      "width": 814,
+      "height": 944
+    },
+    {
+      "id": "78-47",
+      "examId": 78,
+      "number": 47,
+      "answer": 2,
+      "acceptedAnswers": [
+        2
+      ],
+      "points": 1,
+      "page": 12,
+      "column": "L",
+      "image": "assets/78/q47.webp",
+      "width": 814,
+      "height": 1001
+    },
+    {
+      "id": "78-48",
+      "examId": 78,
+      "number": 48,
+      "answer": 5,
+      "acceptedAnswers": [
+        5
+      ],
+      "points": 3,
+      "page": 12,
+      "column": "L",
+      "image": "assets/78/q48.webp",
+      "width": 814,
+      "height": 890
+    },
+    {
+      "id": "78-49",
+      "examId": 78,
+      "number": 49,
+      "answer": 2,
+      "acceptedAnswers": [
+        2
+      ],
+      "points": 2,
+      "page": 12,
+      "column": "R",
+      "image": "assets/78/q49.webp",
+      "width": 814,
+      "height": 869
+    },
+    {
+      "id": "78-50",
+      "examId": 78,
+      "number": 50,
+      "answer": 5,
+      "acceptedAnswers": [
+        5
+      ],
+      "points": 2,
+      "page": 12,
+      "column": "R",
+      "image": "assets/78/q50.webp",
+      "width": 814,
+      "height": 1103
+    }
+  ]
+}

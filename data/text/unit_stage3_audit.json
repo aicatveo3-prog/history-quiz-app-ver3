@@ -1,0 +1,122 @@
+{
+  "generatedAt": "2026-11-28T18:38:57.392918+00:00",
+  "totalQuestions": 1050,
+  "missingCount": 0,
+  "duplicateCount": 0,
+  "zeroCountThemes": [],
+  "stage2Changes": {
+    "totalThemeChangesFromStage1": 258,
+    "totalEraChangesFromStage1": 105,
+    "unchangedFromStage1": 792
+  },
+  "eraCounts": [
+    {
+      "id": "01",
+      "name": "선사 · 고조선 · 여러 나라",
+      "count": 46
+    },
+    {
+      "id": "02",
+      "name": "삼국 시대 · 가야",
+      "count": 80
+    },
+    {
+      "id": "03",
+      "name": "남북국 시대 · 후삼국",
+      "count": 81
+    },
+    {
+      "id": "04",
+      "name": "고려 시대",
+      "count": 166
+    },
+    {
+      "id": "05",
+      "name": "조선 전기",
+      "count": 88
+    },
+    {
+      "id": "06",
+      "name": "조선 후기",
+      "count": 111
+    },
+    {
+      "id": "07",
+      "name": "개항기 · 대한제국",
+      "count": 142
+    },
+    {
+      "id": "08",
+      "name": "일제 강점기",
+      "count": 162
+    },
+    {
+      "id": "09",
+      "name": "현대사",
+      "count": 122
+    },
+    {
+      "id": "10",
+      "name": "시대 통합 · 지역사",
+      "count": 52
+    }
+  ],
+  "specialCounts": [
+    {
+      "id": "special-artifact",
+      "name": "유물 · 문화유산 · 작품",
+      "count": 61
+    },
+    {
+      "id": "special-timeline",
+      "name": "연표 · 사건 순서 · 사이 시기",
+      "count": 119
+    },
+    {
+      "id": "special-region",
+      "name": "지역사 · 지도",
+      "count": 34
+    },
+    {
+      "id": "special-cross",
+      "name": "시대 비교 · 통사",
+      "count": 51
+    }
+  ],
+  "outlierCount": 3,
+  "outliers": [
+    {
+      "id": "63-46",
+      "number": 46,
+      "era": "04",
+      "theme": "04-9",
+      "expectedBand": [
+        11,
+        18
+      ],
+      "stem": "(가)에 해당하는 문화유산으로 옳은 것은?"
+    },
+    {
+      "id": "68-48",
+      "number": 48,
+      "era": "02",
+      "theme": "02-6",
+      "expectedBand": [
+        3,
+        8
+      ],
+      "stem": "교사의 질문에 대한 학생의 답으로 옳은 것은?"
+    },
+    {
+      "id": "69-48",
+      "number": 48,
+      "era": "03",
+      "theme": "03-1",
+      "expectedBand": [
+        6,
+        11
+      ],
+      "stem": "밑줄 그은 '왕'의 업적으로 옳은 것은?"
+    }
+  ]
+}

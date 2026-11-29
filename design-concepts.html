@@ -1,0 +1,1201 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>버전 3 디자인 시안 4종 비교 · 홈 &amp; 풀이 방식</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Pretendard Variable", "Pretendard", -apple-system, "Malgun Gothic", sans-serif;
+      word-break: keep-all;
+      background: #16181c;
+      color: #f3f4f6;
+      min-height: 100vh;
+    }
+    .num { font-variant-numeric: tabular-nums; }
+    .serif { font-family: "Noto Serif KR", "Batang", serif; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* ===== TOP SHOWCASE SWITCHER BAR ===== */
+    .switcher-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #111317;
+      border-bottom: 1px solid #292e38;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .switcher-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .switcher-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #e5e7eb;
+      margin-right: 4px;
+    }
+    .concept-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .c-tab {
+      border: 1px solid #303642;
+      background: #1a1e26;
+      color: #aeb6c4;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: background-color 140ms, border-color 140ms, color 140ms;
+    }
+    .c-tab:hover { background: #232936; color: #fff; }
+    .c-tab.is-active {
+      background: #ffffff;
+      color: #111317;
+      border-color: #ffffff;
+    }
+    .view-toggle {
+      display: inline-flex;
+      background: #1a1e26;
+      border: 1px solid #303642;
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .v-btn {
+      border: none;
+      background: transparent;
+      color: #9ca3af;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .v-btn.is-active {
+      background: #3b82f6;
+      color: #ffffff;
+    }
+    .back-real {
+      color: #9ca3af;
+      font-size: 0.78rem;
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #2b313d;
+    }
+    .back-real:hover { color: #fff; border-color: #4b5563; }
+
+    .concept-banner {
+      background: #1a1e26;
+      border-bottom: 1px solid #292e38;
+      padding: 10px 24px;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .concept-banner strong { color: #ffffff; }
+
+    .stage-pane { display: none; min-height: calc(100vh - 102px); }
+    .stage-pane.is-active { display: block; }
+
+    /* ================================================================
+       CONCEPT 1: SWISS MATRIX (1,050문항 정복 지도 + 초집중 선지 소거)
+    ================================================================ */
+    .c1 {
+      background: #fafafa;
+      color: #0e1012;
+      min-height: calc(100vh - 102px);
+    }
+    .c1-nav {
+      border-bottom: 2px solid #0e1012;
+      padding: 14px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+    }
+    .c1-brand {
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: -0.03em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .c1-dot { width: 10px; height: 10px; background: #d9381e; display: inline-block; }
+    .c1-wrap { max-width: 1360px; margin: 0 auto; padding: 32px; }
+    .c1-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 32px;
+      align-items: start;
+    }
+    .c1-h1 {
+      margin: 0 0 8px;
+      font-size: 2.1rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.15;
+    }
+    .c1-sub { margin: 0 0 22px; color: #525860; font-size: 0.92rem; }
+
+    /* 21x50 Matrix */
+    .c1-matrix-box {
+      background: #ffffff;
+      border: 2px solid #0e1012;
+      padding: 18px 20px;
+    }
+    .c1-matrix-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .c1-legend { display: flex; gap: 14px; font-weight: 600; color: #4b5563; }
+    .c1-sq { width: 10px; height: 10px; display: inline-block; margin-right: 4px; vertical-align: middle; }
+    .c1-row {
+      display: grid;
+      grid-template-columns: 44px 1fr 48px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .c1-rlabel { font-size: 0.74rem; font-weight: 800; color: #111; }
+    .c1-cells {
+      display: grid;
+      grid-template-columns: repeat(50, minmax(0, 1fr));
+      gap: 2px;
+    }
+    .c1-cell {
+      aspect-ratio: 1;
+      background: #e5e7eb;
+      border-radius: 1px;
+      transition: transform 100ms;
+    }
+    .c1-cell:hover { transform: scale(1.7); z-index: 3; outline: 1px solid #000; }
+    .c1-cell.ok { background: #111827; }
+    .c1-cell.no { background: #d9381e; }
+    .c1-cell.bm { background: #d97706; }
+    .c1-rscore { font-size: 0.74rem; font-weight: 700; text-align: right; color: #525860; }
+
+    /* Custom Drill Builder */
+    .c1-side {
+      background: #ffffff;
+      border: 2px solid #0e1012;
+      padding: 20px;
+    }
+    .c1-side h3 { margin: 0 0 14px; font-size: 1rem; font-weight: 900; letter-spacing: -0.02em; }
+    .c1-field { margin-bottom: 14px; }
+    .c1-field label { display: block; font-size: 0.75rem; font-weight: 800; margin-bottom: 6px; color: #4b5563; }
+    .c1-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .c1-pill {
+      border: 1.5px solid #0e1012;
+      background: #fff;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .c1-pill.on { background: #0e1012; color: #fff; }
+    .c1-cta {
+      width: 100%;
+      padding: 12px;
+      background: #d9381e;
+      color: #fff;
+      border: 2px solid #0e1012;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    /* Concept 1 Study (Zen + Elimination + Confidence) */
+    .c1-study {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+    .c1-study-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid #0e1012;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+    .c1-paper {
+      background: #fff;
+      border: 1.5px solid #0e1012;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .c1-paper img { max-width: 100%; width: 640px; height: auto; }
+    .c1-ans-bar {
+      background: #fff;
+      border: 2px solid #0e1012;
+      padding: 16px;
+    }
+    .c1-elim-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .c1-choice {
+      border: 1.5px solid #0e1012;
+      background: #fff;
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      position: relative;
+    }
+    .c1-choice.sel { background: #0e1012; color: #fff; }
+    .c1-choice.elim { opacity: 0.32; text-decoration: line-through; background: #f3f4f6; }
+    .c1-choice-hint { font-size: 0.68rem; font-weight: 600; opacity: 0.7; }
+    .c1-conf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    /* ================================================================
+       CONCEPT 2: HERITAGE BOOKSHELF (21권 시험지 서가 + 1급 낙관 도장)
+    ================================================================ */
+    .c2 {
+      background: #ede9df;
+      color: #1f1d19;
+      min-height: calc(100vh - 102px);
+    }
+    .c2-nav {
+      background: #f7f4ec;
+      border-bottom: 1px solid #d7d0c0;
+      padding: 14px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .c2-wrap { max-width: 1260px; margin: 0 auto; padding: 36px 28px 64px; }
+    .c2-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 30px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .c2-h1 { margin: 0; font-size: 1.9rem; font-weight: 700; letter-spacing: -0.02em; }
+    .c2-shelf {
+      background: #e3ddd0;
+      border: 1px solid #cec6b4;
+      border-radius: 12px;
+      padding: 28px 24px 0;
+      margin-bottom: 24px;
+      box-shadow: inset 0 -10px 0 #c6bba6;
+    }
+    .c2-shelf-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #6b6354;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .c2-books {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 12px;
+      padding-bottom: 16px;
+      align-items: end;
+    }
+    .c2-book {
+      position: relative;
+      background: #faf8f2;
+      border: 1px solid #c9c0ad;
+      border-left: 7px solid #1b4d42;
+      border-radius: 3px 8px 8px 3px;
+      padding: 14px 12px 12px;
+      height: 164px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 2px 4px 10px rgba(31, 29, 25, 0.08);
+      transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms;
+    }
+    .c2-book:hover {
+      transform: translateY(-8px);
+      box-shadow: 4px 12px 22px rgba(31, 29, 25, 0.14);
+    }
+    .c2-book.is-old { border-left-color: #6b5b47; }
+    .c2-book.is-active {
+      border-left-color: #b83025;
+      background: #fffdf8;
+      height: 174px;
+    }
+    .c2-ribbon {
+      position: absolute;
+      top: -1px;
+      right: 12px;
+      width: 14px;
+      height: 28px;
+      background: #b83025;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+    }
+    .c2-book-no { font-size: 1.25rem; font-weight: 900; line-height: 1.1; }
+    .c2-book-sub { font-size: 0.72rem; color: #6e675a; margin-top: 3px; }
+    .c2-stamp {
+      align-self: flex-end;
+      border: 2px solid #b83025;
+      color: #b83025;
+      background: rgba(184, 48, 37, 0.07);
+      padding: 2px 7px;
+      font-weight: 900;
+      font-size: 0.78rem;
+      border-radius: 3px;
+      transform: rotate(-4deg);
+    }
+    .c2-stamp.s2 { border-color: #1b4d42; color: #1b4d42; background: rgba(27, 77, 66, 0.07); }
+
+    /* Concept 2 Study (Museum Folio Spread) */
+    .c2-spread {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 24px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      background: #faf8f2;
+      border: 1px solid #cdc5b3;
+      box-shadow: 0 12px 32px rgba(31, 29, 25, 0.1);
+      margin-top: 24px;
+    }
+    .c2-page-l {
+      padding: 26px 30px;
+      border-right: 1px solid #d8d1c2;
+      background: linear-gradient(90deg, #faf8f2 92%, #efeadd 100%);
+    }
+    .c2-page-r {
+      padding: 26px 30px;
+      background: linear-gradient(270deg, #faf8f2 92%, #f2ede2 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .c2-page-l img, .c2-page-r img { max-width: 100%; height: auto; border: 1px solid #e3dccd; background: #fff; padding: 10px; }
+
+    /* ================================================================
+       CONCEPT 3: STUDY DESK & HIGHLIGHTER (오늘의 미션 + 직접 형광펜 밑줄)
+    ================================================================ */
+    .c3 {
+      background: #f2efe9;
+      color: #24211d;
+      min-height: calc(100vh - 102px);
+    }
+    .c3-wrap { max-width: 1180px; margin: 0 auto; padding: 30px 24px 64px; }
+    .c3-missions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 22px 0 28px;
+    }
+    .c3-mission {
+      background: #fffdf9;
+      border: 1px solid #e2dccf;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 4px 14px rgba(36, 33, 29, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .c3-m-tag {
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .c3-m-tag.t1 { background: #fef08a; color: #713f12; }
+    .c3-m-tag.t2 { background: #dbeafe; color: #1e40af; }
+    .c3-m-tag.t3 { background: #fee2e2; color: #991b1b; }
+    .c3-mission h3 { margin: 0; font-size: 1.08rem; }
+    .c3-mission p { margin: 0; font-size: 0.85rem; color: #615b52; flex: 1; }
+    .c3-m-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      background: #24211d;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+    .c3-sticky-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 18px;
+    }
+    .c3-notebook {
+      background: #fffdf9;
+      border: 1px solid #e2dccf;
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .c3-postit {
+      background: #fef9c3;
+      border: 1px solid #fde047;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Concept 3 Study — Real Interactive Highlighter Canvas Demo */
+    .c3-study {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 24px 60px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 20px;
+      align-items: start;
+    }
+    .c3-penbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fffdf9;
+      border: 1px solid #e2dccf;
+      border-radius: 12px;
+      padding: 8px 14px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .c3-pens { display: flex; gap: 6px; align-items: center; }
+    .pen-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #d6cfc2;
+      background: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pen-btn.is-active { border-color: #24211d; background: #f3efe6; }
+    .pen-swatch { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+    .c3-canvas-wrap {
+      position: relative;
+      background: #fff;
+      border: 1px solid #dfd8ca;
+      border-radius: 14px;
+      padding: 16px;
+      overflow: hidden;
+      text-align: center;
+      user-select: none;
+    }
+    .c3-canvas-inner {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+    }
+    .c3-canvas-inner img {
+      display: block;
+      max-width: 100%;
+      width: 660px;
+      height: auto;
+      pointer-events: none;
+    }
+    #demo-draw {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* ================================================================
+       CONCEPT 4: DARK COCKPIT (브라우저 탭 워크스페이스 + 콤보 스피드 드릴)
+    ================================================================ */
+    .c4 {
+      background: #0b0e14;
+      color: #e6edf3;
+      min-height: calc(100vh - 102px);
+    }
+    .c4-tabbar {
+      background: #111621;
+      border-bottom: 1px solid #1f2937;
+      padding: 8px 20px 0;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .c4-wtab {
+      padding: 9px 16px;
+      border-radius: 10px 10px 0 0;
+      border: 1px solid transparent;
+      border-bottom: none;
+      background: transparent;
+      color: #8b949e;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .c4-wtab.is-active {
+      background: #0b0e14;
+      border-color: #1f2937;
+      color: #2dd4bf;
+    }
+    .c4-wrap { max-width: 1240px; margin: 0 auto; padding: 28px 24px 64px; }
+    .c4-topgrid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    .c4-card {
+      background: #131926;
+      border: 1px solid #222c3e;
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .c4-combo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.14);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      color: #2dd4bf;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .c4-drill-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .c4-drill {
+      background: #131926;
+      border: 1px solid #222c3e;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .c4-drill:hover { border-color: #2dd4bf; }
+    .c4-btn {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: none;
+      background: #2dd4bf;
+      color: #081217;
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+
+    /* Concept 4 Study — Night Inverted Paper + Speed Bar */
+    .c4-study {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+    .c4-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #131926;
+      border: 1px solid #222c3e;
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin-bottom: 16px;
+    }
+    .c4-paper-dark {
+      background: #141922;
+      border: 1px solid #263145;
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .c4-paper-dark img {
+      max-width: 100%;
+      width: 640px;
+      height: auto;
+      filter: invert(0.91) hue-rotate(180deg) contrast(1.05);
+      border-radius: 6px;
+    }
+    .c4-dock {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr) 150px;
+      gap: 8px;
+    }
+    .c4-opt {
+      height: 50px;
+      border-radius: 10px;
+      border: 1.5px solid #2d3a50;
+      background: #131926;
+      color: #e6edf3;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+    .c4-opt:hover { border-color: #2dd4bf; color: #2dd4bf; }
+
+    @media (max-width: 960px) {
+      .c1-hero, .c3-missions, .c3-sticky-row, .c3-study, .c4-topgrid, .c4-drill-grid, .c2-spread {
+        grid-template-columns: 1fr;
+      }
+      .c2-books { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .c4-dock { grid-template-columns: repeat(5, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="switcher-bar">
+    <div class="switcher-left">
+      <span class="switcher-title">버전 3 디자인 시안 4종 비교</span>
+      <div class="concept-tabs" role="tablist">
+        <button type="button" class="c-tab is-active" data-c="1">1안 · 스위스 정복 지도</button>
+        <button type="button" class="c-tab" data-c="2">2안 · 21권 시험지 책장</button>
+        <button type="button" class="c-tab" data-c="3">3안 · 스터디 노트 &amp; 형광펜</button>
+        <button type="button" class="c-tab" data-c="4">4안 · 다크 콕핏 &amp; 콤보 드릴</button>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="view-toggle" role="group" aria-label="화면 전환">
+        <button type="button" class="v-btn is-active" data-v="home">홈 화면</button>
+        <button type="button" class="v-btn" data-v="study">문제 풀이 화면</button>
+      </div>
+      <a class="back-real" href="index.html">← 현재 버전 3로 돌아가기</a>
+    </div>
+  </div>
+
+  <div class="concept-banner" id="concept-desc">
+    <span><strong>1안 · 스위스 정복 지도</strong> — 21회차×50문항(1,050칸) 전체를 한눈에 채워가는 픽셀 지도 + 맞춤 출제기 + 선지 소거(X)·확신도 풀이</span>
+    <span style="font-size:0.78rem;color:#94a3b8;">※ 디자인 비교용 시안 (일부 샘플 진행 데이터 표시)</span>
+  </div>
+
+  <!-- ==================== 1안: SWISS MATRIX ==================== -->
+  <section class="stage-pane is-active" data-pane="1-home">
+    <div class="c1">
+      <div class="c1-nav">
+        <div class="c1-brand"><span class="c1-dot"></span><span>KHPT 1050 MATRIX</span></div>
+        <div style="display:flex;gap:16px;font-size:0.82rem;font-weight:700;">
+          <span>정복률 24.8% (260/1,050)</span>
+          <span style="color:#d9381e;">오답 38</span>
+        </div>
+      </div>
+      <div class="c1-wrap">
+        <div class="c1-hero">
+          <div>
+            <h1 class="c1-h1">1,050문항 정복 지도</h1>
+            <p class="c1-sub">61회부터 81회까지 모든 문항이 한 화면에 펼쳐집니다. 아무 칸이나 누르면 즉시 그 문항으로 점프합니다.</p>
+            <div class="c1-matrix-box">
+              <div class="c1-matrix-head">
+                <span class="num">21 ROUNDS × 50 QUESTIONS</span>
+                <div class="c1-legend">
+                  <span><i class="c1-sq" style="background:#111827"></i>정답</span>
+                  <span><i class="c1-sq" style="background:#d9381e"></i>오답</span>
+                  <span><i class="c1-sq" style="background:#d97706"></i>북마크</span>
+                  <span><i class="c1-sq" style="background:#e5e7eb"></i>미풀이</span>
+                </div>
+              </div>
+              <div id="swiss-matrix"></div>
+            </div>
+          </div>
+          <aside class="c1-side">
+            <h3>즉석 맞춤 출제기</h3>
+            <div class="c1-field">
+              <label>회차 범위</label>
+              <div class="c1-pills">
+                <span class="c1-pill on">최근 5회 (77–81)</span>
+                <span class="c1-pill">전체 (61–81)</span>
+                <span class="c1-pill">오답만</span>
+              </div>
+            </div>
+            <div class="c1-field">
+              <label>배점 난이도</label>
+              <div class="c1-pills">
+                <span class="c1-pill">전체</span>
+                <span class="c1-pill on">3점 고난도만</span>
+                <span class="c1-pill">2점</span>
+              </div>
+            </div>
+            <div class="c1-field">
+              <label>문항 번호대 (시대 흐름)</label>
+              <div class="c1-pills">
+                <span class="c1-pill on">전체</span>
+                <span class="c1-pill">1–15 (고대·고려)</span>
+                <span class="c1-pill">16–30 (조선)</span>
+                <span class="c1-pill">31–50 (근현대)</span>
+              </div>
+            </div>
+            <div class="c1-field">
+              <label>문항 수</label>
+              <div class="c1-pills">
+                <span class="c1-pill on">10문항</span>
+                <span class="c1-pill">20문항</span>
+                <span class="c1-pill">50문항</span>
+              </div>
+            </div>
+            <button type="button" class="c1-cta" onclick="switchView('study')">맞춤 세트 10문항 바로 풀기 →</button>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage-pane" data-pane="1-study">
+    <div class="c1">
+      <div class="c1-nav">
+        <div class="c1-brand"><span class="c1-dot"></span><span>제81회 1번 · 젠(Zen) 포커스</span></div>
+        <div class="num" style="font-size:0.82rem;font-weight:800;">01 / 50 · [1점]</div>
+      </div>
+      <div class="c1-study">
+        <div class="c1-study-top">
+          <strong style="font-size:1.1rem;">오른쪽 클릭(또는 하단 소거)으로 오답 선지를 X 표시하며 좁혀 보세요</strong>
+          <span style="font-size:0.78rem;color:#525860;">사이드바 없음 · 초집중 1문항 뷰</span>
+        </div>
+        <div class="c1-paper">
+          <img src="data/assets/81/q01.webp" alt="제81회 1번 샘플">
+        </div>
+        <div class="c1-ans-bar">
+          <div class="c1-elim-row" id="c1-choices">
+            <button type="button" class="c1-choice elim" onclick="this.classList.toggle('elim')">①<span class="c1-choice-hint">소거됨</span></button>
+            <button type="button" class="c1-choice elim" onclick="this.classList.toggle('elim')">②<span class="c1-choice-hint">소거됨</span></button>
+            <button type="button" class="c1-choice" onclick="this.classList.toggle('elim')">③<span class="c1-choice-hint">소거 클릭</span></button>
+            <button type="button" class="c1-choice sel">④<span class="c1-choice-hint">선택됨</span></button>
+            <button type="button" class="c1-choice" onclick="this.classList.toggle('elim')">⑤<span class="c1-choice-hint">소거 클릭</span></button>
+          </div>
+          <div class="c1-conf-row">
+            <div style="display:flex;gap:8px;align-items:center;font-size:0.82rem;font-weight:700;">
+              <span>확신도:</span>
+              <span class="c1-pill on">확신함</span>
+              <span class="c1-pill">헷갈림(맞혀도 복습)</span>
+              <span class="c1-pill">찍음</span>
+            </div>
+            <button type="button" class="c1-cta" style="width:auto;padding:9px 22px;">정답 확인</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2안: HERITAGE BOOKSHELF ==================== -->
+  <section class="stage-pane" data-pane="2-home">
+    <div class="c2">
+      <div class="c2-nav">
+        <div class="serif" style="font-size:1.15rem;font-weight:900;letter-spacing:-0.02em;">史 한국사능력검정시험 기출 서가</div>
+        <div style="font-size:0.84rem;color:#5d5547;font-weight:600;">1급 인장 <strong style="color:#b83025;">4</strong> / 21권 달성</div>
+      </div>
+      <div class="c2-wrap">
+        <div class="c2-header">
+          <div>
+            <h1 class="c2-h1 serif">21권의 기출 서가</h1>
+            <p style="margin:6px 0 0;color:#625a4c;font-size:0.9rem;">책등에 마우스를 올리면 기출문제가 뽑혀 나옵니다. 80점을 넘긴 회차에는 주홍 1급 인장이 찍힙니다.</p>
+          </div>
+        </div>
+
+        <div class="c2-shelf">
+          <div class="c2-shelf-label"><span>최신 서가 · 제81회 — 제75회</span><span>신판형 7권</span></div>
+          <div class="c2-books">
+            <div class="c2-book is-active" onclick="switchView('study')">
+              <span class="c2-ribbon"></span>
+              <div><div class="c2-book-no serif num">81회</div><div class="c2-book-sub">풀이 중 · 18/50</div></div>
+              <div style="font-size:0.75rem;color:#b83025;font-weight:700;">이어 펼치기 →</div>
+            </div>
+            <div class="c2-book"><div class="c2-book-no serif num">80회<div class="c2-book-sub">50/50 완료</div></div><span class="c2-stamp serif">1급 86</span></div>
+            <div class="c2-book"><div class="c2-book-no serif num">79회<div class="c2-book-sub">50/50 완료</div></div><span class="c2-stamp serif">1급 82</span></div>
+            <div class="c2-book"><div class="c2-book-no serif num">78회<div class="c2-book-sub">50/50 완료</div></div><span class="c2-stamp s2 serif">2급 74</span></div>
+            <div class="c2-book"><div class="c2-book-no serif num">77회<div class="c2-book-sub">50/50 완료</div></div><span class="c2-stamp serif">1급 91</span></div>
+            <div class="c2-book"><div class="c2-book-no serif num">76회<div class="c2-book-sub">미개봉</div></div><span style="font-size:0.74rem;color:#8c8373;">50문항</span></div>
+            <div class="c2-book"><div class="c2-book-no serif num">75회<div class="c2-book-sub">미개봉</div></div><span style="font-size:0.74rem;color:#8c8373;">50문항</span></div>
+          </div>
+        </div>
+
+        <div class="c2-shelf">
+          <div class="c2-shelf-label"><span>중기 서가 · 제74회 — 제68회</span><span>7권</span></div>
+          <div class="c2-books">
+            <div class="c2-book"><div class="c2-book-no serif num">74회<div class="c2-book-sub">50/50 완료</div></div><span class="c2-stamp serif">1급 84</span></div>
+            <div class="c2-book"><div class="c2-book-no serif num">73회<div class="c2-book-sub">미개봉</div></div><span style="font-size:0.74rem;color:#8c8373;">50문항</span></div>
+            <div class="c2-book"><div class="c2-book-no serif num">72회<div class="c2-book-sub">공통지문 포함</div></div><span style="font-size:0.74rem;color:#8c8373;">50문항</span></div>
+            <div class="c2-book"><div class="c2-book-no serif num">71회<div class="c2-book-sub">미개봉</div></div><span style="font-size:0.74rem;color:#8c8373;">50문항</span></div>
+            <div class="c2-book"><div class="c2-book-no serif num">70회<div class="c2-book-sub">미개봉</div></div><span style="font-size:0.74rem;color:#8c8373;">50문항</span></div>
+            <div class="c2-book"><div class="c2-book-no serif num">69회<div class="c2-book-sub">공통지문 포함</div></div><span style="font-size:0.74rem;color:#8c8373;">50문항</span></div>
+            <div class="c2-book is-old"><div class="c2-book-no serif num">68회<div class="c2-book-sub">미개봉</div></div><span style="font-size:0.74rem;color:#8c8373;">50문항</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage-pane" data-pane="2-study">
+    <div class="c2" style="padding-bottom:48px;">
+      <div class="c2-nav">
+        <div class="serif" style="font-weight:700;">제61회 심화 · 도록 펼침 열람 (29–30번 공통지문)</div>
+        <span style="font-size:0.82rem;color:#6b6354;">좌측 사료 페이지 · 우측 문항 및 인장 답안</span>
+      </div>
+      <div class="c2-spread">
+        <div class="c2-page-l">
+          <div class="serif" style="font-size:0.88rem;font-weight:700;color:#1b4d42;margin-bottom:10px;">공통 사료 [29~30번]</div>
+          <img src="data/assets/61/shared_29_30.webp" alt="공통지문">
+        </div>
+        <div class="c2-page-r">
+          <div>
+            <div class="serif" style="font-size:0.88rem;font-weight:700;color:#6b6354;margin-bottom:10px;">문항 29번 · 배점 3점</div>
+            <img src="data/assets/61/q29.webp" alt="61회 29번">
+          </div>
+          <div style="margin-top:24px;padding-top:18px;border-top:1px solid #d7d0c0;">
+            <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px;">
+              <button type="button" style="height:46px;border:1.5px solid #1b4d42;background:#fff;border-radius:4px;font-weight:800;font-size:1.05rem;">①</button>
+              <button type="button" style="height:46px;border:1.5px solid #1b4d42;background:#1b4d42;color:#fff;border-radius:4px;font-weight:800;font-size:1.05rem;">②</button>
+              <button type="button" style="height:46px;border:1.5px solid #1b4d42;background:#fff;border-radius:4px;font-weight:800;font-size:1.05rem;">③</button>
+              <button type="button" style="height:46px;border:1.5px solid #1b4d42;background:#fff;border-radius:4px;font-weight:800;font-size:1.05rem;">④</button>
+              <button type="button" style="height:46px;border:1.5px solid #1b4d42;background:#fff;border-radius:4px;font-weight:800;font-size:1.05rem;">⑤</button>
+            </div>
+            <button type="button" style="width:100%;padding:12px;background:#b83025;color:#fff;border:none;border-radius:5px;font-weight:700;">인장 채점하기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3안: STUDY DESK & HIGHLIGHTER ==================== -->
+  <section class="stage-pane" data-pane="3-home">
+    <div class="c3">
+      <div class="c3-wrap">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h1 style="margin:0;font-size:1.75rem;letter-spacing:-0.03em;">오늘의 한국사 책상</h1>
+            <p style="margin:6px 0 0;color:#615b52;font-size:0.92rem;">뭘 풀지 고민하지 마세요. 오늘 바로 시작할 3가지 루틴을 꺼내 두었습니다.</p>
+          </div>
+          <span style="font-size:0.84rem;font-weight:700;color:#1b4d3e;">연속 학습 5일째</span>
+        </div>
+
+        <div class="c3-missions">
+          <div class="c3-mission">
+            <span class="c3-m-tag t1">워밍업 · 3분</span>
+            <h3>어제 틀린 오답 5문항</h3>
+            <p>79회·80회에서 틀렸던 조선 후기·개항기 문항을 가볍게 복습합니다.</p>
+            <button type="button" class="c3-m-btn" onclick="switchView('study')">오답 워밍업 시작</button>
+          </div>
+          <div class="c3-mission" style="border-color:#93c5fd;">
+            <span class="c3-m-tag t2">메인 학습 · 25분</span>
+            <h3>제81회 심화 19번부터 이어 풀기</h3>
+            <p>현재 18문항 완료 (정답 15 · 오답 3). 형광펜 필기가 저장되어 있습니다.</p>
+            <button type="button" class="c3-m-btn" style="background:#1d4ed8;" onclick="switchView('study')">제81회 이어 풀기</button>
+          </div>
+          <div class="c3-mission">
+            <span class="c3-m-tag t3">약점 저격 · 10분</span>
+            <h3>3점 고난도 문항 10문제 챌린지</h3>
+            <p>당락을 가르는 3점 배점 문항만 모아서 실전 감각을 끌어올립니다.</p>
+            <button type="button" class="c3-m-btn" onclick="switchView('study')">3점 챌린지 시작</button>
+          </div>
+        </div>
+
+        <div class="c3-sticky-row">
+          <div class="c3-notebook">
+            <strong style="font-size:0.95rem;">전체 회차 빠른 선택 (61–81회)</strong>
+            <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;">
+              <span class="c1-pill on" style="border-radius:8px;border-color:#24211d;">81회 (진행 중)</span>
+              <span class="c1-pill" style="border-radius:8px;border-color:#d6cfc2;">80회 · 86점</span>
+              <span class="c1-pill" style="border-radius:8px;border-color:#d6cfc2;">79회 · 82점</span>
+              <span class="c1-pill" style="border-radius:8px;border-color:#d6cfc2;">78회 · 74점</span>
+              <span class="c1-pill" style="border-radius:8px;border-color:#d6cfc2;">77회</span>
+              <span class="c1-pill" style="border-radius:8px;border-color:#d6cfc2;">76회</span>
+              <span class="c1-pill" style="border-radius:8px;border-color:#d6cfc2;">75회</span>
+              <span class="c1-pill" style="border-radius:8px;border-color:#d6cfc2;">74회 … 61회</span>
+            </div>
+          </div>
+          <div class="c3-postit">
+            <strong style="font-size:0.92rem;color:#713f12;">내 포스트잇 오답 키워드</strong>
+            <ul style="margin:10px 0 0;padding-left:18px;font-size:0.84rem;color:#574212;line-height:1.7;">
+              <li>#광개토대왕 vs #장수왕 (남진·평양 천도 구분)</li>
+              <li>#63회 42번: 메러디스 빅토리호 공식 전원 정답</li>
+              <li>#갑오개혁 1차 군국기무처 vs 2차 홍범14조</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage-pane" data-pane="3-study">
+    <div class="c3">
+      <div class="c3-study">
+        <div>
+          <div class="c3-penbar">
+            <div class="c3-pens">
+              <button type="button" class="pen-btn is-active" data-pen="hl"><i class="pen-swatch" style="background:#fde047;"></i>형광펜</button>
+              <button type="button" class="pen-btn" data-pen="red"><i class="pen-swatch" style="background:#dc2626;"></i>빨간펜 밑줄</button>
+              <button type="button" class="pen-btn" data-pen="blue"><i class="pen-swatch" style="background:#2563eb;"></i>파란펜</button>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span style="font-size:0.78rem;color:#615b52;">문제 위에서 마우스로 직접 밑줄을 그어 보세요!</span>
+              <button type="button" class="pen-btn" id="clear-draw">필기 지우기</button>
+            </div>
+          </div>
+          <div class="c3-canvas-wrap">
+            <div class="c3-canvas-inner">
+              <img src="data/assets/81/q50.webp" alt="필기 테스트용 81회 50번">
+              <canvas id="demo-draw"></canvas>
+            </div>
+          </div>
+        </div>
+        <aside style="display:flex;flex-direction:column;gap:14px;">
+          <div class="c3-notebook">
+            <strong style="font-size:0.88rem;">답안 &amp; 선지 소거</strong>
+            <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0;">
+              <button type="button" style="height:44px;border-radius:10px;border:1.5px solid #d6cfc2;background:#fff;font-weight:800;">①</button>
+              <button type="button" style="height:44px;border-radius:10px;border:1.5px solid #1d4ed8;background:#1d4ed8;color:#fff;font-weight:800;">②</button>
+              <button type="button" style="height:44px;border-radius:10px;border:1.5px solid #d6cfc2;background:#fff;font-weight:800;">③</button>
+              <button type="button" style="height:44px;border-radius:10px;border:1.5px solid #d6cfc2;background:#fff;font-weight:800;">④</button>
+              <button type="button" style="height:44px;border-radius:10px;border:1.5px solid #d6cfc2;background:#fff;font-weight:800;">⑤</button>
+            </div>
+            <button type="button" class="c3-m-btn" style="width:100%;background:#1d4ed8;">정답 확인</button>
+          </div>
+          <div class="c3-postit">
+            <strong style="font-size:0.85rem;color:#713f12;">이 문항 포스트잇 메모</strong>
+            <textarea style="width:100%;height:110px;margin-top:8px;border:none;background:transparent;font-size:0.84rem;resize:none;color:#422006;" placeholder="예: 불로동 고분군 + 경상 감영 + 2·28 민주 운동 = 대구!">#대구 #국채보상운동
+불로동 고분군, 계산 성당, 2·28 민주 운동 → 대구 확정!</textarea>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4안: DARK COCKPIT ==================== -->
+  <section class="stage-pane" data-pane="4-home">
+    <div class="c4">
+      <div class="c4-tabbar">
+        <button type="button" class="c4-wtab is-active">대시보드</button>
+        <button type="button" class="c4-wtab" onclick="switchView('study')">제81회 (18/50)</button>
+        <button type="button" class="c4-wtab" onclick="switchView('study')">제63회 (42번)</button>
+        <button type="button" class="c4-wtab">오답 14문항</button>
+        <button type="button" class="c4-wtab">+ 회차 탭 열기</button>
+      </div>
+      <div class="c4-wrap">
+        <div class="c4-topgrid">
+          <div class="c4-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <span class="c4-combo-pill">최고 14연속 정답 · 평균 28초/문항</span>
+              <span class="num" style="font-size:0.82rem;color:#8b949e;">최근 5회 평균 83.4점</span>
+            </div>
+            <h1 style="margin:0 0 8px;font-size:1.55rem;letter-spacing:-0.02em;">바로 이어서 집중 풀이</h1>
+            <p style="margin:0 0 18px;color:#94a3b8;font-size:0.88rem;">야간 반전 시험지와 키보드 중심 콕핏으로 눈의 피로 없이 빠르게 회독합니다.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="c4-btn" onclick="switchView('study')">제81회 19번 바로 재개</button>
+              <button type="button" class="c4-btn" style="background:#1e293b;color:#e2e8f0;border:1px solid #334155;" onclick="switchView('study')">스피드 드릴 10문항</button>
+            </div>
+          </div>
+          <div class="c4-card">
+            <div style="font-size:0.8rem;font-weight:700;color:#94a3b8;margin-bottom:10px;">최근 회차 점수 상승 커브</div>
+            <svg viewBox="0 0 320 120" width="100%" height="120">
+              <line x1="24" y1="30" x2="310" y2="30" stroke="#2dd4bf" stroke-dasharray="3 3" stroke-opacity="0.45"/>
+              <text x="0" y="34" fill="#2dd4bf" font-size="10">80</text>
+              <line x1="24" y1="60" x2="310" y2="60" stroke="#334155" stroke-dasharray="3 3"/>
+              <text x="0" y="64" fill="#64748b" font-size="10">60</text>
+              <polyline fill="none" stroke="#2dd4bf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="34,72 100,56 168,48 236,34 300,22"/>
+              <circle cx="34" cy="72" r="4" fill="#2dd4bf"/><circle cx="100" cy="56" r="4" fill="#2dd4bf"/>
+              <circle cx="168" cy="48" r="4" fill="#2dd4bf"/><circle cx="236" cy="34" r="4" fill="#2dd4bf"/>
+              <circle cx="300" cy="22" r="5" fill="#f59e0b"/>
+              <text x="34" y="108" fill="#64748b" font-size="10" text-anchor="middle">76회</text>
+              <text x="100" y="108" fill="#64748b" font-size="10" text-anchor="middle">77회</text>
+              <text x="168" y="108" fill="#64748b" font-size="10" text-anchor="middle">78회</text>
+              <text x="236" y="108" fill="#64748b" font-size="10" text-anchor="middle">79회</text>
+              <text x="300" y="108" fill="#f59e0b" font-size="10" text-anchor="middle">80회</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="c4-drill-grid">
+          <div class="c4-drill">
+            <strong style="color:#f59e0b;">3점 고난도 타임어택</strong>
+            <span style="font-size:0.82rem;color:#94a3b8;">61~81회 3점 문항 중 랜덤 10문항 · 문항당 30초 목표</span>
+          </div>
+          <div class="c4-drill">
+            <strong style="color:#2dd4bf;">공통지문 세트 집중 (7세트)</strong>
+            <span style="font-size:0.82rem;color:#94a3b8;">61·62·63·66·67·69·72회 사료 통합 14문항만 돌파</span>
+          </div>
+          <div class="c4-drill">
+            <strong style="color:#f87171;">오답 제로 챌린지</strong>
+            <span style="font-size:0.82rem;color:#94a3b8;">틀린 문항 전부 맞힐 때까지 무한 순환</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage-pane" data-pane="4-study">
+    <div class="c4">
+      <div class="c4-tabbar">
+        <button type="button" class="c4-wtab" onclick="switchView('home')">대시보드</button>
+        <button type="button" class="c4-wtab is-active">제81회 (19/50)</button>
+        <button type="button" class="c4-wtab">제63회 (42번)</button>
+        <button type="button" class="c4-wtab">오답 14문항</button>
+      </div>
+      <div class="c4-study">
+        <div class="c4-hud">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <strong class="num">제81회 1번</strong>
+            <span class="c4-combo-pill num">6 COMBO</span>
+          </div>
+          <div class="num" style="font-size:0.84rem;color:#94a3b8;">경과 00:14 · 야간 반전 시험지 ON</div>
+        </div>
+        <div class="c4-paper-dark">
+          <img src="data/assets/81/q01.webp" alt="야간 반전 시험지 샘플">
+        </div>
+        <div class="c4-dock">
+          <button type="button" class="c4-opt">①</button>
+          <button type="button" class="c4-opt">②</button>
+          <button type="button" class="c4-opt">③</button>
+          <button type="button" class="c4-opt" style="border-color:#2dd4bf;background:rgba(45,212,191,0.16);color:#2dd4bf;">④</button>
+          <button type="button" class="c4-opt">⑤</button>
+          <button type="button" class="c4-btn" style="height:50px;">확인 (Enter)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const DESCS = {
+      1: "<strong>1안 · 스위스 정복 지도</strong> — 21회차×50문항(1,050칸) 전체를 한눈에 채워가는 픽셀 지도 + 맞춤 출제기 + 선지 소거(X)·확신도 풀이",
+      2: "<strong>2안 · 21권 시험지 책장</strong> — 21개 회차를 기출 서가로 진열하고 1급 주홍 낙관 도장을 모으는 수집형 + 좌우 펼침 도록 풀이",
+      3: "<strong>3안 · 스터디 노트 &amp; 형광펜</strong> — 고민 없이 바로 누르는 오늘의 미션 3카드 + 문제지 위 직접 형광펜·빨간펜 밑줄 필기(풀이 화면에서 직접 그려보세요!)",
+      4: "<strong>4안 · 다크 콕핏 &amp; 콤보 드릴</strong> — 상단 브라우저 탭 전환 + 점수 상승 커브 + 야간 반전 시험지·연속 정답 콤보 스피드 드릴"
+    };
+
+    let activeC = 1;
+    let activeV = "home";
+
+    function syncPane() {
+      document.querySelectorAll(".c-tab").forEach(b => b.classList.toggle("is-active", Number(b.dataset.c) === activeC));
+      document.querySelectorAll(".v-btn").forEach(b => b.classList.toggle("is-active", b.dataset.v === activeV));
+      document.querySelectorAll(".stage-pane").forEach(p => p.classList.toggle("is-active", p.dataset.pane === `${activeC}-${activeV}`));
+      document.getElementById("concept-desc").firstElementChild.innerHTML = DESCS[activeC];
+      if (activeC === 3 && activeV === "study") initCanvasSize();
+    }
+
+    function switchView(v) { activeV = v; syncPane(); }
+
+    document.querySelectorAll(".c-tab").forEach(btn => btn.addEventListener("click", () => {
+      activeC = Number(btn.dataset.c);
+      syncPane();
+    }));
+    document.querySelectorAll(".v-btn").forEach(btn => btn.addEventListener("click", () => {
+      activeV = btn.dataset.v;
+      syncPane();
+    }));
+
+    // Build realistic 21x50 Swiss Matrix preview
+    (function buildMatrix() {
+      const host = document.getElementById("swiss-matrix");
+      const sampleScores = { 81: 36, 80: 86, 79: 82, 78: 74, 77: 91, 74: 84 };
+      let html = "";
+      for (let eid = 81; eid >= 61; eid--) {
+        let cells = "";
+        for (let q = 1; q <= 50; q++) {
+          let cls = "";
+          if (eid === 80 || eid === 79 || eid === 78 || eid === 77 || eid === 74) {
+            const seed = (eid * 31 + q * 17) % 19;
+            cls = seed === 0 || seed === 7 ? "no" : seed === 3 ? "bm" : "ok";
+          } else if (eid === 81 && q <= 18) {
+            cls = q === 5 || q === 11 || q === 14 ? "no" : q === 9 ? "bm" : "ok";
+          }
+          cells += `<span class="c1-cell ${cls}" title="제${eid}회 ${q}번"></span>`;
+        }
+        const sc = sampleScores[eid] ? (eid === 81 ? "18/50" : `${sampleScores[eid]}점`) : "—";
+        html += `<div class="c1-row"><span class="c1-rlabel num">${eid}회</span><div class="c1-cells">${cells}</div><span class="c1-rscore num">${sc}</span></div>`;
+      }
+      host.innerHTML = html;
+    })();
+
+    // Interactive Highlighter Canvas Demo for Concept 3 Study
+    let penMode = "hl";
+    let drawing = false;
+    const canvas = document.getElementById("demo-draw");
+    const ctx = canvas.getContext("2d");
+
+    function initCanvasSize() {
+      const img = canvas.previousElementSibling;
+      if (!img || !img.clientWidth) return;
+      if (canvas.width !== img.clientWidth || canvas.height !== img.clientHeight) {
+        canvas.width = img.clientWidth;
+        canvas.height = img.clientHeight;
+      }
+    }
+
+    document.querySelectorAll("[data-pen]").forEach(b => b.addEventListener("click", () => {
+      penMode = b.dataset.pen;
+      document.querySelectorAll("[data-pen]").forEach(x => x.classList.toggle("is-active", x === b));
+    }));
+    document.getElementById("clear-draw").addEventListener("click", () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    });
+
+    function getPt(e) {
+      const r = canvas.getBoundingClientRect();
+      return { x: (e.clientX - r.left) * (canvas.width / r.width), y: (e.clientY - r.top) * (canvas.height / r.height) };
+    }
+    canvas.addEventListener("pointerdown", e => {
+      initCanvasSize();
+      drawing = true;
+      canvas.setPointerCapture(e.pointerId);
+      const p = getPt(e);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      if (penMode === "hl") {
+        ctx.strokeStyle = "rgba(253, 224, 71, 0.42)";
+        ctx.lineWidth = 18;
+      } else if (penMode === "red") {
+        ctx.strokeStyle = "rgba(220, 38, 38, 0.85)";
+        ctx.lineWidth = 3;
+      } else {
+        ctx.strokeStyle = "rgba(37, 99, 235, 0.85)";
+        ctx.lineWidth = 3;
+      }
+    });
+    canvas.addEventListener("pointermove", e => {
+      if (!drawing) return;
+      const p = getPt(e);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    });
+    canvas.addEventListener("pointerup", () => { drawing = false; });
+    window.addEventListener("resize", () => { if (activeC === 3 && activeV === "study") initCanvasSize(); });
+  </script>
+</body>
+</html>

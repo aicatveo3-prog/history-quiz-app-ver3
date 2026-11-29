@@ -1,0 +1,4308 @@
+{
+  "generatedAt": "2026-11-29T01:22:31.403153+00:00",
+  "summary": {
+    "imageChoiceQuestions": 45,
+    "labeledArtifactChoices": 225,
+    "highConfidenceChoices": 225,
+    "mediumConfidenceChoices": 0,
+    "mapOrTimelineChoiceQuestions": 20,
+    "totalQuestionsWithVisualMaterial": 1015
+  },
+  "mediumConfidenceReviewList": [],
+  "imageChoiceQuestions": [
+    {
+      "id": "61-18",
+      "examId": 61,
+      "number": 18,
+      "points": 3,
+      "answer": 5,
+      "answerLabel": "보은 법주사 팔상전",
+      "source": "winrt-ocr",
+      "stem": "밑줄 그은 '문화유산'으로 옳지 않육 것은?",
+      "stimulus": "이것은 고려 시대에 만들어진 나전 합입니다.\n고려에 온 송의 사신 서-금이 솜씨가 세일하여\n귀하다고 평가할 정도로 고려의 나전 칠기 기술은\n매우 뛰어났습니다. 이 나전 합을 비롯해 고려\n시대에는 다양한 묵화유샇이 만들어졌습니다.\n구 수辱4협꿈•\n나전 국화 넝쿨무늬 합\n(0",
+      "image": "assets/61/q18.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 청동 은입사 포류수금문 정병",
+          "isImage": true,
+          "artifactLabel": "청동 은입사 포류수금문 정병",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 영주 부석사 소조여래좌상",
+          "isImage": true,
+          "artifactLabel": "영주 부석사 소조여래좌상",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 청자 상감운학문 매병",
+          "isImage": true,
+          "artifactLabel": "청자 상감운학문 매병",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 평창 월정사 팔각 구층 석탑",
+          "isImage": true,
+          "artifactLabel": "평창 월정사 팔각 구층 석탑",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 보은 법주사 팔상전",
+          "isImage": true,
+          "artifactLabel": "보은 법주사 팔상전",
+          "era": "조선",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "61-28",
+      "examId": 61,
+      "number": 28,
+      "points": 2,
+      "answer": 2,
+      "answerLabel": "김홍도 - 타작(단원풍속도첩)",
+      "source": "winrt-ocr",
+      "stem": "(가) 인물의 작품으로 옳은 것은?",
+      "stimulus": "이 작품은 단원 l二(가Ü]이/가 그린 추성부도(秋聲賦圖)로. 인생의\n허망함과 쓸쓸함을 묘사한 글인 추성부를 그림으로 표현했습니다. 죽음을\n앞둔 노년에 자신의 심정을 나타낸 것으로 보입니다. 도화서 화원 출신인 그는\n풍속화. 산수화. 인물화 등 다양한 분야에서 뛰어난 작품을 남겼습니다.\n4寸曇,들 •",
+      "image": "assets/61/q28.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 정선 - 인왕제색도",
+          "isImage": true,
+          "artifactLabel": "정선 - 인왕제색도",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 김홍도 - 타작(단원풍속도첩)",
+          "isImage": true,
+          "artifactLabel": "김홍도 - 타작(단원풍속도첩)",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 신윤복 - 단오풍정(혜원전신첩)",
+          "isImage": true,
+          "artifactLabel": "신윤복 - 단오풍정(혜원전신첩)",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 강세황 - 영통동구도(송도기행첩)",
+          "isImage": true,
+          "artifactLabel": "강세황 - 영통동구도(송도기행첩)",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 김정희 - 세한도",
+          "isImage": true,
+          "artifactLabel": "김정희 - 세한도",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "62-05",
+      "examId": 62,
+      "number": 5,
+      "points": 3,
+      "answer": 3,
+      "answerLabel": "익산 미륵사지 석탑",
+      "source": "pdf-text",
+      "stem": "밑줄 그은 ‘이 탑’으로 옳은 것은?",
+      "stimulus": "◆ 유물 이야기 ◆\n금제 사리봉영기가 남긴 고대사의 수수께끼\n2009년 이 탑의 해체 수리 중에\n사리장엄구와 금제 사리봉영기가\n발견되었다. 사리봉영기에는 “우리\n백제 왕후께서는 좌평 사택적덕의\n따님으로 …… 가람을 세우시고\n기해년 정월 29일에 사리를 받들어 맞이하셨다.”라는 명문이 있어\n큰 주목을 받았다. 이 탑을 세운 주체가 삼국유사에 나오는 선화\n공주가 아니라 백제 귀족의 딸로 밝혀져 서동 왕자와 선화 공주\n설화의 진위 여부에 대한 논란이 일어나기도 하였다.",
+      "image": "assets/62/q05.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 경주 분황사 모전석탑",
+          "isImage": true,
+          "artifactLabel": "경주 분황사 모전석탑",
+          "era": "신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 평창 월정사 팔각 구층 석탑",
+          "isImage": true,
+          "artifactLabel": "평창 월정사 팔각 구층 석탑",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 익산 미륵사지 석탑",
+          "isImage": true,
+          "artifactLabel": "익산 미륵사지 석탑",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 발해 영광탑",
+          "isImage": true,
+          "artifactLabel": "발해 영광탑",
+          "era": "발해",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 경주 불국사 삼층석탑(석가탑)",
+          "isImage": true,
+          "artifactLabel": "경주 불국사 삼층석탑(석가탑)",
+          "era": "통일 신라",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "63-10",
+      "examId": 63,
+      "number": 10,
+      "points": 2,
+      "answer": 1,
+      "answerLabel": "경주 불국사 삼층석탑(석가탑)",
+      "source": "winrt-ocr",
+      "stem": "밑줄 그은 '이 탑으로 옳은 것은?",
+      "stimulus": "유물로 보는 한국사\n[해설]\n경주 불국사에 있는 이 탑의 해체\n보수 고정에서 발견된 금동제 사리\n외힘이다. 2층 탑신부에 봉안되어\n,주it귀협ß 있던 이 유물 안에는 은제 사리\n내 • 외합과 무구정광대다라니경\n등이 함께 놓여 있었다. 이를 통해\n당시의 뛰어난 공예 기술 및 사리\n장엄 방식과 특징을 알 수 있다.\n(9",
+      "image": "assets/63/q10.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 경주 불국사 삼층석탑(석가탑)",
+          "isImage": true,
+          "artifactLabel": "경주 불국사 삼층석탑(석가탑)",
+          "era": "통일 신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 부여 정림사지 오층석탑",
+          "isImage": true,
+          "artifactLabel": "부여 정림사지 오층석탑",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 익산 미륵사지 석탑",
+          "isImage": true,
+          "artifactLabel": "익산 미륵사지 석탑",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 구례 화엄사 사사자 삼층석탑",
+          "isImage": true,
+          "artifactLabel": "구례 화엄사 사사자 삼층석탑",
+          "era": "통일 신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 평창 월정사 팔각 구층 석탑",
+          "isImage": true,
+          "artifactLabel": "평창 월정사 팔각 구층 석탑",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "63-15",
+      "examId": 63,
+      "number": 15,
+      "points": 1,
+      "answer": 3,
+      "answerLabel": "청자 상감 모란문 표주박모양 주전자",
+      "source": "winrt-ocr",
+      "stem": "(가)에 들어갈 문화유산으로 옳은 것은?",
+      "stimulus": "AA 시대 문화유샅AF진전\n우리 학교 역사 동아리에서 AA 시대의 대표적인 문화유산을\n소개하는 사진전을 개최합니다. 학생 여러분의 많은 관람 바랍니다.\n1\n직지심체요절 천산대렵도\n• 일자: 2023년 00월 00일 • 장소: 본관 2충 동아리실\n(기",
+      "image": "assets/63/q15.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 백제 금동대향로",
+          "isImage": true,
+          "artifactLabel": "백제 금동대향로",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 경주 호우총 청동 그릇(호우명 그릇)",
+          "isImage": true,
+          "artifactLabel": "경주 호우총 청동 그릇(호우명 그릇)",
+          "era": "고구려·신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 청자 상감 모란문 표주박모양 주전자",
+          "isImage": true,
+          "artifactLabel": "청자 상감 모란문 표주박모양 주전자",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 발해 이불병좌상",
+          "isImage": true,
+          "artifactLabel": "발해 이불병좌상",
+          "era": "발해",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 정선 - 인왕제색도",
+          "isImage": true,
+          "artifactLabel": "정선 - 인왕제색도",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "63-46",
+      "examId": 63,
+      "number": 46,
+      "points": 2,
+      "answer": 5,
+      "answerLabel": "영주 부석사 소조여래좌상",
+      "source": "winrt-ocr",
+      "stem": "(가)에 해당하는 문화유산으로 옳은 것은?",
+      "stimulus": "0 국가문화유산포털\n0 보믈 사석\n문화유산 검책 훂기화 길리 내 1ㆍ감책\n부석사 무량수전에 있는 소조불상으로\n우리나라 소조불상 가운데 가장 규모가\n크고 오래되어 그 가치가 높다.\n얼굴은 풍만한 편이며 두꺼운 입술과\n날카로운 코 등에서 근엄한 인상을 풍긴다.\n옷 주름의 형태 등을 통해 고려 시대 불상\n임을 알수 있다.",
+      "image": "assets/63/q46.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 경주 석굴암 본존불",
+          "isImage": true,
+          "artifactLabel": "경주 석굴암 본존불",
+          "era": "통일 신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 금동 관음보살 좌상",
+          "isImage": true,
+          "artifactLabel": "금동 관음보살 좌상",
+          "era": "고려 말~조선 초",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 하남 하사창동 철조석가여래좌상",
+          "isImage": true,
+          "artifactLabel": "하남 하사창동 철조석가여래좌상",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 금동미륵보살반가사유상(국보 제83호)",
+          "isImage": true,
+          "artifactLabel": "금동미륵보살반가사유상(국보 제83호)",
+          "era": "삼국 시대",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 영주 부석사 소조여래좌상",
+          "isImage": true,
+          "artifactLabel": "영주 부석사 소조여래좌상",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "64-04",
+      "examId": 64,
+      "number": 4,
+      "points": 1,
+      "answer": 5,
+      "answerLabel": "백제 금동대향로",
+      "source": "winrt-ocr",
+      "stem": "(가)에 해당하는 문화유산으로 옳은 것은?",
+      "stimulus": "문화유산 DB 문화유산 검색 교과서 속 문화유산 30 문화유산\n문화유산 검색\n검색\n문화재 종목별 검색\n• 종목: 국보\n문화재 정보\n口 우리 지역 문화재 • 지정일: 1996년 5월 30일\n口 유형 분류 • 소개: 부여 능산리 절터에서 출토되었다. 백제의 공예\n기술 수준을 보여주는 문화유산으로 불교와\n도교 사상 등을 복합적으로 반영하고 있다 .",
+      "image": "assets/64/q04.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 발해 이불병좌상",
+          "isImage": true,
+          "artifactLabel": "발해 이불병좌상",
+          "era": "발해",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 금동 연가 7년명 여래입상",
+          "isImage": true,
+          "artifactLabel": "금동 연가 7년명 여래입상",
+          "era": "고구려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 고구려 해뚫음무늬 금동관(청암리 토성 출토)",
+          "isImage": true,
+          "artifactLabel": "고구려 해뚫음무늬 금동관(청암리 토성 출토)",
+          "era": "고구려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 경주 금령총 기마인물형 토기",
+          "isImage": true,
+          "artifactLabel": "경주 금령총 기마인물형 토기",
+          "era": "신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 백제 금동대향로",
+          "isImage": true,
+          "artifactLabel": "백제 금동대향로",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "64-16",
+      "examId": 64,
+      "number": 16,
+      "points": 1,
+      "answer": 4,
+      "answerLabel": "보은 법주사 팔상전",
+      "source": "winrt-ocr",
+      "stem": "(가)에 들어갈 문화유산으로 적절하지 않은 것은?",
+      "stimulus": "2\n사진으로 보는 고려의 불교 문화\n우리 박물관에서는 고려 시대의 다양한 불교 문화유산을 보여주는\n특별 사진전을 마련하였으니 많은 관심과 참여 바랍니다. (가) 예산 수덕사 대웅전 수월관음도\n• 기간: 2023넨OO월 OO일æOO월\n• 장소: 스스박물관",
+      "image": "assets/64/q16.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 평창 월정사 팔각 구층 석탑",
+          "isImage": true,
+          "artifactLabel": "평창 월정사 팔각 구층 석탑",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 논산 관촉사 석조 미륵보살 입상",
+          "isImage": true,
+          "artifactLabel": "논산 관촉사 석조 미륵보살 입상",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 원주 법천사지 지광국사 탑비",
+          "isImage": true,
+          "artifactLabel": "원주 법천사지 지광국사 탑비",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 보은 법주사 팔상전",
+          "isImage": true,
+          "artifactLabel": "보은 법주사 팔상전",
+          "era": "조선",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 영주 부석사 무량수전",
+          "isImage": true,
+          "artifactLabel": "영주 부석사 무량수전",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "65-04",
+      "examId": 65,
+      "number": 4,
+      "points": 2,
+      "answer": 1,
+      "answerLabel": "경주 호우총 청동 그릇(호우명 그릇)",
+      "source": "winrt-ocr",
+      "stem": "(가)에 해당하는 문화유산으로 옳은 것은?",
+      "stimulus": "00 박물관 소장품 검색 관람 정보 박물관 소개\n소장품 검색\n소장품명 | 검색\n종목: 보물\n• 지정(등록)일: 2015년 9월 2일\n• 소개\n• 1946년 경주 호우총에서 출토됨 (가)\n• '을묘년국강상광개토지호태왕호우십\n(乙卯年國罡上廣開土地好太王壺杅十)'\n이라는 명문이 있음\n• 의의",
+      "image": "assets/65/q04.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 경주 호우총 청동 그릇(호우명 그릇)",
+          "isImage": true,
+          "artifactLabel": "경주 호우총 청동 그릇(호우명 그릇)",
+          "era": "고구려·신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 백제 무령왕릉 석수(진묘수)",
+          "isImage": true,
+          "artifactLabel": "백제 무령왕릉 석수(진묘수)",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 백제 칠지도",
+          "isImage": true,
+          "artifactLabel": "백제 칠지도",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 금동 연가 7년명 여래입상",
+          "isImage": true,
+          "artifactLabel": "금동 연가 7년명 여래입상",
+          "era": "고구려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 경주 금령총 기마인물형 토기",
+          "isImage": true,
+          "artifactLabel": "경주 금령총 기마인물형 토기",
+          "era": "신라",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "65-17",
+      "examId": 65,
+      "number": 17,
+      "points": 2,
+      "answer": 1,
+      "answerLabel": "예산 수덕사 대웅전",
+      "source": "winrt-ocr",
+      "stem": "(가)에 해당하는 문화유산으로 옳은 것은?",
+      "stimulus": "충청남도 예산군에 있는 이 건물은 맞배지붕에 주심포 양식입니다.\n건물 보수 중 묵서명이 발견되어 충렬왕 34년이라는 정확한 건립\n연도를 알게 되었습니다.\n국보로 지정된 불교 건축물",
+      "image": "assets/65/q17.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 예산 수덕사 대웅전",
+          "isImage": true,
+          "artifactLabel": "예산 수덕사 대웅전",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 구례 화엄사 각황전",
+          "isImage": true,
+          "artifactLabel": "구례 화엄사 각황전",
+          "era": "조선",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 영주 부석사 무량수전",
+          "isImage": true,
+          "artifactLabel": "영주 부석사 무량수전",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 안동 봉정사 극락전",
+          "isImage": true,
+          "artifactLabel": "안동 봉정사 극락전",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 보은 법주사 팔상전",
+          "isImage": true,
+          "artifactLabel": "보은 법주사 팔상전",
+          "era": "조선",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "65-22",
+      "examId": 65,
+      "number": 22,
+      "points": 1,
+      "answer": 1,
+      "answerLabel": "안견 - 몽유도원도",
+      "source": "winrt-ocr",
+      "stem": "(가)에 해당하는 작품으로 옳은 것은?",
+      "stimulus": "이 그림은 안견이 안평대군의 꿈 이야기를 듣고 그린 것입니다.\n현실 세계와 이상 세계가 대비를 이루면서도 전체적으로 통일된\n분위기를 자아내고 있습니다.\n(끼\n| 히l설사\nöb시| 2 하재 3",
+      "image": "assets/65/q22.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 안견 - 몽유도원도",
+          "isImage": true,
+          "artifactLabel": "안견 - 몽유도원도",
+          "era": "조선 전기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 김정희 - 세한도",
+          "isImage": true,
+          "artifactLabel": "김정희 - 세한도",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 정선 - 금강전도",
+          "isImage": true,
+          "artifactLabel": "정선 - 금강전도",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 강희안 - 고사관수도",
+          "isImage": true,
+          "artifactLabel": "강희안 - 고사관수도",
+          "era": "조선 전기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 정선 - 인왕제색도",
+          "isImage": true,
+          "artifactLabel": "정선 - 인왕제색도",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "66-03",
+      "examId": 66,
+      "number": 3,
+      "points": 2,
+      "answer": 3,
+      "answerLabel": "경주 천마총 금관(신라 금관)",
+      "source": "winrt-ocr",
+      "stem": "(가) 국가의 문화유산으로 옳은 것은?",
+      "stimulus": "천마총 발굴 50주년 특별전이 개최됩니다. 천마총은\n대표적인 돌무지덧널무덤 중 하나로 발굴 당시 많은 유물이 출토되어\n주목을 받았습니다. 그중에서도 가장 유명한 천마도의 실물이 이년 만에\n세상에 공개됩니다.",
+      "image": "assets/66/q03.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 청동 은입사 포류수금문 정병",
+          "isImage": true,
+          "artifactLabel": "청동 은입사 포류수금문 정병",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 금동 연가 7년명 여래입상",
+          "isImage": true,
+          "artifactLabel": "금동 연가 7년명 여래입상",
+          "era": "고구려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 경주 천마총 금관(신라 금관)",
+          "isImage": true,
+          "artifactLabel": "경주 천마총 금관(신라 금관)",
+          "era": "신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 발해 이불병좌상",
+          "isImage": true,
+          "artifactLabel": "발해 이불병좌상",
+          "era": "발해",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 백제 금동대향로",
+          "isImage": true,
+          "artifactLabel": "백제 금동대향로",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "66-17",
+      "examId": 66,
+      "number": 17,
+      "points": 3,
+      "answer": 1,
+      "answerLabel": "평창 월정사 팔각 구층 석탑",
+      "source": "winrt-ocr",
+      "stem": "(가)에 해당하는 문화유산으로 옳은 것은?",
+      "stimulus": "문화유산 DB 문화유산 검색 교과서 속 문화유산 30 문화유산\n문화유산 검색 (가) 검색\n「회 문화재 종목별 검색 • 종목. 국보\n• 소재지: 강원도 평창군\n口 우리 지역 문화재\n• 소개: 고려 시대 다각 다층 석탑을 대표하는 작품이다.\n口 유형 분류 탑의 꼭대기 머리 장식이 완벽하게 남아 있고\n지붕돌의 귀퉁이마다 풍경을 달아 화려한 아름\n다움을 더한다. 2000년대 들어 실시된 조사 결과\n석탑의 조성 연대가 고려 전기로 밝혀졌다.",
+      "image": "assets/66/q17.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 평창 월정사 팔각 구층 석탑",
+          "isImage": true,
+          "artifactLabel": "평창 월정사 팔각 구층 석탑",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 경주 정혜사지 십삼층석탑",
+          "isImage": true,
+          "artifactLabel": "경주 정혜사지 십삼층석탑",
+          "era": "통일 신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 개성 경천사지 십층석탑",
+          "isImage": true,
+          "artifactLabel": "개성 경천사지 십층석탑",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 발해 영광탑",
+          "isImage": true,
+          "artifactLabel": "발해 영광탑",
+          "era": "발해",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 정선 정암사 수마노탑",
+          "isImage": true,
+          "artifactLabel": "정선 정암사 수마노탑",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "67-04",
+      "examId": 67,
+      "number": 4,
+      "points": 3,
+      "answer": 4,
+      "answerLabel": "경주 분황사 모전석탑",
+      "source": "winrt-ocr",
+      "stem": "(가)에 해당하는 문화유산으로 옳은 것은?",
+      "stimulus": "국보로 지정된 현존하는 신라 탑 중에 가장 오래된 것으로\n평가받습니다. 이 탑은 돌을 벽돌 모양으로 다듬어 쌓았다는 특징이 있으며,\n선덕여왕 3년에 건립된 것으로 추정됩니다.\n〈가람 배치도〉\n금동약사\n여래입상\n당간지주",
+      "image": "assets/67/q04.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 경주 불국사 삼층석탑(석가탑)",
+          "isImage": true,
+          "artifactLabel": "경주 불국사 삼층석탑(석가탑)",
+          "era": "통일 신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 부여 정림사지 오층석탑",
+          "isImage": true,
+          "artifactLabel": "부여 정림사지 오층석탑",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 발해 영광탑",
+          "isImage": true,
+          "artifactLabel": "발해 영광탑",
+          "era": "발해",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 경주 분황사 모전석탑",
+          "isImage": true,
+          "artifactLabel": "경주 분황사 모전석탑",
+          "era": "신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 익산 미륵사지 석탑",
+          "isImage": true,
+          "artifactLabel": "익산 미륵사지 석탑",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "67-16",
+      "examId": 67,
+      "number": 16,
+      "points": 2,
+      "answer": 3,
+      "answerLabel": "논산 관촉사 석조 미륵보살 입상(은진미륵)",
+      "source": "winrt-ocr",
+      "stem": "밑줄 그은 '불상에 해당하는 문화유산으로 옳은 것은?",
+      "stimulus": "이것은 이색의 목은집에 실린 시의 일부입니다. 그는 관측사에서 열린\n법회에 참여하고 그곳에서 보았던 불상을 떠올리며 이 시를 지었습니다.\n한산의 동쪽으로 백여 리쯤 되는 곳에\n은진현이라 그 안에 관족사*가 있다네\n여기엔 크나큰 석상 미륵존이 있으니\n내 나간다 나간다며 땅속에서 솟。갔다네\n*관족사: 현재의 관흑사",
+      "image": "assets/67/q16.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 파주 용미리 마애이불입상",
+          "isImage": true,
+          "artifactLabel": "파주 용미리 마애이불입상",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 경산 팔공산 관봉 석조여래좌상(갓바위)",
+          "isImage": true,
+          "artifactLabel": "경산 팔공산 관봉 석조여래좌상(갓바위)",
+          "era": "통일 신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 논산 관촉사 석조 미륵보살 입상(은진미륵)",
+          "isImage": true,
+          "artifactLabel": "논산 관촉사 석조 미륵보살 입상(은진미륵)",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 서산 용현리 마애여래삼존상",
+          "isImage": true,
+          "artifactLabel": "서산 용현리 마애여래삼존상",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 안동 이천동 마애여래입상",
+          "isImage": true,
+          "artifactLabel": "안동 이천동 마애여래입상",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "68-10",
+      "examId": 68,
+      "number": 10,
+      "points": 2,
+      "answer": 1,
+      "answerLabel": "발해 이불병좌상",
+      "source": "winrt-ocr",
+      "stem": "(가) 국가의 문화유산으로 옳은 것은?",
+      "stimulus": "00 신든\n제 ^호 0000년 00월 00일\n[특집] 우리 역사를 찾아서 - 영광탑\n영광탑은 중국 지린성 장바이조선족자치현에\n있으며, 벽돌을 쌓아 만든 누각 형태의 전탑이다.\n~ 지하에는 무덤으로 보이는 공간이 있는 것이 특징\n이다. 1980년대 중국 측의 조사에서 (가)\n탑으로 확정하였다.",
+      "image": "assets/68/q10.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 발해 이불병좌상",
+          "isImage": true,
+          "artifactLabel": "발해 이불병좌상",
+          "era": "발해",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 영주 부석사 소조여래좌상",
+          "isImage": true,
+          "artifactLabel": "영주 부석사 소조여래좌상",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 금동 연가 7년명 여래입상",
+          "isImage": true,
+          "artifactLabel": "금동 연가 7년명 여래입상",
+          "era": "고구려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 경주 석굴암 본존불",
+          "isImage": true,
+          "artifactLabel": "경주 석굴암 본존불",
+          "era": "통일 신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 금동 관음보살 좌상",
+          "isImage": true,
+          "artifactLabel": "금동 관음보살 좌상",
+          "era": "고려 말~조선 초",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "68-49",
+      "examId": 68,
+      "number": 49,
+      "points": 3,
+      "answer": 3,
+      "answerLabel": "(다) 가지무늬 토기(채문 토기 - 분청사기 오연결)",
+      "source": "winrt-ocr",
+      "stem": "(가)~(마)의 설명과 사진을 연결한 것으로 옳지 않은 것은?",
+      "stimulus": "(가) 태토와 유약이 모두 백색이고 1,200도 이상에서 구워 만든\n자기다. 영국 여왕 엘리자베스 2세가 이 자기 중 하나를 보면서\n'세상에서 제일 아름다운 그릇이라는 찬사를 보냈다.\n(나) 철분이 약간 함유된 태토에 유약을 입혀 고온에서 구워낸\n자기다. 송 사신 서긍은 “부른 빛깔을 고려인은 비색(翡色)이라\n하는데 근래에 들어 빛깔이 더욱 좋아졌다.\"고 하였다.\n(다)회색 태토 위에 백토로 표면을 분장한 뒤에 유약을 입혀\n구운 자기다. 고유섭이 회청색을 띠는 사기라는 의미로\n'분장회청사기 (분청사기)'라 하였다.\n(라) 초벌구이한 백자 위에 코발트로 그림 그린 후 유약을 발라 구운\n자기다. 코발트는 수입산 안료였기에 예종은 관찰시를 통해\n백성들이 회회청(코발트)을 구해요-도록 독려할 정도였다.",
+      "image": "assets/68/q49.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] (가) 백자 달항아리",
+          "isImage": true,
+          "artifactLabel": "(가) 백자 달항아리",
+          "era": "조선",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] (나) 청자 오리 모양 연적(순청자)",
+          "isImage": true,
+          "artifactLabel": "(나) 청자 오리 모양 연적(순청자)",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] (다) 가지무늬 토기(채문 토기 - 분청사기 오연결)",
+          "isImage": true,
+          "artifactLabel": "(다) 가지무늬 토기(채문 토기 - 분청사기 오연결)",
+          "era": "청동기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] (라) 백자 청화 매죽문 항아리(청화백자)",
+          "isImage": true,
+          "artifactLabel": "(라) 백자 청화 매죽문 항아리(청화백자)",
+          "era": "조선",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] (마) 청자 상감운학문 매병(상감청자)",
+          "isImage": true,
+          "artifactLabel": "(마) 청자 상감운학문 매병(상감청자)",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "69-06",
+      "examId": 69,
+      "number": 6,
+      "points": 2,
+      "answer": 2,
+      "answerLabel": "금동 연가 7년명 여래입상",
+      "source": "winrt-ocr",
+      "stem": "다음 설명에 해당하는 문화유산으로 옳은 것은?",
+      "stimulus": "문화유산 발표 대회\n고구려 승려들이 광배 뒷면에\n경상남도 의령군에서\n만든 천불(千佛) 중 고구려의 연호로 추정되는\n출토되어 1964년에 연7 h(延嘉)라는 글자7 卜\n국보로 지정되었어. 하나야.\n새겨져 있어.",
+      "image": "assets/69/q06.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 영주 부석사 소조여래좌상",
+          "isImage": true,
+          "artifactLabel": "영주 부석사 소조여래좌상",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 금동 연가 7년명 여래입상",
+          "isImage": true,
+          "artifactLabel": "금동 연가 7년명 여래입상",
+          "era": "고구려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 경주 구황동 금제 여래입상",
+          "isImage": true,
+          "artifactLabel": "경주 구황동 금제 여래입상",
+          "era": "통일 신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 익산 왕궁리 오층석탑 출토 청동여래입상",
+          "isImage": true,
+          "artifactLabel": "익산 왕궁리 오층석탑 출토 청동여래입상",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 발해 이불병좌상",
+          "isImage": true,
+          "artifactLabel": "발해 이불병좌상",
+          "era": "발해",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "69-16",
+      "examId": 69,
+      "number": 16,
+      "points": 2,
+      "answer": 1,
+      "answerLabel": "백제 금동대향로",
+      "source": "winrt-ocr",
+      "stem": "밑줄 그은 '국가의 문화유산으로 옳지 않은 것은?",
+      "stimulus": "이것은 왕실의 종친인 신안공 왕전이 몽골의 침략을 받던 시기에\n국가의 태평을 기원하며 발원한 법화경서탑도(法華經書塔圖)\n입니다. 감색 종이에 금가루 등으로 법화경 수만 자를 한 자씩\n써서 칠층 보탑을 형상화한 것이 특징입니다.",
+      "image": "assets/69/q16.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 백제 금동대향로",
+          "isImage": true,
+          "artifactLabel": "백제 금동대향로",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 논산 관촉사 석조 미륵보살 입상",
+          "isImage": true,
+          "artifactLabel": "논산 관촉사 석조 미륵보살 입상",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 청자 투각 칠보무늬 향로",
+          "isImage": true,
+          "artifactLabel": "청자 투각 칠보무늬 향로",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 평창 월정사 팔각 구층 석탑",
+          "isImage": true,
+          "artifactLabel": "평창 월정사 팔각 구층 석탑",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 청동 은입사 포류수금문 정병",
+          "isImage": true,
+          "artifactLabel": "청동 은입사 포류수금문 정병",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "70-27",
+      "examId": 70,
+      "number": 27,
+      "points": 1,
+      "answer": 1,
+      "answerLabel": "김홍도 - 씨름(단원풍속도첩)",
+      "source": "pdf-text",
+      "stem": "(가) 인물의 작품으로 옳은 것은?",
+      "stimulus": "이 작품은 조선 후기 대표적 풍속 화가인 단원 (가) 이/가 나귀를 타고\n유람하는 나그네의 시점으로 그린 행려풍속도병입니다. 8폭 병풍에는 계절에\n따라 변해가는 산수와 대장간, 나루터 등 다양한 세상살이의 모습이 생동감 있게\n표현되어 있습니다. 각 폭의 그림 위쪽에는 그의 스승인 강세황의 그림평이 적혀\n있습니다.",
+      "image": "assets/70/q27.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 김홍도 - 씨름(단원풍속도첩)",
+          "isImage": true,
+          "artifactLabel": "김홍도 - 씨름(단원풍속도첩)",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 정선 - 금강전도",
+          "isImage": true,
+          "artifactLabel": "정선 - 금강전도",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 김득신 - 파적도",
+          "isImage": true,
+          "artifactLabel": "김득신 - 파적도",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 신윤복 - 월하정인(혜원전신첩)",
+          "isImage": true,
+          "artifactLabel": "신윤복 - 월하정인(혜원전신첩)",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 강세황 - 영통동구도(송도기행첩)",
+          "isImage": true,
+          "artifactLabel": "강세황 - 영통동구도(송도기행첩)",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "71-07",
+      "examId": 71,
+      "number": 7,
+      "points": 2,
+      "answer": 5,
+      "answerLabel": "경주 불국사 삼층석탑(석가탑)",
+      "source": "pdf-text",
+      "stem": "(가)에 해당하는 국가유산으로 옳은 것은?",
+      "stimulus": "국가유산 정보 서비스\n종목별 전체 국보 보물 사적 명승\n국가유산 검색 검색 초기화 결과 내 재검색\n◈ 소재지: 경상북도 경주시\n◈ 지정(등록)일: 1962.12.20.\n◈ 설명\n우리나라의 대표적인 석탑으로 무영탑\n이라고도 불린다. 8세기 경에 제작된 것으로\n추정되는 이 탑은 불국사 대웅전 앞뜰 서쪽에 (가) 세워져 있다. 탑 전체의 무게를 지탱할\n수 있도록 2층의 기단이 튼실하게 짜여\n있으며, 전체적인 균형이 알맞아 세련되고\n안정된 느낌을 준다. 1966년 도굴로 탑이\n손상되자, 이를 수리하다가 탑의 내부에서\n무구정광대다라니경을 발견하였다.",
+      "image": "assets/71/q07.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 구례 화엄사 사사자 삼층석탑",
+          "isImage": true,
+          "artifactLabel": "구례 화엄사 사사자 삼층석탑",
+          "era": "통일 신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 부여 정림사지 오층석탑",
+          "isImage": true,
+          "artifactLabel": "부여 정림사지 오층석탑",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 경주 분황사 모전석탑",
+          "isImage": true,
+          "artifactLabel": "경주 분황사 모전석탑",
+          "era": "신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 발해 영광탑",
+          "isImage": true,
+          "artifactLabel": "발해 영광탑",
+          "era": "발해",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 경주 불국사 삼층석탑(석가탑)",
+          "isImage": true,
+          "artifactLabel": "경주 불국사 삼층석탑(석가탑)",
+          "era": "통일 신라",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "71-16",
+      "examId": 71,
+      "number": 16,
+      "points": 1,
+      "answer": 5,
+      "answerLabel": "김득신 - 파적도",
+      "source": "pdf-text",
+      "stem": "(가) 국가의 국가유산으로 옳지 않은 것은?",
+      "stimulus": "○ ○ 신문\n제△△호 2024년 ◯◯월 ◯◯일\n‘국보 순회전: 모두의 곁으로’, 강진군에서 열려\n국립중앙박물관이 지역 간의\n문화 격차를 해소하기 위해 기획한\n국보 순회전이 전남 강진군에서\n‘도자기에 핀 꽃, 상감 청자’를\n▲ 청자 상감 모란무늬 항아리 주제로 개최된다. 이번 전시에서는\n청자 상감 모란무늬 항아리, 청자 상감 물가풍경무늬 매병 등\n(가) 의 대표적인 국가유산인 상감 청자가 공개된다. 특히\n국보 ‘청자 상감 모란무늬 항아리’는 왕실 자기의 전형을 보여 주는\n유물로 모란을 정교하고 화려하면서도 사실적으로 묘사하였다는\n평가를 받는다. 전시회 관계자는 “상감 청자의 생산지였던\n강진군에서 개최되어 더 큰 의미가 있다.”라고 밝혔다.",
+      "image": "assets/71/q16.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 논산 관촉사 석조 미륵보살 입상",
+          "isImage": true,
+          "artifactLabel": "논산 관촉사 석조 미륵보살 입상",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 나전 국화 넝쿨무늬 합",
+          "isImage": true,
+          "artifactLabel": "나전 국화 넝쿨무늬 합",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 고려 불화 수월관음도",
+          "isImage": true,
+          "artifactLabel": "고려 불화 수월관음도",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 개성 경천사지 십층석탑",
+          "isImage": true,
+          "artifactLabel": "개성 경천사지 십층석탑",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 김득신 - 파적도",
+          "isImage": true,
+          "artifactLabel": "김득신 - 파적도",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "72-17",
+      "examId": 72,
+      "number": 17,
+      "points": 1,
+      "answer": 3,
+      "answerLabel": "평창 월정사 팔각 구층 석탑",
+      "source": "pdf-text",
+      "stem": "(가) 국가의 탑으로 옳은 것은?",
+      "stimulus": "이 탑은 원래 개성에 있었는데\n지금은 국립 중앙 박물관에 옮겨져\n새로운 영상 기법으로 전시되고\n있습니다. (가) 시대에 만들어진\n이 탑은 이후 원각사지 십층 석탑에\n영향을 주기도 하였습니다.",
+      "image": "assets/72/q17.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 경주 불국사 삼층석탑(석가탑)",
+          "isImage": true,
+          "artifactLabel": "경주 불국사 삼층석탑(석가탑)",
+          "era": "통일 신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 부여 정림사지 오층석탑",
+          "isImage": true,
+          "artifactLabel": "부여 정림사지 오층석탑",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 평창 월정사 팔각 구층 석탑",
+          "isImage": true,
+          "artifactLabel": "평창 월정사 팔각 구층 석탑",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 구례 화엄사 사사자 삼층석탑",
+          "isImage": true,
+          "artifactLabel": "구례 화엄사 사사자 삼층석탑",
+          "era": "통일 신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 익산 미륵사지 석탑",
+          "isImage": true,
+          "artifactLabel": "익산 미륵사지 석탑",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "72-23",
+      "examId": 72,
+      "number": 23,
+      "points": 1,
+      "answer": 4,
+      "answerLabel": "강희안 - 고사관수도",
+      "source": "pdf-text",
+      "stem": "(가)에 들어갈 작품으로 옳은 것은?",
+      "stimulus": "기획 전시\n대표 전시 작품\n인재(仁齋) 강희안\n특별전 (가) 조선 전기 시·그림·글씨에\n모두 뛰어난 것으로 유명했던\n강희안의 대표작으로 간결하고\n■기간 : 2024년 ◯◯월 ◯◯일 ~ ◯◯월 ◯◯일 과감한 필치가 돋보인다.\n■장소 : △△ 박물관 특별 전시실",
+      "image": "assets/72/q23.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 전기 - 매화초옥도",
+          "isImage": true,
+          "artifactLabel": "전기 - 매화초옥도",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 신윤복 - 월하정인(혜원전신첩)",
+          "isImage": true,
+          "artifactLabel": "신윤복 - 월하정인(혜원전신첩)",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 김홍도 - 송석원시사야연도",
+          "isImage": true,
+          "artifactLabel": "김홍도 - 송석원시사야연도",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 강희안 - 고사관수도",
+          "isImage": true,
+          "artifactLabel": "강희안 - 고사관수도",
+          "era": "조선 전기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 정선 - 금강전도",
+          "isImage": true,
+          "artifactLabel": "정선 - 금강전도",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "73-06",
+      "examId": 73,
+      "number": 6,
+      "points": 2,
+      "answer": 5,
+      "answerLabel": "경주 호우총 청동 그릇(호우명 그릇)",
+      "source": "winrt-ocr",
+      "stem": "다음 특별전에 전시될 문화유산으로 가장 적절한 것은?",
+      "stimulus": "디지털 실감 영상으로 서현한\n고구려의 문꽈유A\n0 리 박물관- '영르『 이라는 연호를\n—H - C 久\n보이고자 합니다. 면에\n새겨진 1,7 0여 개의 문자와 -비의\n4. 시 크기 질감을 생생하 재현\n하여습니다. 하편, 이번권시에서는\n가 호, 겨진끝화유산 -함께-\n전 빨 예정이 니 많은 관상 부탁\n드 떠다.\n• 기간: 2025년 00월 00일 ~ 월 00일",
+      "image": "assets/73/q06.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 단양 신라 적성비",
+          "isImage": true,
+          "artifactLabel": "단양 신라 적성비",
+          "era": "신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 백제 무령왕릉 석수(진묘수)",
+          "isImage": true,
+          "artifactLabel": "백제 무령왕릉 석수(진묘수)",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 가야 철제 갑옷(종장판갑)",
+          "isImage": true,
+          "artifactLabel": "가야 철제 갑옷(종장판갑)",
+          "era": "가야",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 농경문 청동기",
+          "isImage": true,
+          "artifactLabel": "농경문 청동기",
+          "era": "청동기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 경주 호우총 청동 그릇(호우명 그릇)",
+          "isImage": true,
+          "artifactLabel": "경주 호우총 청동 그릇(호우명 그릇)",
+          "era": "고구려·신라",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "73-26",
+      "examId": 73,
+      "number": 26,
+      "points": 1,
+      "answer": 1,
+      "answerLabel": "정선 - 금강내산도",
+      "source": "winrt-ocr",
+      "stem": "(가) 인물의 작품으로 옳은 것은?",
+      "stimulus": "이곳 철원 삼부연 폭포는 겸재 그린 그림으로도\n유명합니다. 우리 산천의 아름다움을 사실적으로 표현한 진경\n산수화를 실제 모습과 함께 감상해 보세요.",
+      "image": "assets/73/q26.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 정선 - 금강내산도",
+          "isImage": true,
+          "artifactLabel": "정선 - 금강내산도",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 김홍도 - 산수인물도",
+          "isImage": true,
+          "artifactLabel": "김홍도 - 산수인물도",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 신윤복 - 월하정인(혜원전신첩)",
+          "isImage": true,
+          "artifactLabel": "신윤복 - 월하정인(혜원전신첩)",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 강세황 - 영통동구도(송도기행첩)",
+          "isImage": true,
+          "artifactLabel": "강세황 - 영통동구도(송도기행첩)",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 안견 - 몽유도원도",
+          "isImage": true,
+          "artifactLabel": "안견 - 몽유도원도",
+          "era": "조선 전기",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "74-13",
+      "examId": 74,
+      "number": 13,
+      "points": 3,
+      "answer": 1,
+      "answerLabel": "경주 금령총 기마인물형 토기",
+      "source": "winrt-ocr",
+      "stem": "(가) 국가의 문화유산으로 적절하지 않은 것은?",
+      "stimulus": "우리 모둠은 영주 부석사 소조여래좌상을 소재로\n하여 열쇠고리를 제작하고자 합니다.\n〈한국사 모둠 활동〉\n시대 문화유산 기념품 디자인 제작 발표회\n청자 모자원숭쇠모양 연적으로 청자 해병으로 3모둠\n석고 B卜송들졔 아들가l 조명등 만들기",
+      "image": "assets/74/q13.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 경주 금령총 기마인물형 토기",
+          "isImage": true,
+          "artifactLabel": "경주 금령총 기마인물형 토기",
+          "era": "신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 청자 투각 칠보무늬 향로",
+          "isImage": true,
+          "artifactLabel": "청자 투각 칠보무늬 향로",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 청동 은입사 포류수금문 정병",
+          "isImage": true,
+          "artifactLabel": "청동 은입사 포류수금문 정병",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 나전 국화 넝쿨무늬 합",
+          "isImage": true,
+          "artifactLabel": "나전 국화 넝쿨무늬 합",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 평창 월정사 팔각 구층 석탑",
+          "isImage": true,
+          "artifactLabel": "평창 월정사 팔각 구층 석탑",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "74-19",
+      "examId": 74,
+      "number": 19,
+      "points": 2,
+      "answer": 1,
+      "answerLabel": "종묘 정전",
+      "source": "winrt-ocr",
+      "stem": "(가)에 해당하는 문화유산으로 옳은 것은?",
+      "stimulus": "口口신문\n제AA호 2025년 OO월 (00일\n조선 왕실의 신위 제자리로, 155년 만에 재현된! 환안제\n보수 공사가 완료됨에\n따라, 창덕궁 옛 선원전에 임시 봉안\n• 되었던 조선 왕과 왕비, 대한 제국 황제와\n황후의 신위 49위를\n다시 모셔오는 환안제가 155년 만에\n재현되었다. 이번 의례에는 내외국인으로 구성된 시민 행렬단도 함끼1\n참여하여 그 의미를 더했다. 환안제와 더불어 앞으로 전시와 체험\n프로그램을 비롯해 다채로운 행사가 이어질 예정이다.",
+      "image": "assets/74/q19.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 종묘 정전",
+          "isImage": true,
+          "artifactLabel": "종묘 정전",
+          "era": "조선",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 경복궁 향원정",
+          "isImage": true,
+          "artifactLabel": "경복궁 향원정",
+          "era": "조선",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 영주 부석사 무량수전",
+          "isImage": true,
+          "artifactLabel": "영주 부석사 무량수전",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 창덕궁 후원 주합루(규장각)와 어수문",
+          "isImage": true,
+          "artifactLabel": "창덕궁 후원 주합루(규장각)와 어수문",
+          "era": "조선",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 보은 법주사 팔상전",
+          "isImage": true,
+          "artifactLabel": "보은 법주사 팔상전",
+          "era": "조선",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "75-03",
+      "examId": 75,
+      "number": 3,
+      "points": 2,
+      "answer": 5,
+      "answerLabel": "경주 천마총 천마도",
+      "source": "pdf-text",
+      "stem": "(가) 국가의 문화유산으로 옳은 것은?",
+      "stimulus": "○○신문\n제△△호 2025년 ◯◯월 ◯◯일\n금관 특별전 개최\n올해 가을 아시아 태평양 경제 협력체(APEC)\n정상 회의를 맞이하여 특별한 문화 행사가 경주에서\n열린다. 금관총 금관, 황남대총 금관 등 현재까지\n발견된 (가) 의 금관 6점이 최초로 한자리에\n모이는 ‘금관 특별전’은 세계 각국에 우리 문화의\n▲ 금관총 금관 우수성을 알리는 계기가 될 것으로 기대된다.",
+      "image": "assets/75/q03.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 백제 금동대향로",
+          "isImage": true,
+          "artifactLabel": "백제 금동대향로",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 금동 연가 7년명 여래입상",
+          "isImage": true,
+          "artifactLabel": "금동 연가 7년명 여래입상",
+          "era": "고구려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 가야 철제 갑옷(종장판갑)",
+          "isImage": true,
+          "artifactLabel": "가야 철제 갑옷(종장판갑)",
+          "era": "가야",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 발해 상경 용천부 석등",
+          "isImage": true,
+          "artifactLabel": "발해 상경 용천부 석등",
+          "era": "발해",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 경주 천마총 천마도",
+          "isImage": true,
+          "artifactLabel": "경주 천마총 천마도",
+          "era": "신라",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "75-18",
+      "examId": 75,
+      "number": 18,
+      "points": 2,
+      "answer": 3,
+      "answerLabel": "개성 경천사지 십층석탑",
+      "source": "pdf-text",
+      "stem": "(가) 국가의 문화유산으로 옳은 것은?",
+      "stimulus": "은진 미륵이라고도 불리는 거대한 이\n불상은 (가) 시대 초기에 만들어진\n것으로, 논산 관촉사에 가면 볼 수 있어.\n역사적, 예술적 가치가 재평가되어 보물에서\n국보로 변경되었다고 해. 이번에는 탑을\n만나러 가볼까?",
+      "image": "assets/75/q18.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 익산 미륵사지 석탑",
+          "isImage": true,
+          "artifactLabel": "익산 미륵사지 석탑",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 경주 불국사 삼층석탑(석가탑)",
+          "isImage": true,
+          "artifactLabel": "경주 불국사 삼층석탑(석가탑)",
+          "era": "통일 신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 개성 경천사지 십층석탑",
+          "isImage": true,
+          "artifactLabel": "개성 경천사지 십층석탑",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 발해 영광탑",
+          "isImage": true,
+          "artifactLabel": "발해 영광탑",
+          "era": "발해",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 경주 분황사 모전석탑",
+          "isImage": true,
+          "artifactLabel": "경주 분황사 모전석탑",
+          "era": "신라",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "76-04",
+      "examId": 76,
+      "number": 4,
+      "points": 1,
+      "answer": 1,
+      "answerLabel": "백제 산수무늬 벽돌",
+      "source": "pdf-text",
+      "stem": "(가) 국가의 문화유산으로 옳은 것은?",
+      "stimulus": "입체 퍼즐로 만드는\n우리 문화유산 금동 대향로\n부여 능산리에서 발견된 금동\n대향로는 (가) 를 대표하는\n문화유산으로 국보로 지정되어\n있습니다. 용이 받치고 있는 연꽃\n형태의 몸체 위에 산봉우리로\n둘러싸인 반원형의 뚜껑이 있고,\n그 꼭대기에는 봉황이 자리 잡고\n있습니다. 불교와 도교 요소가\n복합적으로 표현된 걸작입니다.\n완성품 예시\n자세한 조립 방법은 뒷면 참조",
+      "image": "assets/76/q04.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 백제 산수무늬 벽돌",
+          "isImage": true,
+          "artifactLabel": "백제 산수무늬 벽돌",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 경주 천마총 금관(신라 금관)",
+          "isImage": true,
+          "artifactLabel": "경주 천마총 금관(신라 금관)",
+          "era": "신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 경주 호우총 청동 그릇(호우명 그릇)",
+          "isImage": true,
+          "artifactLabel": "경주 호우총 청동 그릇(호우명 그릇)",
+          "era": "고구려·신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 가야 철제 갑옷(종장판갑)",
+          "isImage": true,
+          "artifactLabel": "가야 철제 갑옷(종장판갑)",
+          "era": "가야",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 발해 이불병좌상",
+          "isImage": true,
+          "artifactLabel": "발해 이불병좌상",
+          "era": "발해",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "76-17",
+      "examId": 76,
+      "number": 17,
+      "points": 1,
+      "answer": 1,
+      "answerLabel": "청자 어룡 모양 주전자(고려 상형청자)",
+      "source": "pdf-text",
+      "stem": "다음 특별전에 전시될 문화유산으로 가장 적절한 것은?",
+      "stimulus": "무한한 아름다움,\n고려 상형자기 특별전\n아름다운 비색(翡色)\n빼어난 조형성\n고려 시대 공예의 높은 기술적 성취\n한국 문화의 정수\n상형자기(象形磁器)\n그 아름다움을\n느껴 보시기 바랍니다.\n2025. ○○. ○○. ~ ○○. ○○. △△박물관 특별 전시실",
+      "image": "assets/76/q17.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 청자 어룡 모양 주전자(고려 상형청자)",
+          "isImage": true,
+          "artifactLabel": "청자 어룡 모양 주전자(고려 상형청자)",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 백자 청화 잉어 모양 연적",
+          "isImage": true,
+          "artifactLabel": "백자 청화 잉어 모양 연적",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 분청사기 철화 어문 자라병",
+          "isImage": true,
+          "artifactLabel": "분청사기 철화 어문 자라병",
+          "era": "조선 전기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 가야 수레바퀴 모양 토기",
+          "isImage": true,
+          "artifactLabel": "가야 수레바퀴 모양 토기",
+          "era": "가야",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 분청사기 코끼리 모양 상준",
+          "isImage": true,
+          "artifactLabel": "분청사기 코끼리 모양 상준",
+          "era": "조선 전기",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "76-27",
+      "examId": 76,
+      "number": 27,
+      "points": 1,
+      "answer": 3,
+      "answerLabel": "신윤복 - 월하정인(혜원전신첩)",
+      "source": "pdf-text",
+      "stem": "(가)에 해당하는 작품으로 옳은 것은?",
+      "stimulus": "한국사 대화형 인공지능\nQ 이 그림에 대해 설명해 줘.\nA 이 그림은 조선 후기의 대표적인\n풍속 화가인 혜원이 그린 연소답청\n입니다. 양반들이 봄날에 자연을\n즐기고자 나들이하는 모습을 그린\n작품입니다.\nQ 이 화가의 다른 작품도 알려줘.\nA (가)",
+      "image": "assets/76/q27.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 김득신 - 파적도",
+          "isImage": true,
+          "artifactLabel": "김득신 - 파적도",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 김준근 - 초례도(기산풍속도첩)",
+          "isImage": true,
+          "artifactLabel": "김준근 - 초례도(기산풍속도첩)",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 신윤복 - 월하정인(혜원전신첩)",
+          "isImage": true,
+          "artifactLabel": "신윤복 - 월하정인(혜원전신첩)",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 김홍도 - 타작(단원풍속도첩)",
+          "isImage": true,
+          "artifactLabel": "김홍도 - 타작(단원풍속도첩)",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 강희안 - 고사관수도",
+          "isImage": true,
+          "artifactLabel": "강희안 - 고사관수도",
+          "era": "조선 전기",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "77-04",
+      "examId": 77,
+      "number": 4,
+      "points": 2,
+      "answer": 4,
+      "answerLabel": "경주 천마총 새날개 모양 금제 관식",
+      "source": "pdf-text",
+      "stem": "(가) 국가의 문화유산으로 옳은 것은?",
+      "stimulus": "이 전시실에서는 (가) 의 수도에서 발굴된 경주 천마총 장니\n천마도와 금령총 천마무늬 말다래 등을 통해 다양한 천마의 모습을 볼\n수 있습니다. 장니는 말의 안장 양쪽에 늘어뜨려 놓은 것으로 말다래\n라고도 불립니다.\n경주 천마총 장니 천마도",
+      "image": "assets/77/q04.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 백제 금동대향로",
+          "isImage": true,
+          "artifactLabel": "백제 금동대향로",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 백제 칠지도",
+          "isImage": true,
+          "artifactLabel": "백제 칠지도",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 농경문 청동기",
+          "isImage": true,
+          "artifactLabel": "농경문 청동기",
+          "era": "청동기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 경주 천마총 새날개 모양 금제 관식",
+          "isImage": true,
+          "artifactLabel": "경주 천마총 새날개 모양 금제 관식",
+          "era": "신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 금동 연가 7년명 여래입상",
+          "isImage": true,
+          "artifactLabel": "금동 연가 7년명 여래입상",
+          "era": "고구려",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "77-13",
+      "examId": 77,
+      "number": 13,
+      "points": 1,
+      "answer": 4,
+      "answerLabel": "경주 호우총 청동 그릇(호우명 그릇)",
+      "source": "pdf-text",
+      "stem": "(가) 국가의 문화유산으로 옳지 않은 것은?",
+      "stimulus": "제가 소개할 문화유산은 청주 명암동에서 출토된 단산오옥명 먹입니다.\n(가) 의 먹은 주로 묵소(墨所)에서 생산되었으며 중국 사신 서긍도\n언급했을 정도로 잘 알려져 있었습니다.\n< (가) 의 문화유산 소개하기 >\n다인철소 유적 출토 솥단지 나전 국화 넝쿨무늬 합",
+      "image": "assets/77/q13.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 평창 월정사 팔각 구층 석탑",
+          "isImage": true,
+          "artifactLabel": "평창 월정사 팔각 구층 석탑",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 청자 상감 모란문 표주박모양 주전자",
+          "isImage": true,
+          "artifactLabel": "청자 상감 모란문 표주박모양 주전자",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 고려 불화 수월관음도",
+          "isImage": true,
+          "artifactLabel": "고려 불화 수월관음도",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 경주 호우총 청동 그릇(호우명 그릇)",
+          "isImage": true,
+          "artifactLabel": "경주 호우총 청동 그릇(호우명 그릇)",
+          "era": "고구려·신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 논산 관촉사 석조 미륵보살 입상",
+          "isImage": true,
+          "artifactLabel": "논산 관촉사 석조 미륵보살 입상",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "78-09",
+      "examId": 78,
+      "number": 9,
+      "points": 2,
+      "answer": 3,
+      "answerLabel": "발해 이불병좌상",
+      "source": "winrt-ocr",
+      "stem": "(가) 국가의 문화유산으로 옳은 것은?",
+      "stimulus": "오늘 소개해 이것은 중국 지린성 룽터우산 고분군에서 출토된\n주실 문화유산은 그가)二책 효의황후와 순목황후의 묘지(墓誌)\n무엇인가요? 입니다. 묘지에는 각각 보력과 건흥이라는 문왕 대와\n선왕 대의 독자적인 연호가 기록되어 있고, 황후라는\n글자가 새겨져 있어 〔〔〈가)二쬐/가 황제국의 제도를\n운용하였음을 알 수 있습니다.\n효의황후 묘지 순목황후 묘지",
+      "image": "assets/78/q09.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 금동 연가 7년명 여래입상",
+          "isImage": true,
+          "artifactLabel": "금동 연가 7년명 여래입상",
+          "era": "고구려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 하남 하사창동 철조석가여래좌상",
+          "isImage": true,
+          "artifactLabel": "하남 하사창동 철조석가여래좌상",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 발해 이불병좌상",
+          "isImage": true,
+          "artifactLabel": "발해 이불병좌상",
+          "era": "발해",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 영주 부석사 소조여래좌상",
+          "isImage": true,
+          "artifactLabel": "영주 부석사 소조여래좌상",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 경주 구황동 금제 여래입상",
+          "isImage": true,
+          "artifactLabel": "경주 구황동 금제 여래입상",
+          "era": "통일 신라",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "78-14",
+      "examId": 78,
+      "number": 14,
+      "points": 2,
+      "answer": 3,
+      "answerLabel": "평창 월정사 팔각 구층 석탑",
+      "source": "winrt-ocr",
+      "stem": "(가) 국가의 문화유산으로 옳은 것은?",
+      "stimulus": "(개 시대의 인쇄술, 메타버스 전시관\n이것은 청주 홍덕사에서 간행된 직지심체요절입니다. 백운 화상이 부처와\n여러 고승의 가르침에서 중요한 내용을 뽑아 편찬한 책으로, 현존하는 금속\n활자 인쇄본 중 가장 오래된 것입니다.",
+      "image": "assets/78/q14.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 부여 정림사지 오층석탑",
+          "isImage": true,
+          "artifactLabel": "부여 정림사지 오층석탑",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 발해 영광탑",
+          "isImage": true,
+          "artifactLabel": "발해 영광탑",
+          "era": "발해",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 평창 월정사 팔각 구층 석탑",
+          "isImage": true,
+          "artifactLabel": "평창 월정사 팔각 구층 석탑",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 경주 불국사 삼층석탑(석가탑)",
+          "isImage": true,
+          "artifactLabel": "경주 불국사 삼층석탑(석가탑)",
+          "era": "통일 신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 경주 분황사 모전석탑",
+          "isImage": true,
+          "artifactLabel": "경주 분황사 모전석탑",
+          "era": "신라",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "78-26",
+      "examId": 78,
+      "number": 26,
+      "points": 1,
+      "answer": 5,
+      "answerLabel": "김정희 - 세한도",
+      "source": "winrt-ocr",
+      "stem": "(가) 인물의 작품으로 옳은 것은?",
+      "stimulus": "匶-(墨寸,孕尸 불이선란도(不二禪蘭圖)\n이 작품은 [그가)〔〔〔柯/가 자신만의\n서예 필법으로 글씨 쓰듯이 그린 것\n결,틀\n이다. 그림 속 글과 도장을 통해 그의\n&1髮皀ii,丫 예술 세계와 소장자 변동 등을 확인\n할 수 있다 . 〔二(끼〔二톹/는 혹독한\n저주도 유배 시절을 견뎌내며 추사체\n라는 독창적 서체를 남겼다.\n(0",
+      "image": "assets/78/q26.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 신윤복 - 월하정인(혜원전신첩)",
+          "isImage": true,
+          "artifactLabel": "신윤복 - 월하정인(혜원전신첩)",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 전기 - 매화초옥도",
+          "isImage": true,
+          "artifactLabel": "전기 - 매화초옥도",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 김홍도 - 산수인물도",
+          "isImage": true,
+          "artifactLabel": "김홍도 - 산수인물도",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 김득신 - 파적도",
+          "isImage": true,
+          "artifactLabel": "김득신 - 파적도",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 김정희 - 세한도",
+          "isImage": true,
+          "artifactLabel": "김정희 - 세한도",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "79-06",
+      "examId": 79,
+      "number": 6,
+      "points": 3,
+      "answer": 1,
+      "answerLabel": "부여 정림사지 오층석탑",
+      "source": "winrt-ocr",
+      "stem": "밑줄 그은 '이 탑으로 옳은 것은?",
+      "stimulus": "•문화유산 이야기•\n백제 열망의 슬픔이 담긴 석탑 )\n신라와 연합하여 백제를 멸망시킨 당의 장수\n소정방이 이 탑의 1층 탑신에 백제를 정벌한\n기념탑이라는 뜻의 글귀를 새겨놓아, 한때는\n'평제탑(平濟塔)'으로 불리는 수모를 겪기도 하였다.\n하지만 이 탑 근처에서 절의 명칭이 찍힌 기와가\n제져대大\n국한당唐 출토되어, 현재의 이름으로 불리게 되었다. 익산\n비鸚평쭈 미록사지 석탑과 함께 백제를 대표하는 석탑으로,\n명簾백茴 세련되고 정제된 조형미를 갖춘 이름다운 작품이다.",
+      "image": "assets/79/q06.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 부여 정림사지 오층석탑",
+          "isImage": true,
+          "artifactLabel": "부여 정림사지 오층석탑",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 경주 불국사 다보탑",
+          "isImage": true,
+          "artifactLabel": "경주 불국사 다보탑",
+          "era": "통일 신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 발해 영광탑",
+          "isImage": true,
+          "artifactLabel": "발해 영광탑",
+          "era": "발해",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 구례 화엄사 사사자 삼층석탑",
+          "isImage": true,
+          "artifactLabel": "구례 화엄사 사사자 삼층석탑",
+          "era": "통일 신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 평창 월정사 팔각 구층 석탑",
+          "isImage": true,
+          "artifactLabel": "평창 월정사 팔각 구층 석탑",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "79-11",
+      "examId": 79,
+      "number": 11,
+      "points": 2,
+      "answer": 5,
+      "answerLabel": "청자 상감 모란문 표주박모양 주전자",
+      "source": "winrt-ocr",
+      "stem": "(가) 국가의 문화유산으로 옳은 것은?",
+      "stimulus": "정석 탑은 점판암으로 만든 탑으로, (가)\n이것은 청주시에서 공원 시대에 많이 축조되었습니다. 특히 이번에 발굴된\n조성사업 중 발굴된 청석탑의 유적이 시대 직지심체요절이 간행된\n상륜부 일부인데요. 청석탑에 홍덕사의 터와 인접해 있어 학계에서 두 유적 간의\n대해 설명해 주세요. 연관성에 주목하고 있습니다.\n200m\n口. 발굴 조사 현장\n0: 홍덕사지",
+      "image": "assets/79/q11.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 발해 이불병좌상",
+          "isImage": true,
+          "artifactLabel": "발해 이불병좌상",
+          "era": "발해",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 경주 천마총 금관(신라 금관)",
+          "isImage": true,
+          "artifactLabel": "경주 천마총 금관(신라 금관)",
+          "era": "신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 금동 연가 7년명 여래입상",
+          "isImage": true,
+          "artifactLabel": "금동 연가 7년명 여래입상",
+          "era": "고구려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 백제 금동대향로",
+          "isImage": true,
+          "artifactLabel": "백제 금동대향로",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 청자 상감 모란문 표주박모양 주전자",
+          "isImage": true,
+          "artifactLabel": "청자 상감 모란문 표주박모양 주전자",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "80-03",
+      "examId": 80,
+      "number": 3,
+      "points": 2,
+      "answer": 4,
+      "answerLabel": "익산 미륵사지 석탑",
+      "source": "pdf-text",
+      "stem": "(가) 국가의 문화유산으로 옳은 것은?",
+      "stimulus": "인공 지능 대화창\n사진 속 유물에 대해 알려줘.\n사진 속 유물은 ‘무령왕릉 석수(石獸)’입니다. (가) 의 제25대 왕인\n무령왕의 무덤에서 출토된 것으로, 무덤 수호의 관념에서 만들어진 상상의\n동물로 추정됩니다. 출토 당시 무덤의 통로 중앙에서 입구를 향하여 놓여\n있었으며, 크기는 높이 30.8cm, 길이 49cm, 너비 22cm입니다.\n-----------------------------------\n원하시면 무령왕릉 석수의 구체적 특징을 알려드릴 수 있어요.\n입력:",
+      "image": "assets/80/q03.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 경주 불국사 다보탑",
+          "isImage": true,
+          "artifactLabel": "경주 불국사 다보탑",
+          "era": "통일 신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 발해 영광탑",
+          "isImage": true,
+          "artifactLabel": "발해 영광탑",
+          "era": "발해",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 개성 경천사지 십층석탑",
+          "isImage": true,
+          "artifactLabel": "개성 경천사지 십층석탑",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 익산 미륵사지 석탑",
+          "isImage": true,
+          "artifactLabel": "익산 미륵사지 석탑",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 경주 분황사 모전석탑",
+          "isImage": true,
+          "artifactLabel": "경주 분황사 모전석탑",
+          "era": "신라",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "80-13",
+      "examId": 80,
+      "number": 13,
+      "points": 1,
+      "answer": 4,
+      "answerLabel": "청동 은입사 포류수금문 정병",
+      "source": "pdf-text",
+      "stem": "(가)에 들어갈 문화유산으로 적절한 것은?",
+      "stimulus": "특별 전시\n전시 유물\n고려 공예 특별전 (가) 이 유물은 버드나무 등 물가의\n풍경을 묘사한 금속 공예품입니다.\n청동의 표면을 얇게 파낸 후 가는\n은실을 박아 꾸미는 은입사 기법이\n■기간 : 2026년 ◯◯월 ◯◯일 ~ ◯◯월 ◯◯일 활용되었습니다.\n■장소 : △△ 박물관 특별 전시실",
+      "image": "assets/80/q13.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 백제 칠지도",
+          "isImage": true,
+          "artifactLabel": "백제 칠지도",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 농경문 청동기",
+          "isImage": true,
+          "artifactLabel": "농경문 청동기",
+          "era": "청동기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 경주 호우총 청동 그릇(호우명 그릇)",
+          "isImage": true,
+          "artifactLabel": "경주 호우총 청동 그릇(호우명 그릇)",
+          "era": "고구려·신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 청동 은입사 포류수금문 정병",
+          "isImage": true,
+          "artifactLabel": "청동 은입사 포류수금문 정병",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 백제 금동대향로",
+          "isImage": true,
+          "artifactLabel": "백제 금동대향로",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "81-06",
+      "examId": 81,
+      "number": 6,
+      "points": 2,
+      "answer": 1,
+      "answerLabel": "가야 철제 갑옷과 투구(판갑과 투구)",
+      "source": "pdf-text",
+      "stem": "(가) 국가의 문화유산으로 옳은 것은?",
+      "stimulus": "전북 남원 유곡리와 두락리 고분군의 제30호분 발굴 조사 중 긴목항아리와 그릇\n받침, 은장식 말띠꾸미개 등이 출토되었습니다. 이 유물은 경북 고령 지산동\n고분군에서 발굴된 것과 유사한 형태이며, 이번 발굴로 풍부한 철을 생산하며\n낙랑, 왜와 교류하던 (가) 에 대한 연구가 활발하게 이루어질 전망입니다.\n유곡리와 두락리 고분군 제30호분에서 (가) 계통 유물 출토",
+      "image": "assets/81/q06.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 가야 철제 갑옷과 투구(판갑과 투구)",
+          "isImage": true,
+          "artifactLabel": "가야 철제 갑옷과 투구(판갑과 투구)",
+          "era": "가야",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 백제 금동대향로",
+          "isImage": true,
+          "artifactLabel": "백제 금동대향로",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 경주 호우총 청동 그릇(호우명 그릇)",
+          "isImage": true,
+          "artifactLabel": "경주 호우총 청동 그릇(호우명 그릇)",
+          "era": "고구려·신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 백제 칠지도",
+          "isImage": true,
+          "artifactLabel": "백제 칠지도",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 금동 연가 7년명 여래입상",
+          "isImage": true,
+          "artifactLabel": "금동 연가 7년명 여래입상",
+          "era": "고구려",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "81-18",
+      "examId": 81,
+      "number": 18,
+      "points": 1,
+      "answer": 1,
+      "answerLabel": "논산 관촉사 석조 미륵보살 입상",
+      "source": "pdf-text",
+      "stem": "(가) 국가의 문화유산으로 옳은 것은?",
+      "stimulus": "○ ○신문\n제 △△ 호 2025`년 ◯◯`월 ◯◯일\n예천 개심사지 오층석탑, 국보 승격\n(가) 시대에 건립된 예천 개심사지\n오층석탑이 보물에서 국보로 승격되었다. 이\n석탑의 기단부 명문에는 거란의 침입에 대비해\n편성된 광군(光軍)이 건립에 동원되었다는\n구체적인 기록이 남아 있다. 또한 신앙 공동체인\n향도(香徒)가 중심이 되어 수많은 승려와 백성이\n힘을 모아 세웠다는 내용도 담겨 있다.",
+      "image": "assets/81/q18.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 논산 관촉사 석조 미륵보살 입상",
+          "isImage": true,
+          "artifactLabel": "논산 관촉사 석조 미륵보살 입상",
+          "era": "고려",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 농경문 청동기",
+          "isImage": true,
+          "artifactLabel": "농경문 청동기",
+          "era": "청동기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 경주 천마총 금관(신라 금관)",
+          "isImage": true,
+          "artifactLabel": "경주 천마총 금관(신라 금관)",
+          "era": "신라",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 백자 달항아리",
+          "isImage": true,
+          "artifactLabel": "백자 달항아리",
+          "era": "조선",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 백제 무령왕릉 석수(진묘수)",
+          "isImage": true,
+          "artifactLabel": "백제 무령왕릉 석수(진묘수)",
+          "era": "백제",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    },
+    {
+      "id": "81-25",
+      "examId": 81,
+      "number": 25,
+      "points": 2,
+      "answer": 3,
+      "answerLabel": "정선 - 인왕제색도",
+      "source": "pdf-text",
+      "stem": "(가) 인물의 작품으로 옳은 것은?",
+      "stimulus": "이 두 작품은 겸재 (가) 이/가 20여 년의 시차를 두고 금강산을 그린\n것으로, 시간 경과에 따른 화풍과 시점의 변화를 보여줍니다. 그는 진경산수화의\n대표적인 화가로서, 두 작품 모두 직접 관찰한 금강산을 표현하였습니다.\n금강내산총도(1711) 금강전도(1734)",
+      "image": "assets/81/q25.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "[이미지] 안견 - 몽유도원도",
+          "isImage": true,
+          "artifactLabel": "안견 - 몽유도원도",
+          "era": "조선 전기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 2,
+          "text": "[이미지] 김정희 - 세한도",
+          "isImage": true,
+          "artifactLabel": "김정희 - 세한도",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 3,
+          "text": "[이미지] 정선 - 인왕제색도",
+          "isImage": true,
+          "artifactLabel": "정선 - 인왕제색도",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 4,
+          "text": "[이미지] 강세황 - 영통동구도(송도기행첩)",
+          "isImage": true,
+          "artifactLabel": "강세황 - 영통동구도(송도기행첩)",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        },
+        {
+          "index": 5,
+          "text": "[이미지] 김홍도 - 추성부도",
+          "isImage": true,
+          "artifactLabel": "김홍도 - 추성부도",
+          "era": "조선 후기",
+          "confidence": "high",
+          "needsReview": false
+        }
+      ]
+    }
+  ],
+  "mapOrLabelChoiceQuestions": [
+    {
+      "id": "61-12",
+      "examId": 61,
+      "number": 12,
+      "points": 2,
+      "answer": 3,
+      "stem": "밑줄 그은 '이 사간이 일어난 시기를 연표에서 옳게 고른 것은?",
+      "image": "assets/61/q12.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "(가)"
+        },
+        {
+          "index": 2,
+          "text": "(나)"
+        },
+        {
+          "index": 3,
+          "text": "(다)"
+        },
+        {
+          "index": 4,
+          "text": "(라)"
+        },
+        {
+          "index": 5,
+          "text": "(마)"
+        }
+      ]
+    },
+    {
+      "id": "63-04",
+      "examId": 63,
+      "number": 4,
+      "points": 2,
+      "answer": 2,
+      "stem": "다음 상황이 나타난 시기를 연표에서 옳게 고른 것은?",
+      "image": "assets/63/q04.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "(가)"
+        },
+        {
+          "index": 2,
+          "text": "(나)"
+        },
+        {
+          "index": 3,
+          "text": "(다)"
+        },
+        {
+          "index": 4,
+          "text": "(라)"
+        },
+        {
+          "index": 5,
+          "text": "(마)"
+        }
+      ]
+    },
+    {
+      "id": "63-20",
+      "examId": 63,
+      "number": 20,
+      "points": 2,
+      "answer": 2,
+      "stem": "다음 상황이 나타난 시기를 연표에서 옳게 고른 것은?",
+      "image": "assets/63/q20.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "(가)"
+        },
+        {
+          "index": 2,
+          "text": "(나)"
+        },
+        {
+          "index": 3,
+          "text": "(다)"
+        },
+        {
+          "index": 4,
+          "text": "(라)"
+        },
+        {
+          "index": 5,
+          "text": "(마)"
+        }
+      ]
+    },
+    {
+      "id": "64-12",
+      "examId": 64,
+      "number": 12,
+      "points": 1,
+      "answer": 1,
+      "stem": "밑줄 그은 '반란이 일어난 시기를 연표에서 옳게 고른 것은?",
+      "image": "assets/64/q12.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "(가)"
+        },
+        {
+          "index": 2,
+          "text": "(나)"
+        },
+        {
+          "index": 3,
+          "text": "(다)"
+        },
+        {
+          "index": 4,
+          "text": "(라)"
+        },
+        {
+          "index": 5,
+          "text": "(마)"
+        }
+      ]
+    },
+    {
+      "id": "64-30",
+      "examId": 64,
+      "number": 30,
+      "points": 3,
+      "answer": 3,
+      "stem": "다음 사건이 일어난 시기를 연표에서 옳게 고른 것은?",
+      "image": "assets/64/q30.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "(가)"
+        },
+        {
+          "index": 2,
+          "text": "(나)"
+        },
+        {
+          "index": 3,
+          "text": "(다)"
+        },
+        {
+          "index": 4,
+          "text": "(라)"
+        },
+        {
+          "index": 5,
+          "text": "(마)"
+        }
+      ]
+    },
+    {
+      "id": "65-11",
+      "examId": 65,
+      "number": 11,
+      "points": 3,
+      "answer": 2,
+      "stem": "다음 상황이 나타난 시기를 연표에서 옳게 고른 것은?",
+      "image": "assets/65/q11.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "(가)"
+        },
+        {
+          "index": 2,
+          "text": "(나)"
+        },
+        {
+          "index": 3,
+          "text": "(다)"
+        },
+        {
+          "index": 4,
+          "text": "(라)"
+        },
+        {
+          "index": 5,
+          "text": "(마)"
+        }
+      ]
+    },
+    {
+      "id": "65-32",
+      "examId": 65,
+      "number": 32,
+      "points": 2,
+      "answer": 5,
+      "stem": "다음 글이 작성된 시기를 연표에서 옳게 고른 것은?",
+      "image": "assets/65/q32.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "(가)"
+        },
+        {
+          "index": 2,
+          "text": "(나)"
+        },
+        {
+          "index": 3,
+          "text": "(다)"
+        },
+        {
+          "index": 4,
+          "text": "(라)"
+        },
+        {
+          "index": 5,
+          "text": "(마)"
+        }
+      ]
+    },
+    {
+      "id": "65-47",
+      "examId": 65,
+      "number": 47,
+      "points": 3,
+      "answer": 2,
+      "stem": "다음 상황이 나타난 시기를 연표에서 옳게 고른 것은?",
+      "image": "assets/65/q47.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "(가)"
+        },
+        {
+          "index": 2,
+          "text": "(나)"
+        },
+        {
+          "index": 3,
+          "text": "(다)"
+        },
+        {
+          "index": 4,
+          "text": "(라)"
+        },
+        {
+          "index": 5,
+          "text": "(마)"
+        }
+      ]
+    },
+    {
+      "id": "66-21",
+      "examId": 66,
+      "number": 21,
+      "points": 2,
+      "answer": 3,
+      "stem": "다음 상황이 나타난 시기를 연표에서 옳게 고른 것은?",
+      "image": "assets/66/q21.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "(가)"
+        },
+        {
+          "index": 2,
+          "text": "(나)"
+        },
+        {
+          "index": 3,
+          "text": "(다)"
+        },
+        {
+          "index": 4,
+          "text": "(라)"
+        },
+        {
+          "index": 5,
+          "text": "(마)"
+        }
+      ]
+    },
+    {
+      "id": "66-47",
+      "examId": 66,
+      "number": 47,
+      "points": 2,
+      "answer": 4,
+      "stem": "다음 발표가 있었던 시기를 연표에서 옳게 고른 것은?",
+      "image": "assets/66/q47.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "(가)"
+        },
+        {
+          "index": 2,
+          "text": "(나)"
+        },
+        {
+          "index": 3,
+          "text": "(다)"
+        },
+        {
+          "index": 4,
+          "text": "(라)"
+        },
+        {
+          "index": 5,
+          "text": "(마)"
+        }
+      ]
+    },
+    {
+      "id": "67-19",
+      "examId": 67,
+      "number": 19,
+      "points": 2,
+      "answer": 3,
+      "stem": "다음 상황이 나타난 시기를 연표에서 옳게 고른 것은?",
+      "image": "assets/67/q19.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "(가)"
+        },
+        {
+          "index": 2,
+          "text": "(나)"
+        },
+        {
+          "index": 3,
+          "text": "(다)"
+        },
+        {
+          "index": 4,
+          "text": "(라)"
+        },
+        {
+          "index": 5,
+          "text": "(마)"
+        }
+      ]
+    },
+    {
+      "id": "67-28",
+      "examId": 67,
+      "number": 28,
+      "points": 3,
+      "answer": 3,
+      "stem": "다음 상황이 나타난 시기를 연표에서 옳게 고른 것은?",
+      "image": "assets/67/q28.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "(가)"
+        },
+        {
+          "index": 2,
+          "text": "(나)"
+        },
+        {
+          "index": 3,
+          "text": "(다)"
+        },
+        {
+          "index": 4,
+          "text": "(라)"
+        },
+        {
+          "index": 5,
+          "text": "(마)"
+        }
+      ]
+    },
+    {
+      "id": "68-26",
+      "examId": 68,
+      "number": 26,
+      "points": 3,
+      "answer": 4,
+      "stem": "다음 상황이 나타난 시기를 연표에서 옳게 고른 것은?",
+      "image": "assets/68/q26.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "(가)"
+        },
+        {
+          "index": 2,
+          "text": "(나)"
+        },
+        {
+          "index": 3,
+          "text": "(다)"
+        },
+        {
+          "index": 4,
+          "text": "(라)"
+        },
+        {
+          "index": 5,
+          "text": "(마)"
+        }
+      ]
+    },
+    {
+      "id": "68-32",
+      "examId": 68,
+      "number": 32,
+      "points": 3,
+      "answer": 2,
+      "stem": "해설사가 설명하는 사건이 발생한 시기를 연표에서 옳게 고른 것은?",
+      "image": "assets/68/q32.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "(가)"
+        },
+        {
+          "index": 2,
+          "text": "(나)"
+        },
+        {
+          "index": 3,
+          "text": "(다)"
+        },
+        {
+          "index": 4,
+          "text": "(라)"
+        },
+        {
+          "index": 5,
+          "text": "(마)"
+        }
+      ]
+    },
+    {
+      "id": "69-15",
+      "examId": 69,
+      "number": 15,
+      "points": 2,
+      "answer": 5,
+      "stem": "디음사건이 일어난 시기를 연표에서 옳게 고른 것은?",
+      "image": "assets/69/q15.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "(가)"
+        },
+        {
+          "index": 2,
+          "text": "(나)"
+        },
+        {
+          "index": 3,
+          "text": "(다)"
+        },
+        {
+          "index": 4,
+          "text": "(라)"
+        },
+        {
+          "index": 5,
+          "text": "(마)"
+        }
+      ]
+    },
+    {
+      "id": "73-46",
+      "examId": 73,
+      "number": 46,
+      "points": 2,
+      "answer": 2,
+      "stem": "다음 상황이 나타난 시기를 연표에서 옳게 고른 것은?",
+      "image": "assets/73/q46.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "(가)"
+        },
+        {
+          "index": 2,
+          "text": "(나)"
+        },
+        {
+          "index": 3,
+          "text": "(다)"
+        },
+        {
+          "index": 4,
+          "text": "(라)"
+        },
+        {
+          "index": 5,
+          "text": "(마)"
+        }
+      ]
+    },
+    {
+      "id": "74-35",
+      "examId": 74,
+      "number": 35,
+      "points": 3,
+      "answer": 4,
+      "stem": "다음 상황이 나타난 시기를 연표에서 옳게 고른 것은?",
+      "image": "assets/74/q35.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "(가)"
+        },
+        {
+          "index": 2,
+          "text": "(나)"
+        },
+        {
+          "index": 3,
+          "text": "(다)"
+        },
+        {
+          "index": 4,
+          "text": "(라)"
+        },
+        {
+          "index": 5,
+          "text": "(마)"
+        }
+      ]
+    },
+    {
+      "id": "78-23",
+      "examId": 78,
+      "number": 23,
+      "points": 3,
+      "answer": 1,
+      "stem": "다음 상황이 나타난 시기를 연표에서 옳게 고른 것은?",
+      "image": "assets/78/q23.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "(가)"
+        },
+        {
+          "index": 2,
+          "text": "(나)"
+        },
+        {
+          "index": 3,
+          "text": "(다)"
+        },
+        {
+          "index": 4,
+          "text": "(라)"
+        },
+        {
+          "index": 5,
+          "text": "(마)"
+        }
+      ]
+    },
+    {
+      "id": "79-17",
+      "examId": 79,
+      "number": 17,
+      "points": 2,
+      "answer": 4,
+      "stem": "다음 상황이 전개된 시기를 연표에서 옳게 고른 것은?",
+      "image": "assets/79/q17.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "(가)"
+        },
+        {
+          "index": 2,
+          "text": "(나)"
+        },
+        {
+          "index": 3,
+          "text": "(다)"
+        },
+        {
+          "index": 4,
+          "text": "(라)"
+        },
+        {
+          "index": 5,
+          "text": "(마)"
+        }
+      ]
+    },
+    {
+      "id": "79-33",
+      "examId": 79,
+      "number": 33,
+      "points": 2,
+      "answer": 4,
+      "stem": "다음 상황이 나타난 시기를 연표에서 옳게 고른 것은?",
+      "image": "assets/79/q33.webp",
+      "choices": [
+        {
+          "index": 1,
+          "text": "(가)"
+        },
+        {
+          "index": 2,
+          "text": "(나)"
+        },
+        {
+          "index": 3,
+          "text": "(다)"
+        },
+        {
+          "index": 4,
+          "text": "(라)"
+        },
+        {
+          "index": 5,
+          "text": "(마)"
+        }
+      ]
+    }
+  ],
+  "visualMaterialQuestionIds": [
+    "61-01",
+    "61-02",
+    "61-03",
+    "61-04",
+    "61-05",
+    "61-06",
+    "61-07",
+    "61-08",
+    "61-09",
+    "61-10",
+    "61-11",
+    "61-12",
+    "61-13",
+    "61-14",
+    "61-15",
+    "61-16",
+    "61-17",
+    "61-18",
+    "61-19",
+    "61-20",
+    "61-21",
+    "61-22",
+    "61-23",
+    "61-24",
+    "61-25",
+    "61-26",
+    "61-27",
+    "61-28",
+    "61-31",
+    "61-32",
+    "61-33",
+    "61-34",
+    "61-35",
+    "61-36",
+    "61-37",
+    "61-38",
+    "61-39",
+    "61-40",
+    "61-41",
+    "61-42",
+    "61-43",
+    "61-44",
+    "61-45",
+    "61-46",
+    "61-47",
+    "61-48",
+    "61-49",
+    "61-50",
+    "62-01",
+    "62-02",
+    "62-03",
+    "62-04",
+    "62-05",
+    "62-06",
+    "62-07",
+    "62-08",
+    "62-09",
+    "62-10",
+    "62-11",
+    "62-12",
+    "62-13",
+    "62-14",
+    "62-15",
+    "62-16",
+    "62-17",
+    "62-18",
+    "62-19",
+    "62-20",
+    "62-21",
+    "62-22",
+    "62-23",
+    "62-24",
+    "62-25",
+    "62-26",
+    "62-27",
+    "62-28",
+    "62-29",
+    "62-30",
+    "62-31",
+    "62-32",
+    "62-33",
+    "62-34",
+    "62-35",
+    "62-36",
+    "62-37",
+    "62-38",
+    "62-39",
+    "62-40",
+    "62-41",
+    "62-42",
+    "62-43",
+    "62-44",
+    "62-45",
+    "62-46",
+    "62-47",
+    "62-48",
+    "63-01",
+    "63-02",
+    "63-03",
+    "63-04",
+    "63-05",
+    "63-06",
+    "63-07",
+    "63-08",
+    "63-09",
+    "63-10",
+    "63-11",
+    "63-12",
+    "63-13",
+    "63-14",
+    "63-15",
+    "63-16",
+    "63-17",
+    "63-18",
+    "63-19",
+    "63-20",
+    "63-21",
+    "63-22",
+    "63-23",
+    "63-24",
+    "63-25",
+    "63-26",
+    "63-27",
+    "63-28",
+    "63-29",
+    "63-30",
+    "63-31",
+    "63-32",
+    "63-33",
+    "63-34",
+    "63-35",
+    "63-36",
+    "63-37",
+    "63-38",
+    "63-39",
+    "63-40",
+    "63-41",
+    "63-42",
+    "63-43",
+    "63-44",
+    "63-45",
+    "63-46",
+    "63-49",
+    "63-50",
+    "64-01",
+    "64-02",
+    "64-03",
+    "64-04",
+    "64-05",
+    "64-06",
+    "64-07",
+    "64-08",
+    "64-09",
+    "64-10",
+    "64-11",
+    "64-12",
+    "64-13",
+    "64-14",
+    "64-15",
+    "64-16",
+    "64-17",
+    "64-18",
+    "64-19",
+    "64-20",
+    "64-21",
+    "64-22",
+    "64-23",
+    "64-24",
+    "64-25",
+    "64-26",
+    "64-27",
+    "64-28",
+    "64-29",
+    "64-30",
+    "64-31",
+    "64-32",
+    "64-33",
+    "64-34",
+    "64-35",
+    "64-36",
+    "64-37",
+    "64-38",
+    "64-39",
+    "64-40",
+    "64-41",
+    "64-42",
+    "64-43",
+    "64-44",
+    "64-45",
+    "64-46",
+    "64-47",
+    "64-48",
+    "64-49",
+    "64-50",
+    "65-01",
+    "65-02",
+    "65-03",
+    "65-04",
+    "65-06",
+    "65-07",
+    "65-08",
+    "65-09",
+    "65-10",
+    "65-11",
+    "65-12",
+    "65-13",
+    "65-14",
+    "65-15",
+    "65-16",
+    "65-17",
+    "65-18",
+    "65-19",
+    "65-20",
+    "65-21",
+    "65-22",
+    "65-23",
+    "65-24",
+    "65-25",
+    "65-26",
+    "65-27",
+    "65-28",
+    "65-29",
+    "65-30",
+    "65-31",
+    "65-32",
+    "65-33",
+    "65-34",
+    "65-35",
+    "65-36",
+    "65-37",
+    "65-38",
+    "65-39",
+    "65-40",
+    "65-41",
+    "65-42",
+    "65-43",
+    "65-44",
+    "65-45",
+    "65-46",
+    "65-47",
+    "65-48",
+    "65-49",
+    "65-50",
+    "66-01",
+    "66-02",
+    "66-03",
+    "66-04",
+    "66-05",
+    "66-06",
+    "66-07",
+    "66-08",
+    "66-09",
+    "66-10",
+    "66-11",
+    "66-12",
+    "66-13",
+    "66-14",
+    "66-15",
+    "66-16",
+    "66-17",
+    "66-18",
+    "66-19",
+    "66-20",
+    "66-21",
+    "66-22",
+    "66-23",
+    "66-24",
+    "66-25",
+    "66-26",
+    "66-27",
+    "66-28",
+    "66-29",
+    "66-32",
+    "66-33",
+    "66-34",
+    "66-35",
+    "66-36",
+    "66-37",
+    "66-38",
+    "66-39",
+    "66-40",
+    "66-41",
+    "66-42",
+    "66-43",
+    "66-44",
+    "66-45",
+    "66-46",
+    "66-47",
+    "66-48",
+    "66-49",
+    "66-50",
+    "67-01",
+    "67-02",
+    "67-03",
+    "67-04",
+    "67-05",
+    "67-06",
+    "67-07",
+    "67-09",
+    "67-12",
+    "67-13",
+    "67-15",
+    "67-16",
+    "67-17",
+    "67-18",
+    "67-19",
+    "67-20",
+    "67-21",
+    "67-22",
+    "67-23",
+    "67-24",
+    "67-25",
+    "67-26",
+    "67-27",
+    "67-28",
+    "67-29",
+    "67-30",
+    "67-31",
+    "67-32",
+    "67-33",
+    "67-34",
+    "67-35",
+    "67-36",
+    "67-37",
+    "67-38",
+    "67-39",
+    "67-40",
+    "67-41",
+    "67-42",
+    "67-43",
+    "67-44",
+    "67-45",
+    "67-46",
+    "67-49",
+    "67-50",
+    "68-01",
+    "68-02",
+    "68-03",
+    "68-04",
+    "68-06",
+    "68-07",
+    "68-08",
+    "68-09",
+    "68-10",
+    "68-11",
+    "68-12",
+    "68-13",
+    "68-14",
+    "68-15",
+    "68-16",
+    "68-17",
+    "68-18",
+    "68-19",
+    "68-20",
+    "68-21",
+    "68-22",
+    "68-23",
+    "68-24",
+    "68-25",
+    "68-26",
+    "68-27",
+    "68-28",
+    "68-29",
+    "68-30",
+    "68-31",
+    "68-32",
+    "68-33",
+    "68-34",
+    "68-35",
+    "68-36",
+    "68-37",
+    "68-38",
+    "68-39",
+    "68-40",
+    "68-41",
+    "68-42",
+    "68-43",
+    "68-44",
+    "68-45",
+    "68-46",
+    "68-47",
+    "68-48",
+    "68-49",
+    "68-50",
+    "69-01",
+    "69-02",
+    "69-03",
+    "69-04",
+    "69-05",
+    "69-06",
+    "69-08",
+    "69-09",
+    "69-10",
+    "69-11",
+    "69-12",
+    "69-13",
+    "69-14",
+    "69-15",
+    "69-16",
+    "69-17",
+    "69-18",
+    "69-19",
+    "69-20",
+    "69-21",
+    "69-22",
+    "69-23",
+    "69-24",
+    "69-25",
+    "69-26",
+    "69-27",
+    "69-28",
+    "69-29",
+    "69-30",
+    "69-31",
+    "69-32",
+    "69-33",
+    "69-34",
+    "69-35",
+    "69-36",
+    "69-37",
+    "69-38",
+    "69-39",
+    "69-40",
+    "69-41",
+    "69-42",
+    "69-43",
+    "69-44",
+    "69-45",
+    "69-46",
+    "69-49",
+    "69-50",
+    "70-01",
+    "70-02",
+    "70-03",
+    "70-04",
+    "70-05",
+    "70-06",
+    "70-07",
+    "70-08",
+    "70-09",
+    "70-10",
+    "70-11",
+    "70-12",
+    "70-13",
+    "70-14",
+    "70-15",
+    "70-17",
+    "70-18",
+    "70-19",
+    "70-20",
+    "70-21",
+    "70-22",
+    "70-23",
+    "70-24",
+    "70-25",
+    "70-26",
+    "70-27",
+    "70-28",
+    "70-29",
+    "70-30",
+    "70-31",
+    "70-32",
+    "70-33",
+    "70-34",
+    "70-35",
+    "70-36",
+    "70-37",
+    "70-38",
+    "70-39",
+    "70-40",
+    "70-41",
+    "70-42",
+    "70-43",
+    "70-44",
+    "70-45",
+    "70-46",
+    "70-47",
+    "70-48",
+    "70-49",
+    "70-50",
+    "71-01",
+    "71-02",
+    "71-03",
+    "71-04",
+    "71-05",
+    "71-06",
+    "71-07",
+    "71-08",
+    "71-09",
+    "71-10",
+    "71-11",
+    "71-12",
+    "71-13",
+    "71-14",
+    "71-16",
+    "71-17",
+    "71-18",
+    "71-19",
+    "71-20",
+    "71-21",
+    "71-22",
+    "71-24",
+    "71-25",
+    "71-26",
+    "71-27",
+    "71-28",
+    "71-30",
+    "71-31",
+    "71-32",
+    "71-33",
+    "71-34",
+    "71-35",
+    "71-36",
+    "71-37",
+    "71-38",
+    "71-39",
+    "71-40",
+    "71-41",
+    "71-42",
+    "71-43",
+    "71-44",
+    "71-45",
+    "71-46",
+    "71-47",
+    "71-48",
+    "71-49",
+    "71-50",
+    "72-01",
+    "72-02",
+    "72-03",
+    "72-04",
+    "72-05",
+    "72-06",
+    "72-07",
+    "72-08",
+    "72-09",
+    "72-10",
+    "72-11",
+    "72-12",
+    "72-13",
+    "72-14",
+    "72-15",
+    "72-16",
+    "72-17",
+    "72-18",
+    "72-19",
+    "72-20",
+    "72-21",
+    "72-22",
+    "72-23",
+    "72-24",
+    "72-25",
+    "72-26",
+    "72-27",
+    "72-28",
+    "72-29",
+    "72-30",
+    "72-31",
+    "72-32",
+    "72-33",
+    "72-34",
+    "72-35",
+    "72-36",
+    "72-37",
+    "72-38",
+    "72-39",
+    "72-40",
+    "72-41",
+    "72-42",
+    "72-43",
+    "72-44",
+    "72-45",
+    "72-46",
+    "72-49",
+    "72-50",
+    "73-01",
+    "73-02",
+    "73-03",
+    "73-04",
+    "73-05",
+    "73-06",
+    "73-07",
+    "73-08",
+    "73-09",
+    "73-10",
+    "73-11",
+    "73-12",
+    "73-13",
+    "73-14",
+    "73-15",
+    "73-16",
+    "73-17",
+    "73-18",
+    "73-19",
+    "73-20",
+    "73-21",
+    "73-22",
+    "73-23",
+    "73-24",
+    "73-25",
+    "73-26",
+    "73-27",
+    "73-28",
+    "73-29",
+    "73-30",
+    "73-31",
+    "73-32",
+    "73-33",
+    "73-34",
+    "73-35",
+    "73-36",
+    "73-37",
+    "73-38",
+    "73-39",
+    "73-40",
+    "73-41",
+    "73-42",
+    "73-44",
+    "73-45",
+    "73-46",
+    "73-47",
+    "73-48",
+    "73-49",
+    "73-50",
+    "74-01",
+    "74-02",
+    "74-03",
+    "74-04",
+    "74-05",
+    "74-06",
+    "74-07",
+    "74-08",
+    "74-09",
+    "74-10",
+    "74-11",
+    "74-12",
+    "74-13",
+    "74-14",
+    "74-15",
+    "74-16",
+    "74-17",
+    "74-18",
+    "74-19",
+    "74-20",
+    "74-21",
+    "74-22",
+    "74-23",
+    "74-24",
+    "74-25",
+    "74-26",
+    "74-27",
+    "74-28",
+    "74-29",
+    "74-30",
+    "74-31",
+    "74-32",
+    "74-33",
+    "74-34",
+    "74-35",
+    "74-36",
+    "74-37",
+    "74-38",
+    "74-39",
+    "74-40",
+    "74-41",
+    "74-42",
+    "74-43",
+    "74-44",
+    "74-45",
+    "74-46",
+    "74-47",
+    "74-48",
+    "74-49",
+    "74-50",
+    "75-01",
+    "75-02",
+    "75-03",
+    "75-04",
+    "75-05",
+    "75-06",
+    "75-07",
+    "75-08",
+    "75-09",
+    "75-11",
+    "75-12",
+    "75-13",
+    "75-14",
+    "75-15",
+    "75-16",
+    "75-17",
+    "75-18",
+    "75-19",
+    "75-20",
+    "75-21",
+    "75-22",
+    "75-23",
+    "75-24",
+    "75-25",
+    "75-26",
+    "75-27",
+    "75-28",
+    "75-29",
+    "75-30",
+    "75-31",
+    "75-32",
+    "75-33",
+    "75-34",
+    "75-35",
+    "75-36",
+    "75-37",
+    "75-39",
+    "75-40",
+    "75-41",
+    "75-42",
+    "75-43",
+    "75-44",
+    "75-46",
+    "75-47",
+    "75-48",
+    "75-49",
+    "75-50",
+    "76-01",
+    "76-02",
+    "76-03",
+    "76-04",
+    "76-05",
+    "76-06",
+    "76-07",
+    "76-08",
+    "76-09",
+    "76-10",
+    "76-11",
+    "76-12",
+    "76-13",
+    "76-14",
+    "76-15",
+    "76-16",
+    "76-17",
+    "76-18",
+    "76-19",
+    "76-20",
+    "76-21",
+    "76-22",
+    "76-23",
+    "76-24",
+    "76-25",
+    "76-26",
+    "76-27",
+    "76-29",
+    "76-30",
+    "76-31",
+    "76-32",
+    "76-33",
+    "76-34",
+    "76-35",
+    "76-36",
+    "76-37",
+    "76-38",
+    "76-39",
+    "76-40",
+    "76-41",
+    "76-42",
+    "76-43",
+    "76-44",
+    "76-45",
+    "76-46",
+    "76-47",
+    "76-48",
+    "76-49",
+    "76-50",
+    "77-01",
+    "77-02",
+    "77-03",
+    "77-04",
+    "77-05",
+    "77-06",
+    "77-07",
+    "77-08",
+    "77-09",
+    "77-10",
+    "77-11",
+    "77-12",
+    "77-13",
+    "77-14",
+    "77-15",
+    "77-16",
+    "77-17",
+    "77-18",
+    "77-19",
+    "77-20",
+    "77-21",
+    "77-22",
+    "77-23",
+    "77-24",
+    "77-25",
+    "77-26",
+    "77-27",
+    "77-28",
+    "77-29",
+    "77-30",
+    "77-31",
+    "77-32",
+    "77-33",
+    "77-34",
+    "77-35",
+    "77-36",
+    "77-37",
+    "77-38",
+    "77-39",
+    "77-40",
+    "77-41",
+    "77-42",
+    "77-43",
+    "77-44",
+    "77-45",
+    "77-46",
+    "77-47",
+    "77-48",
+    "77-49",
+    "77-50",
+    "78-01",
+    "78-02",
+    "78-03",
+    "78-04",
+    "78-05",
+    "78-06",
+    "78-07",
+    "78-08",
+    "78-09",
+    "78-10",
+    "78-11",
+    "78-12",
+    "78-14",
+    "78-15",
+    "78-16",
+    "78-17",
+    "78-18",
+    "78-19",
+    "78-20",
+    "78-21",
+    "78-22",
+    "78-23",
+    "78-24",
+    "78-25",
+    "78-26",
+    "78-27",
+    "78-28",
+    "78-29",
+    "78-30",
+    "78-31",
+    "78-32",
+    "78-33",
+    "78-34",
+    "78-35",
+    "78-36",
+    "78-37",
+    "78-38",
+    "78-39",
+    "78-40",
+    "78-41",
+    "78-42",
+    "78-43",
+    "78-44",
+    "78-45",
+    "78-46",
+    "78-47",
+    "78-48",
+    "78-49",
+    "78-50",
+    "79-01",
+    "79-02",
+    "79-03",
+    "79-04",
+    "79-05",
+    "79-06",
+    "79-07",
+    "79-08",
+    "79-09",
+    "79-10",
+    "79-11",
+    "79-12",
+    "79-13",
+    "79-14",
+    "79-15",
+    "79-16",
+    "79-17",
+    "79-18",
+    "79-19",
+    "79-21",
+    "79-22",
+    "79-23",
+    "79-24",
+    "79-25",
+    "79-27",
+    "79-28",
+    "79-29",
+    "79-30",
+    "79-31",
+    "79-33",
+    "79-34",
+    "79-35",
+    "79-36",
+    "79-37",
+    "79-38",
+    "79-39",
+    "79-40",
+    "79-41",
+    "79-42",
+    "79-43",
+    "79-44",
+    "79-45",
+    "79-46",
+    "79-47",
+    "79-48",
+    "79-49",
+    "79-50",
+    "80-01",
+    "80-02",
+    "80-03",
+    "80-04",
+    "80-05",
+    "80-06",
+    "80-07",
+    "80-08",
+    "80-09",
+    "80-10",
+    "80-11",
+    "80-12",
+    "80-13",
+    "80-14",
+    "80-16",
+    "80-17",
+    "80-18",
+    "80-19",
+    "80-20",
+    "80-21",
+    "80-22",
+    "80-23",
+    "80-24",
+    "80-25",
+    "80-26",
+    "80-27",
+    "80-28",
+    "80-29",
+    "80-30",
+    "80-31",
+    "80-32",
+    "80-33",
+    "80-34",
+    "80-35",
+    "80-36",
+    "80-37",
+    "80-38",
+    "80-39",
+    "80-40",
+    "80-41",
+    "80-42",
+    "80-43",
+    "80-44",
+    "80-45",
+    "80-46",
+    "80-47",
+    "80-48",
+    "80-49",
+    "80-50",
+    "81-01",
+    "81-02",
+    "81-03",
+    "81-04",
+    "81-05",
+    "81-06",
+    "81-07",
+    "81-08",
+    "81-09",
+    "81-10",
+    "81-11",
+    "81-12",
+    "81-13",
+    "81-14",
+    "81-15",
+    "81-16",
+    "81-17",
+    "81-18",
+    "81-19",
+    "81-20",
+    "81-21",
+    "81-22",
+    "81-23",
+    "81-24",
+    "81-25",
+    "81-26",
+    "81-27",
+    "81-28",
+    "81-29",
+    "81-30",
+    "81-31",
+    "81-32",
+    "81-33",
+    "81-34",
+    "81-35",
+    "81-36",
+    "81-37",
+    "81-38",
+    "81-39",
+    "81-40",
+    "81-41",
+    "81-42",
+    "81-43",
+    "81-44",
+    "81-45",
+    "81-46",
+    "81-47",
+    "81-48",
+    "81-49",
+    "81-50"
+  ]
+}

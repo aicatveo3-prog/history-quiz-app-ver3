@@ -1,0 +1,10 @@
+# 원본 기출 PDF(용량 큼, 사이트에서 사용 안 함)
+한능검 기출/
+# 로컬 백업
+backup/
+# 기타
+__pycache__/
+*.pyc
+Thumbs.db
+.DS_Store
+.claude/

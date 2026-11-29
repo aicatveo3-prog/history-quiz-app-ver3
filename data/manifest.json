@@ -1,0 +1,281 @@
+{
+  "schemaVersion": "3.0",
+  "generatedAt": "2026-11-28T16:19:44.144516+00:00",
+  "imageFormat": "webp",
+  "renderDpi": 180,
+  "totalExams": 21,
+  "totalQuestions": 1050,
+  "exams": [
+    {
+      "id": 61,
+      "title": "제61회 한국사능력검정시험 심화",
+      "shortTitle": "제61회 심화",
+      "questionCount": 50,
+      "totalPoints": 100,
+      "extractionMode": "ocr",
+      "pageFormat": "748x1091",
+      "specialRulings": [],
+      "sharedPassages": [
+        "shared_29_30"
+      ],
+      "dataFile": "exams/exam-61.json"
+    },
+    {
+      "id": 62,
+      "title": "제62회 한국사능력검정시험 심화",
+      "shortTitle": "제62회 심화",
+      "questionCount": 50,
+      "totalPoints": 100,
+      "extractionMode": "text-layer",
+      "pageFormat": "748x1091",
+      "specialRulings": [],
+      "sharedPassages": [
+        "shared_49_50"
+      ],
+      "dataFile": "exams/exam-62.json"
+    },
+    {
+      "id": 63,
+      "title": "제63회 한국사능력검정시험 심화",
+      "shortTitle": "제63회 심화",
+      "questionCount": 50,
+      "totalPoints": 100,
+      "extractionMode": "ocr",
+      "pageFormat": "748x1091",
+      "specialRulings": [
+        {
+          "number": 42,
+          "ruling": "all_correct"
+        }
+      ],
+      "sharedPassages": [
+        "shared_47_48"
+      ],
+      "dataFile": "exams/exam-63.json"
+    },
+    {
+      "id": 64,
+      "title": "제64회 한국사능력검정시험 심화",
+      "shortTitle": "제64회 심화",
+      "questionCount": 50,
+      "totalPoints": 100,
+      "extractionMode": "ocr",
+      "pageFormat": "748x1091",
+      "specialRulings": [],
+      "sharedPassages": [],
+      "dataFile": "exams/exam-64.json"
+    },
+    {
+      "id": 65,
+      "title": "제65회 한국사능력검정시험 심화",
+      "shortTitle": "제65회 심화",
+      "questionCount": 50,
+      "totalPoints": 100,
+      "extractionMode": "ocr",
+      "pageFormat": "748x1091",
+      "specialRulings": [],
+      "sharedPassages": [],
+      "dataFile": "exams/exam-65.json"
+    },
+    {
+      "id": 66,
+      "title": "제66회 한국사능력검정시험 심화",
+      "shortTitle": "제66회 심화",
+      "questionCount": 50,
+      "totalPoints": 100,
+      "extractionMode": "ocr",
+      "pageFormat": "748x1091",
+      "specialRulings": [],
+      "sharedPassages": [
+        "shared_30_31"
+      ],
+      "dataFile": "exams/exam-66.json"
+    },
+    {
+      "id": 67,
+      "title": "제67회 한국사능력검정시험 심화",
+      "shortTitle": "제67회 심화",
+      "questionCount": 50,
+      "totalPoints": 100,
+      "extractionMode": "ocr",
+      "pageFormat": "748x1091",
+      "specialRulings": [],
+      "sharedPassages": [
+        "shared_47_48"
+      ],
+      "dataFile": "exams/exam-67.json"
+    },
+    {
+      "id": 68,
+      "title": "제68회 한국사능력검정시험 심화",
+      "shortTitle": "제68회 심화",
+      "questionCount": 50,
+      "totalPoints": 100,
+      "extractionMode": "ocr",
+      "pageFormat": "748x1091",
+      "specialRulings": [],
+      "sharedPassages": [],
+      "dataFile": "exams/exam-68.json"
+    },
+    {
+      "id": 69,
+      "title": "제69회 한국사능력검정시험 심화",
+      "shortTitle": "제69회 심화",
+      "questionCount": 50,
+      "totalPoints": 100,
+      "extractionMode": "ocr",
+      "pageFormat": "729x1032",
+      "specialRulings": [],
+      "sharedPassages": [
+        "shared_47_48"
+      ],
+      "dataFile": "exams/exam-69.json"
+    },
+    {
+      "id": 70,
+      "title": "제70회 한국사능력검정시험 심화",
+      "shortTitle": "제70회 심화",
+      "questionCount": 50,
+      "totalPoints": 100,
+      "extractionMode": "text-layer",
+      "pageFormat": "729x1032",
+      "specialRulings": [],
+      "sharedPassages": [],
+      "dataFile": "exams/exam-70.json"
+    },
+    {
+      "id": 71,
+      "title": "제71회 한국사능력검정시험 심화",
+      "shortTitle": "제71회 심화",
+      "questionCount": 50,
+      "totalPoints": 100,
+      "extractionMode": "text-layer",
+      "pageFormat": "729x1032",
+      "specialRulings": [],
+      "sharedPassages": [],
+      "dataFile": "exams/exam-71.json"
+    },
+    {
+      "id": 72,
+      "title": "제72회 한국사능력검정시험 심화",
+      "shortTitle": "제72회 심화",
+      "questionCount": 50,
+      "totalPoints": 100,
+      "extractionMode": "text-layer",
+      "pageFormat": "729x1032",
+      "specialRulings": [],
+      "sharedPassages": [
+        "shared_47_48"
+      ],
+      "dataFile": "exams/exam-72.json"
+    },
+    {
+      "id": 73,
+      "title": "제73회 한국사능력검정시험 심화",
+      "shortTitle": "제73회 심화",
+      "questionCount": 50,
+      "totalPoints": 100,
+      "extractionMode": "ocr",
+      "pageFormat": "729x1032",
+      "specialRulings": [],
+      "sharedPassages": [],
+      "dataFile": "exams/exam-73.json"
+    },
+    {
+      "id": 74,
+      "title": "제74회 한국사능력검정시험 심화",
+      "shortTitle": "제74회 심화",
+      "questionCount": 50,
+      "totalPoints": 100,
+      "extractionMode": "ocr",
+      "pageFormat": "729x1032",
+      "specialRulings": [],
+      "sharedPassages": [],
+      "dataFile": "exams/exam-74.json"
+    },
+    {
+      "id": 75,
+      "title": "제75회 한국사능력검정시험 심화",
+      "shortTitle": "제75회 심화",
+      "questionCount": 50,
+      "totalPoints": 100,
+      "extractionMode": "text-layer",
+      "pageFormat": "729x1032",
+      "specialRulings": [],
+      "sharedPassages": [],
+      "dataFile": "exams/exam-75.json"
+    },
+    {
+      "id": 76,
+      "title": "제76회 한국사능력검정시험 심화",
+      "shortTitle": "제76회 심화",
+      "questionCount": 50,
+      "totalPoints": 100,
+      "extractionMode": "text-layer",
+      "pageFormat": "729x1032",
+      "specialRulings": [],
+      "sharedPassages": [],
+      "dataFile": "exams/exam-76.json"
+    },
+    {
+      "id": 77,
+      "title": "제77회 한국사능력검정시험 심화",
+      "shortTitle": "제77회 심화",
+      "questionCount": 50,
+      "totalPoints": 100,
+      "extractionMode": "text-layer",
+      "pageFormat": "729x1032",
+      "specialRulings": [],
+      "sharedPassages": [],
+      "dataFile": "exams/exam-77.json"
+    },
+    {
+      "id": 78,
+      "title": "제78회 한국사능력검정시험 심화",
+      "shortTitle": "제78회 심화",
+      "questionCount": 50,
+      "totalPoints": 100,
+      "extractionMode": "ocr",
+      "pageFormat": "729x1032",
+      "specialRulings": [],
+      "sharedPassages": [],
+      "dataFile": "exams/exam-78.json"
+    },
+    {
+      "id": 79,
+      "title": "제79회 한국사능력검정시험 심화",
+      "shortTitle": "제79회 심화",
+      "questionCount": 50,
+      "totalPoints": 100,
+      "extractionMode": "ocr",
+      "pageFormat": "729x1032",
+      "specialRulings": [],
+      "sharedPassages": [],
+      "dataFile": "exams/exam-79.json"
+    },
+    {
+      "id": 80,
+      "title": "제80회 한국사능력검정시험 심화",
+      "shortTitle": "제80회 심화",
+      "questionCount": 50,
+      "totalPoints": 100,
+      "extractionMode": "text-layer",
+      "pageFormat": "729x1032",
+      "specialRulings": [],
+      "sharedPassages": [],
+      "dataFile": "exams/exam-80.json"
+    },
+    {
+      "id": 81,
+      "title": "제81회 한국사능력검정시험 심화",
+      "shortTitle": "제81회 심화",
+      "questionCount": 50,
+      "totalPoints": 100,
+      "extractionMode": "text-layer",
+      "pageFormat": "729x1032",
+      "specialRulings": [],
+      "sharedPassages": [],
+      "dataFile": "exams/exam-81.json"
+    }
+  ]
+}
