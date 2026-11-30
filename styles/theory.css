@@ -2670,14 +2670,16 @@ mark.t2-kw {
   }
 }
 
+/* 비교 항목이 2개든 3개든 한 줄에 같은 폭으로 (카드 vs 카드 vs 카드) */
 .t2-cmp-cards {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  display: flex;
   gap: 8px;
   align-items: stretch;
 }
 
 .t2-cmp-card {
+  flex: 1 1 0;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -2698,6 +2700,15 @@ mark.t2-kw {
 
 .t2-cmp-card.is-b b {
   color: var(--t2-tone-b-ink);
+}
+
+/* 세 번째 비교 항목은 다른 색으로 구분 */
+.t2-cmp-card:nth-child(5) b {
+  color: var(--t2-tone-d-ink);
+}
+
+.t2-cmp-card:nth-child(7) b {
+  color: var(--t2-tone-c-ink);
 }
 
 .t2-cmp-card span {
@@ -3322,11 +3333,11 @@ button.t2-nb:hover {
   }
 
   .t2-cmp-cards {
-    grid-template-columns: 1fr;
+    flex-direction: column;
   }
 
   .t2-cmp-vs {
-    justify-self: center;
+    align-self: center;
   }
 
   .t2-neighbors {
