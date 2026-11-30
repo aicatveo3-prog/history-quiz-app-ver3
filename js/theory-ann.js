@@ -107,16 +107,39 @@
       })
       .join("");
 
-    const legend = marks.length
-      ? `<ol class="ann-legend">${marks
-          .map((m, k) => {
-            const ch = /^c(\d)$/.exec(m.at);
-            return `<li class="${m.ans ? "is-ans" : ""}${m.r && m.r.length ? "" : " no-pos"}">
+    // 정답 줄: 초록 굵은 테두리 + '정답' 꼬리표 (해설을 켰을 때만)
+    const f = ann && ann.f;
+    let ansBox = "";
+    if (f && marks.length && f.L && f.L.length) {
+      const x0 = Math.min(f.x0 != null ? f.x0 : f.L[0][0] - 36, ...f.L.map((r) => r[0] - 8));
+      const y0 = Math.min(...f.L.map((r) => r[1])) - 7;
+      const x1 = Math.max(...f.L.map((r) => r[0] + r[2])) + 10;
+      const y1 = Math.max(...f.L.map((r) => r[1] + r[3])) + 7;
+      ansBox = `<span class="ann-ansbox" style="left:${pct(x0, w)};top:${pct(y0, h)};width:${pct(x1 - x0, w)};height:${pct(y1 - y0, h)}"><em>정답</em></span>`;
+    }
+
+    const row = (m, k) => {
+      const ch = /^c(\d)$/.exec(m.at);
+      return `<li class="${m.ans ? "is-ans" : ""}${m.r && m.r.length ? "" : " no-pos"}">
               <span class="ann-num">${k + 1}</span>
               <span class="ann-txt">${ch ? `<i>${CIRCLED[Number(ch[1])]}</i>` : ""}<b>${esc(m.kw)}</b> → ${esc(m.note)}${m.ans ? `<em>정답</em>` : ""}</span>
             </li>`;
-          })
-          .join("")}</ol>`
+    };
+    const stimRows = marks.map((m, k) => (m.at === "s" ? row(m, k) : "")).join("");
+    const choiceRows = marks.map((m, k) => (m.at !== "s" ? row(m, k) : "")).join("");
+    const card =
+      f && (f.v || f.t)
+        ? `<div class="ann-find">
+            ${f.v ? `<div class="ann-find-k">찾는 것 · ${esc(f.k)}</div><div class="ann-find-v">${esc(f.v)}</div>` : ""}
+            ${f.t ? `<div class="ann-find-a"><span>정답</span><b>${CIRCLED[f.n] || ""}</b> ${esc(f.t)}</div>` : ""}
+          </div>`
+        : "";
+    const legend = marks.length
+      ? `<div class="ann-legend">
+          ${card}
+          ${stimRows ? `<div class="ann-sec">지문 단서</div><ol>${stimRows}</ol>` : ""}
+          ${choiceRows ? `<div class="ann-sec">선지</div><ol>${choiceRows}</ol>` : ""}
+        </div>`
       : "";
 
     host.innerHTML = `
@@ -124,7 +147,7 @@
         <div class="ann-box">
           <div class="ann-fig">
             <img src="${esc(opts.src)}" width="${w}" height="${h}" alt="${esc(opts.alt || "")}" decoding="async">
-            <div class="ann-layer" aria-hidden="true">${layer}</div>
+            <div class="ann-layer" aria-hidden="true">${ansBox}${layer}</div>
           </div>
         </div>
         ${legend}

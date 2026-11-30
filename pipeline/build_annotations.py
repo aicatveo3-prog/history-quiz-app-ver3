@@ -191,6 +191,8 @@ def build(era):
         lefts = sorted(choice_left(r) for r in ch_range.values())
         margin = lefts[len(lefts) // 2] if lefts else 0  # 가운데 값 (튀는 OCR 조각 무시)
         out_marks = []
+        find = next((m for m in marks if m["at"] == "a"), None)
+        marks = [m for m in marks if m["at"] != "a"]
         for m in marks:
             at, kw = m["at"], m["kw"]
             rects, score, pin = [], 0, None
@@ -221,6 +223,23 @@ def build(era):
             ans = at == f"c{q['answer']}"
             out_marks.append({"at": at, "kw": kw, "note": m["note"], "ans": ans, "r": rects, "p": pin, "s": round(score, 2)})
         result[qid] = {"w": q["width"], "h": q["height"], "m": out_marks}
+        # 찾는 것 → 답, 그리고 정답 선지(문장 · 사진 속 줄 위치)
+        ac = f"c{q['answer']}"
+        rng = ch_range.get(ac)
+        ans_rects = char_rects(ws, rng[0], rng[1], 0, 10**6) if rng else []
+        ans_pin = next((om["p"] for om in out_marks if om["at"] == ac and om.get("p")), None)
+        result[qid]["f"] = {
+            "k": find["kw"] if find else "",
+            "v": find["note"] if find else "",
+            "n": q["answer"],
+            "t": re.sub(r"\s+", " ", (choices.get(qid) or {}).get(ac, "")).strip(),
+            "L": ans_rects,
+            "x0": (ans_pin[1] - 24) if ans_pin else (ans_rects[0][0] - 36 if ans_rects else None),
+        }
+        if not find:
+            report.append(f"{qid}: 찾는 것(a) 메모 없음")
+        if not ans_rects:
+            report.append(f"{qid}: 정답 선지 줄 위치 못 찾음")
 
     os.makedirs(OUT, exist_ok=True)
     js = "window.__KHPT_ANN__ = Object.assign(window.__KHPT_ANN__ || {}, " + json.dumps(result, ensure_ascii=False, separators=(",", ":")) + ");\n"
