@@ -1,0 +1,274 @@
+/* ================= 출제 횟수 배지 → 관련 기출 미리보기 ================= */
+
+/* 누를 수 있는 배지 */
+.t2-page .t2-freq[data-qp-ready] {
+  cursor: pointer;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.t2-page .t2-freq[data-qp-ready]:hover {
+  box-shadow: 0 0 0 2px var(--green-border, var(--green));
+  transform: translateY(-1px);
+}
+.t2-page .t2-freq[data-qp-ready]:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* 창 */
+.t2-qp {
+  width: min(96vw, 1320px);
+  height: min(92vh, 1000px);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.t2-qp[open] {
+  display: flex;
+  flex-direction: column;
+}
+.t2-qp::backdrop {
+  background: rgba(16, 41, 36, 0.58);
+}
+
+.t2-qp-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.t2-qp-titles {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.t2-qp-titles strong {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.t2-qp-sub {
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+}
+
+.t2-qp-back,
+.t2-qp-close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.t2-qp-back { padding: 0 14px 0 10px; }
+.t2-qp-back[hidden] { display: none; }
+.t2-qp-close { width: 36px; padding: 0; }
+.t2-qp-back:hover,
+.t2-qp-close:hover { background-color: var(--bg-subtle); }
+.t2-qp-back svg,
+.t2-qp-close svg,
+.t2-qp-nav svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.t2-qp-back svg { fill: currentColor; stroke: none; width: 16px; height: 16px; }
+
+.t2-qp-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 목록: 한 화면에 여러 문제 */
+.t2-qp-grid {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: 14px;
+  padding: 16px 20px 24px;
+  background-color: var(--bg-subtle);
+}
+.t2-qp-grid[hidden] { display: none; }
+.t2-qp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-surface);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: zoom-in;
+  overflow: hidden;
+  transition: box-shadow 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+}
+.t2-qp-card:hover,
+.t2-qp-card:focus-visible {
+  border-color: var(--green);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  outline: none;
+}
+.t2-qp-thumb {
+  flex: none;
+  display: block;
+  height: 230px;
+  padding: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+.t2-qp-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top center;
+}
+.t2-qp-num {
+  padding: 8px 12px 10px;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+/* 크게 보기 */
+.t2-qp-view {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 56px;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  background-color: var(--bg-subtle);
+  outline: none;
+}
+.t2-qp-view[hidden] { display: none; }
+.t2-qp-stage {
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.t2-qp-imgs {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #fff;
+}
+.t2-qp-imgs img {
+  display: block;
+  width: min(100%, 820px);
+  height: auto;
+}
+/* 문제 하나: 스크롤 없이 한 화면에 통째로 */
+.t2-qp-imgs.is-fit {
+  justify-content: center;
+}
+.t2-qp-imgs.is-fit img {
+  width: auto;
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.t2-qp-cap {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 0.9rem;
+}
+.t2-qp-cap span { color: var(--ink-secondary); font-weight: 700; }
+
+.t2-qp-nav {
+  width: 48px;
+  height: 48px;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+.t2-qp-nav:hover { border-color: var(--green); color: var(--green); }
+.t2-qp-nav[hidden] { visibility: hidden; display: grid; }
+.t2-qp-nav svg { width: 22px; height: 22px; }
+
+@media (max-width: 720px) {
+  .t2-qp {
+    width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+  .t2-qp-head { padding: 10px 10px 10px 14px; }
+  .t2-qp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 12px;
+  }
+  .t2-qp-thumb { height: 170px; padding: 5px; }
+  .t2-qp-view {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    padding: 8px;
+  }
+  .t2-qp-stage { grid-column: 1; grid-row: 1; }
+  .t2-qp-nav { grid-row: 2; width: 44px; height: 44px; }
+  .t2-qp-nav.is-prev { justify-self: start; grid-column: 1; }
+  .t2-qp-nav.is-next { justify-self: end; grid-column: 1; }
+  .t2-qp-imgs { padding: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t2-qp-card,
+  .t2-page .t2-freq[data-qp-ready] { transition: none; }
+}

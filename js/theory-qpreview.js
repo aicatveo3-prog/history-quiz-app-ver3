@@ -1,0 +1,389 @@
+/**
+ * 이론정리 출제 횟수 배지(예: "15회 최다")를 누르면 관련 기출 문제를 한 화면에 미리보기
+ * - 풀이는 없고 문제 사진만 보여 줍니다. 사진을 누르면 크게 보이고, ← → 키로 이동합니다.
+ * - 배지에는 문제 목록이 없어서, 항목의 핵심어(제목 · 형광펜 단어 · 유적/키워드 이름)로
+ *   그 시대 기출 지문 · 선지를 찾아 관련 문제를 모읍니다. 유물 카드는 유물 DB의 문제 목록을 그대로 씁니다.
+ * - theory.js와 분리된 파일입니다.
+ */
+(() => {
+  "use strict";
+
+  // ---------- 데이터 불러오기 (app.js와 같은 전역 캐시 사용) ----------
+  function loadScript(src, ready) {
+    if (ready()) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = src;
+      s.async = true;
+      s.onload = () => (ready() ? resolve() : reject(new Error(src)));
+      s.onerror = () => reject(new Error(src));
+      document.head.appendChild(s);
+    });
+  }
+  const loadCorpus = (era) =>
+    loadScript(`data/bundle/corpus-${era}.js`, () => !!(window.__KHPT_CORPUS_ERAS__ && window.__KHPT_CORPUS_ERAS__[era]));
+  const loadExam = (examId) =>
+    loadScript(`data/bundle/exam-${examId}.js`, () => !!(window.__KHPT_EXAMS__ && window.__KHPT_EXAMS__[examId]));
+
+  const norm = (s) => String(s || "").replace(/\s+/g, "");
+  const esc = (s) =>
+    String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+  // 문제별 텍스트(지문 + 발문 + 선지)
+  const qTextCache = new Map();
+  function questionTexts(era) {
+    if (qTextCache.has(era)) return qTextCache.get(era);
+    const data = window.__KHPT_CORPUS_ERAS__[era];
+    const byQ = new Map();
+    (data.themes || []).forEach((t) =>
+      (t.items || []).forEach((a) => {
+        if (!byQ.has(a.questionId)) byQ.set(a.questionId, { id: a.questionId, exam: a.examId, num: a.number, text: "" });
+        const q = byQ.get(a.questionId);
+        q.text += `${norm(a.text)}|${a.kind === "stimulus" ? norm(a.stem) : ""}|`;
+      })
+    );
+    qTextCache.set(era, byQ);
+    return byQ;
+  }
+
+  // ---------- 핵심어 뽑기 ----------
+  const STOP = new Set(
+    "침략 함락 성장 사회 질서 건국 세력 범위 지표 유물 유적 집권 독점 시대 발전 변화 확산 교류 성립 멸망 제도 정치 경제 문화 사상 대표 주요 특징 생활 무덤 토기 전쟁 대외 관계 정책 개혁 체제 구조 통치 조직 장수 중국 한반도 독자 정비 운영 수용 활동 의미 배경 결과 영향 전개 과정 형성 확립 강화 추진 등장 재편 계승 기록 해석 비교".split(" ")
+  );
+  const stripJosa = (w) => w.replace(/(의|과|와|을|를|은|는|이|가|에|로|으로|에서)$/, "");
+
+  function topicInfo() {
+    const m = (location.hash || "").match(/theory\/(\d{2})-(\d+)/);
+    if (!m) return null;
+    const id = `${m[1]}-${m[2]}`;
+    let name = "";
+    const units = window.__KHPT_UNITS__;
+    if (units) {
+      for (const e of units.eras || []) {
+        const t = (e.themes || []).find((x) => x.id === id);
+        if (t) {
+          name = `${t.name} ${e.name}`;
+          break;
+        }
+      }
+    }
+    return { id, era: m[1], name };
+  }
+
+  // 반환: [[필수어, ...], ...]  (안쪽 배열은 모두 들어 있어야 함)
+  function keywordsFor(badge, topic) {
+    const groups = [];
+    const seen = new Set();
+    const tname = norm(topic && topic.name);
+    const add = (w, and) => {
+      const parts = (and || [w]).map((x) => stripJosa(String(x).replace(/[()□]/g, "").trim())).filter(Boolean);
+      if (!parts.length) return;
+      for (const p of parts) {
+        const n = norm(p);
+        if (n.length < 2 || /^[\d~\-.]+$/.test(n) || /^기원전/.test(p)) return;
+        if (parts.length === 1 && (STOP.has(p) || (tname && tname.includes(n)))) return;
+      }
+      const key = parts.map(norm).join("+");
+      if (seen.has(key)) return;
+      seen.add(key);
+      groups.push(parts.map(norm));
+    };
+    const fromPhrase = (txt) => {
+      String(txt || "")
+        .replace(/\([^)]*\)/g, " ")
+        .split(/\s*(?:—|·|,|\/|\s과\s|\s와\s|\s및\s)\s*/)
+        .forEach((p) => {
+          if (p.split(/\s+/).length <= 3) add(p);
+          p.split(/\s+/).forEach((w) => add(w));
+        });
+    };
+
+    const def = badge.closest(".t2-def");
+    if (def) {
+      fromPhrase(def.querySelector(".t2-def-term") && def.querySelector(".t2-def-term").textContent);
+      fromPhrase(def.querySelector(".t2-def-sub") && def.querySelector(".t2-def-sub").textContent);
+      def.querySelectorAll("dd mark, dd [data-src], dd .t2-src").forEach((m) => {
+        if (!m.closest("[class*='cmp']")) add(m.textContent);
+      });
+      return groups;
+    }
+    const clue = badge.closest(".t2-clue");
+    if (clue) {
+      clue.querySelectorAll(".t2-clue-kw span").forEach((s) => fromPhrase(s.textContent));
+      return groups;
+    }
+    const row = badge.closest(".t2-sm-row");
+    if (row) {
+      const name = (row.querySelector("b") || {}).textContent || "";
+      const toks = name.trim().split(/\s+/);
+      const last = toks[toks.length - 1];
+      if (toks.length > 1 && /^(고인돌|유적|패총)$/.test(last)) add(name, toks);
+      else add(last);
+      return groups;
+    }
+    const cmp = badge.closest(".t2-cmp, .t2-art");
+    if (cmp) {
+      const name = cmp.querySelector(".t2-cmp-top b, .t2-art-name");
+      if (name) fromPhrase(name.textContent);
+    }
+    return groups;
+  }
+
+  // 유물 카드: 유물 DB의 문제 목록 그대로
+  function artifactQuestions(badge) {
+    const box = badge.closest(".t2-art, .t2-cmp, .t2-ag-media, figure");
+    const img = box && box.querySelector("img");
+    const db = window.__KHPT_ARTIFACTS__;
+    if (!img || !db) return null;
+    const art = (db.items || []).find((a) => a.name === img.alt);
+    return art && art.questions && art.questions.length ? art.questions.slice() : null;
+  }
+
+  function titleFor(badge) {
+    const pick = (sel) => {
+      const el = badge.closest(sel.box);
+      const t = el && el.querySelector(sel.name);
+      return t ? t.textContent.trim().replace(/\s+/g, " ") : "";
+    };
+    return (
+      pick({ box: ".t2-def", name: ".t2-def-term" }) ||
+      pick({ box: ".t2-clue", name: ".t2-clue-kw" }) ||
+      pick({ box: ".t2-sm-row", name: "b" }) ||
+      pick({ box: ".t2-art", name: ".t2-art-name" }) ||
+      pick({ box: ".t2-cmp", name: ".t2-cmp-top b" }) ||
+      "관련 기출"
+    );
+  }
+
+  const SKIP = "button, a, .t2-legend, .t2-qp";
+  const usable = (badge) =>
+    badge.closest(".t2-page") &&
+    !badge.closest(SKIP) &&
+    !!badge.closest(".t2-def, .t2-clue, .t2-sm-row, .t2-art, .t2-cmp");
+
+  async function findQuestions(badge) {
+    const fromArt = artifactQuestions(badge);
+    if (fromArt && !badge.closest(".t2-def, .t2-clue, .t2-sm-row")) return fromArt;
+    const topic = topicInfo();
+    if (!topic) return [];
+    await loadCorpus(topic.era);
+    const groups = keywordsFor(badge, topic);
+    if (!groups.length) return [];
+    const own = match(groups, [...questionTexts(topic.era).values()], badge);
+    if (own.length) return own;
+    // 그 시대에서 못 찾으면(예: 『발해고』는 조선 후기 문제) 모든 시대에서 찾기
+    const eras = ((window.__KHPT_UNITS__ && window.__KHPT_UNITS__.eras) || []).map((e) => e.id);
+    await Promise.all(eras.map((e) => loadCorpus(e).catch(() => null)));
+    const all = new Map();
+    eras.forEach((e) => {
+      if (!(window.__KHPT_CORPUS_ERAS__ && window.__KHPT_CORPUS_ERAS__[e])) return;
+      // 한 문제의 지문 · 선지가 여러 시대로 나뉘어 있을 수 있어 합침
+      questionTexts(e).forEach((q, id) => {
+        const prev = all.get(id);
+        all.set(id, prev ? { ...prev, text: prev.text + q.text } : q);
+      });
+    });
+    return match(groups, [...all.values()], badge);
+  }
+
+  function match(groupsIn, qs, badge) {
+    let groups = groupsIn;
+    const hit = (g, q) => g.every((w) => q.text.includes(w));
+
+    // 너무 흔한 단어(발해·신라·당 등)는 뺌: 배지 숫자의 2배(최소 8문제)보다 많이 걸리면 흔한 단어로 봄
+    const numEl = badge.querySelector(".t2-freq-num");
+    const expected = numEl ? parseInt(numEl.textContent, 10) || 0 : 0;
+    const cap = Math.max(8, expected * 2);
+    const df = groups.map((g) => qs.filter((q) => hit(g, q)).length);
+    const kept = groups.filter((g, i) => df[i] > 0 && df[i] <= cap);
+    if (kept.length) groups = kept;
+    else {
+      // 모두 흔하면 가장 덜 흔한 단어 하나만
+      const live = df.map((n, i) => [n, i]).filter(([n]) => n > 0).sort((a, b) => a[0] - b[0]);
+      if (!live.length) return [];
+      groups = [groups[live[0][1]]];
+    }
+    return qs.filter((q) => groups.some((g) => hit(g, q))).map((q) => q.id);
+  }
+
+  // ---------- 화면 ----------
+  let dlg = null;
+  let items = [];
+  let cur = -1;
+
+  function ensureDialog() {
+    if (dlg) return dlg;
+    dlg = document.createElement("dialog");
+    dlg.className = "t2-qp";
+    dlg.setAttribute("aria-labelledby", "t2-qp-title");
+    dlg.innerHTML = `
+      <div class="t2-qp-head">
+        <div class="t2-qp-titles">
+          <strong id="t2-qp-title"></strong>
+          <span class="t2-qp-sub"></span>
+        </div>
+        <button type="button" class="t2-qp-back" data-qp="grid" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h6v6H4zM14 6h6v6h-6zM4 16h6v2H4zM14 16h6v2h-6z"/></svg>목록
+        </button>
+        <button type="button" class="t2-qp-close" data-qp="close" aria-label="미리보기 닫기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="t2-qp-body">
+        <div class="t2-qp-grid" role="list"></div>
+        <div class="t2-qp-view" tabindex="-1" hidden>
+          <button type="button" class="t2-qp-nav is-prev" data-qp="prev" aria-label="이전 문제"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+          <figure class="t2-qp-stage">
+            <div class="t2-qp-imgs"></div>
+            <figcaption class="t2-qp-cap"></figcaption>
+          </figure>
+          <button type="button" class="t2-qp-nav is-next" data-qp="next" aria-label="다음 문제"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+      </div>`;
+    document.body.appendChild(dlg);
+
+    dlg.addEventListener("click", (e) => {
+      if (e.target === dlg) return dlg.close();
+      const b = e.target.closest("[data-qp]");
+      if (!b) return;
+      const act = b.dataset.qp;
+      if (act === "close") dlg.close();
+      else if (act === "grid") showGrid();
+      else if (act === "prev") go(-1);
+      else if (act === "next") go(1);
+      else if (act === "open") showOne(Number(b.dataset.i));
+    });
+    dlg.addEventListener("keydown", (e) => {
+      if (cur < 0) return;
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        go(-1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        go(1);
+      }
+    });
+    // Esc: 크게 보기 중이면 목록으로, 목록이면 닫기
+    dlg.addEventListener("cancel", (e) => {
+      if (cur >= 0) {
+        e.preventDefault();
+        showGrid();
+      }
+    });
+    return dlg;
+  }
+
+  const label = (it) => `제${it.exam}회 ${it.num}번`;
+  const imgTag = (src, it, cls) =>
+    `<img class="${cls}" src="data/${esc(src)}" ${it.w ? `width="${it.w}" height="${it.h}"` : ""} alt="${esc(label(it))} 문제" decoding="async">`;
+
+  function showGrid() {
+    cur = -1;
+    dlg.classList.remove("is-view");
+    dlg.querySelector(".t2-qp-grid").hidden = false;
+    dlg.querySelector(".t2-qp-view").hidden = true;
+    dlg.querySelector(".t2-qp-back").hidden = true;
+    const last = dlg.querySelector(".t2-qp-card.is-last");
+    if (last) last.focus({ preventScroll: false });
+  }
+
+  function showOne(i) {
+    if (!items.length) return;
+    cur = (i + items.length) % items.length;
+    const it = items[cur];
+    dlg.classList.add("is-view");
+    dlg.querySelector(".t2-qp-grid").hidden = true;
+    dlg.querySelector(".t2-qp-view").hidden = false;
+    dlg.querySelector(".t2-qp-back").hidden = false;
+    dlg.querySelector(".t2-qp-imgs").classList.toggle("is-fit", !it.shared);
+    dlg.querySelector(".t2-qp-imgs").innerHTML =
+      (it.shared ? imgTag(it.shared.image, { ...it, w: it.shared.width, h: it.shared.height }, "is-shared") : "") +
+      imgTag(it.image, it, "is-q");
+    dlg.querySelector(".t2-qp-cap").innerHTML = `<b>${esc(label(it))}</b><span class="num">${cur + 1} / ${items.length}</span>`;
+    dlg.querySelector(".t2-qp-imgs").scrollTop = 0;
+    dlg.querySelectorAll(".t2-qp-card").forEach((c, k) => c.classList.toggle("is-last", k === cur));
+    const many = items.length > 1;
+    dlg.querySelectorAll(".t2-qp-nav").forEach((b) => (b.hidden = !many));
+    dlg.querySelector(".t2-qp-view").focus({ preventScroll: true });
+  }
+
+  const go = (d) => cur >= 0 && showOne(cur + d);
+
+  async function open(badge) {
+    ensureDialog();
+    const title = titleFor(badge);
+    dlg.querySelector("#t2-qp-title").textContent = title;
+    dlg.querySelector(".t2-qp-sub").textContent = "관련 기출을 찾는 중…";
+    dlg.querySelector(".t2-qp-grid").innerHTML = "";
+    showGrid();
+    if (!dlg.open) dlg.showModal();
+
+    let ids = [];
+    try {
+      ids = await findQuestions(badge);
+    } catch (_) {
+      ids = [];
+    }
+    const exams = [...new Set(ids.map((id) => Number(id.split("-")[0])))];
+    await Promise.all(exams.map((e) => loadExam(e).catch(() => null)));
+    items = ids
+      .map((id) => {
+        const [e, n] = id.split("-").map(Number);
+        const ex = window.__KHPT_EXAMS__ && window.__KHPT_EXAMS__[e];
+        const q = ex && (ex.questions || []).find((x) => x.number === n);
+        if (!q || !q.image) return null;
+        const shared = (ex.sharedPassages || []).find((s) => (s.questions || []).includes(n)) || null;
+        return { id, exam: e, num: n, image: q.image, w: q.width, h: q.height, shared };
+      })
+      .filter(Boolean)
+      .sort((a, b) => b.exam - a.exam || a.num - b.num);
+
+    dlg.querySelector(".t2-qp-sub").textContent = items.length
+      ? `관련 기출 ${items.length}문제 · 누르면 크게 보기 · ← → 로 이동`
+      : "관련 기출 문제를 찾지 못했어요.";
+    dlg.querySelector(".t2-qp-grid").innerHTML = items
+      .map(
+        (it, i) => `
+        <button type="button" class="t2-qp-card" data-qp="open" data-i="${i}" role="listitem" aria-label="${esc(label(it))} 크게 보기">
+          <span class="t2-qp-thumb">${imgTag(it.image, it, "")}</span>
+          <span class="t2-qp-num">${esc(label(it))}</span>
+        </button>`
+      )
+      .join("");
+    dlg.querySelectorAll(".t2-qp-thumb img").forEach((img) => (img.loading = "lazy"));
+  }
+
+  // ---------- 배지 연결 ----------
+  document.addEventListener("click", (e) => {
+    const badge = e.target.closest && e.target.closest(".t2-freq");
+    if (!badge || !usable(badge)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    open(badge);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const badge = e.target;
+    if (!(badge instanceof HTMLElement) || !badge.classList.contains("t2-freq") || !usable(badge)) return;
+    e.preventDefault();
+    open(badge);
+  });
+
+  function mark() {
+    document.querySelectorAll(".t2-page .t2-freq:not([data-qp-ready])").forEach((b) => {
+      if (!usable(b)) return;
+      b.dataset.qpReady = "";
+      b.tabIndex = 0;
+      b.setAttribute("role", "button");
+      b.title = `${b.title ? `${b.title} · ` : ""}클릭해서 관련 기출 문제 보기`;
+    });
+  }
+
+  const start = () => {
+    const app = document.getElementById("app") || document.body;
+    new MutationObserver(mark).observe(app, { childList: true, subtree: true });
+    mark();
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
