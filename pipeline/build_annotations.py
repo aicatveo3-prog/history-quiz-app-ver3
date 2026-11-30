@@ -44,6 +44,8 @@ def parse_src(path):
         parts = [p.strip() for p in line.split("|")]
         if cur and len(parts) == 3:
             data[cur].append({"at": parts[0], "kw": parts[1], "note": parts[2]})
+        elif cur and len(parts) == 4 and parts[0] == "a":  # a | 찾는 것 | 답 | 정답 문장
+            data[cur].append({"at": "a", "kw": parts[1], "note": parts[2], "t": parts[3]})
     return data
 
 
@@ -198,8 +200,33 @@ def build(era):
             rects, score, pin = [], 0, None
             if at.startswith("c"):
                 rng = ch_range.get(at)
+                orig_rng = rng
+                # 먼저 그 선지 줄 안에서 핵심어를 찾음
                 if rng:
                     score, rects = find_phrase(ws, kw, rng)
+                # 못 찾았고, 기출 텍스트의 그 선지 문장에도 핵심어가 없으면
+                # → 기출 텍스트와 사진의 선지 번호가 어긋난 것: 선지 영역 전체에서 핵심어로 찾음
+                ctext = nrm((choices.get(qid) or {}).get(at, ""))
+                nk = nrm(kw)
+                if rng and not rects and nk and nk not in ctext and SequenceMatcher(None, ctext, nk).find_longest_match(0, len(ctext), 0, len(nk)).size < max(2, len(nk) * 0.75):
+                    rng = None
+                if not rng and first_choice < len(ws):
+                    score, rects = find_phrase(ws, kw, (first_choice, len(ws) - 1))
+                    if rects:
+                        ry = rects[0][1] + rects[0][3] / 2
+                        same = [w for w in ws if w["y"] <= ry <= w["y"] + w["h"] and w["x"] <= rects[0][0] + 2]
+                        w0 = min(same, key=lambda w: w["x"]) if same else None
+                        if w0:
+                            own = w0["x"] - 36 if w0["n"] else w0["x"]
+                            px = margin if abs(own - margin) < 60 else own
+                            pin = ["l", px - 2, round(w0["y"] + w0["h"] / 2)]
+                            m["line"] = [w for w in ws if w["line"] == w0["line"]]
+                            m["mismatch"] = True
+                    elif orig_rng:
+                        rng = orig_rng  # 어디서도 못 찾으면 원래 선지 줄 전체로
+                if rng:
+                    if not rects:
+                        score, rects = find_phrase(ws, kw, rng)
                     if not rects:  # 핵심어를 못 찾으면 선지 전체
                         rects = char_rects(ws, rng[0], rng[1], 0, 10**6)
                         score = 0.5
@@ -226,13 +253,25 @@ def build(era):
         # 찾는 것 → 답, 그리고 정답 선지(문장 · 사진 속 줄 위치)
         ac = f"c{q['answer']}"
         rng = ch_range.get(ac)
-        ans_rects = char_rects(ws, rng[0], rng[1], 0, 10**6) if rng else []
+        am = next((m for m in marks if m["at"] == ac), None)
+        if am and am.get("mismatch"):
+            # 번호가 어긋난 문제: 정답 핵심어가 있는 사진 속 줄 전체
+            line = am.get("line") or []
+            ans_rects = (
+                [[min(w["x"] for w in line), min(w["y"] for w in line),
+                  max(w["x"] + w["w"] for w in line) - min(w["x"] for w in line),
+                  max(w["y"] + w["h"] for w in line) - min(w["y"] for w in line)]]
+                if line else []
+            )
+            report.append(f"{qid}: 기출 텍스트와 사진의 선지 번호가 어긋남 → 핵심어로 위치 찾음")
+        else:
+            ans_rects = char_rects(ws, rng[0], rng[1], 0, 10**6) if rng else []
         ans_pin = next((om["p"] for om in out_marks if om["at"] == ac and om.get("p")), None)
         result[qid]["f"] = {
             "k": find["kw"] if find else "",
             "v": find["note"] if find else "",
             "n": q["answer"],
-            "t": re.sub(r"\s+", " ", (choices.get(qid) or {}).get(ac, "")).strip(),
+            "t": (find or {}).get("t") or re.sub(r"\s+", " ", (choices.get(qid) or {}).get(ac, "")).strip(),
             "L": ans_rects,
             "x0": (ans_pin[1] - 24) if ans_pin else (ans_rects[0][0] - 36 if ans_rects else None),
         }
