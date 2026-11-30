@@ -80,9 +80,70 @@
 }
 
 .t2-page {
+  position: relative;
   max-width: var(--t2-page-max);
   margin: 0 auto;
   padding: 18px 28px 80px;
+}
+
+/* 양쪽 끝 폭 조절 손잡이 (좌우 여백 안에 위치) */
+.t2-resize {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 22px;
+  cursor: col-resize;
+  touch-action: none;
+  z-index: 5;
+}
+.t2-resize.is-left { left: 3px; }
+.t2-resize.is-right { right: 3px; }
+.t2-resize::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: var(--green);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.t2-resize-grip {
+  position: sticky;
+  top: calc(50vh - 22px);
+  display: block;
+  width: 8px;
+  height: 44px;
+  margin: 0 auto;
+  border-radius: 999px;
+  background: var(--border-strong, rgba(0, 0, 0, 0.18));
+  opacity: 0.55;
+  transition: opacity 0.15s, background-color 0.15s;
+}
+.t2-resize:hover::before,
+.t2-resize:focus-visible::before,
+.t2-resizing .t2-resize::before {
+  opacity: 0.35;
+}
+.t2-resize:hover .t2-resize-grip,
+.t2-resize:focus-visible .t2-resize-grip,
+.t2-resizing .t2-resize-grip {
+  opacity: 1;
+  background: var(--green);
+}
+.t2-resize:focus-visible {
+  outline: none;
+}
+.t2-resizing,
+.t2-resizing * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+@media (max-width: 900px), (pointer: coarse) {
+  .t2-resize { display: none; }
 }
 
 /* ================= COMPACT TABS ================= */

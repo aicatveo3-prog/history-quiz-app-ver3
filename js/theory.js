@@ -1416,8 +1416,80 @@
       ${articleHtml}
 
       <button type="button" class="t2-top" data-t2="top" aria-label="맨 위로" hidden>${IC.up}</button>
+      ${["left", "right"]
+        .map(
+          (side) =>
+            `<div class="t2-resize is-${side}" data-side="${side}" role="separator" aria-orientation="vertical" tabindex="0" aria-label="화면 폭 조절 (끌어서 넓히기·줄이기, 더블클릭하면 기본 폭)" title="끌어서 폭 조절 · 더블클릭하면 기본 폭"><span class="t2-resize-grip" aria-hidden="true"></span></div>`
+        )
+        .join("")}
     `;
   }
+
+  // ================= 화면 폭 조절 (양쪽 끝을 끌어서 넓히기·줄이기, 이 브라우저에 저장) =================
+  const WIDTH_KEY = "khpt_t2_page_width";
+  const WIDTH_MIN = 760;
+  const WIDTH_MAX = 3200;
+  const rootStyle = document.documentElement.style;
+
+  function setPageWidth(px, save) {
+    if (px == null) {
+      rootStyle.removeProperty("--t2-page-max");
+      if (save) {
+        try { localStorage.removeItem(WIDTH_KEY); } catch (_) {}
+      }
+      return;
+    }
+    const w = Math.round(Math.min(WIDTH_MAX, Math.max(WIDTH_MIN, px)));
+    rootStyle.setProperty("--t2-page-max", `${w}px`);
+    if (save) {
+      try { localStorage.setItem(WIDTH_KEY, String(w)); } catch (_) {}
+    }
+  }
+
+  try {
+    const saved = parseInt(localStorage.getItem(WIDTH_KEY), 10);
+    if (saved) setPageWidth(saved, false);
+  } catch (_) {}
+
+  let drag = null;
+  document.addEventListener("pointerdown", (e) => {
+    const h = e.target.closest && e.target.closest(".t2-resize");
+    if (!h || e.button !== 0) return;
+    const page = h.closest(".t2-page");
+    if (!page) return;
+    e.preventDefault();
+    drag = { side: h.dataset.side, x: e.clientX, w: page.getBoundingClientRect().width, h };
+    h.setPointerCapture(e.pointerId);
+    document.documentElement.classList.add("t2-resizing");
+  });
+  document.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    // 페이지가 가운데 정렬이라 한쪽을 끌면 양쪽이 같이 움직이므로 이동량의 2배
+    const w = drag.w + (drag.side === "right" ? dx : -dx) * 2;
+    setPageWidth(Math.min(w, document.documentElement.clientWidth), false);
+  });
+  const endDrag = () => {
+    if (!drag) return;
+    document.documentElement.classList.remove("t2-resizing");
+    const page = document.querySelector(".t2-page");
+    if (page) setPageWidth(page.getBoundingClientRect().width, true);
+    drag = null;
+  };
+  document.addEventListener("pointerup", endDrag);
+  document.addEventListener("pointercancel", endDrag);
+  document.addEventListener("dblclick", (e) => {
+    if (e.target.closest && e.target.closest(".t2-resize")) setPageWidth(null, true);
+  });
+  document.addEventListener("keydown", (e) => {
+    const h = e.target.closest && e.target.closest(".t2-resize");
+    if (!h || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+    e.preventDefault();
+    const page = h.closest(".t2-page");
+    const grow = (e.key === "ArrowRight") === (h.dataset.side === "right");
+    const cur = page.getBoundingClientRect().width;
+    setPageWidth(Math.min(cur + (grow ? 80 : -80), document.documentElement.clientWidth), true);
+  });
 
   // ================= EVENTS (주제 목록 창 · 맨 위로) =================
   const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
