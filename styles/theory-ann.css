@@ -25,20 +25,20 @@
   }
   /* 오른쪽 설명: 크게 (본문 글자 크기 슬라이더 배율도 따라감) */
   .ann-wrap .ann-legend {
-    width: clamp(320px, 34%, 460px);
+    width: clamp(360px, 40%, 560px);
     max-height: 100%;
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-    padding: 20px 20px;
-    font-size: calc(1.18rem * var(--t2-user-fz, 1));
-    line-height: 1.5;
+    gap: 16px;
+    padding: 22px 22px;
+    font-size: calc(1.5rem * var(--t2-user-fz, 1));
+    line-height: 1.45;
   }
-  .ann-wrap .ann-legend li { gap: 10px; }
+  .ann-wrap .ann-legend li { gap: 12px; }
   .ann-wrap .ann-num {
-    width: 26px;
-    height: 26px;
-    margin-top: 1px;
-    font-size: 14px;
+    width: 32px;
+    height: 32px;
+    margin-top: 2px;
+    font-size: 17px;
   }
   .ann-wrap .ann-txt em {
     font-size: 0.78em;

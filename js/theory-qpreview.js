@@ -215,10 +215,9 @@
   let items = [];
   let cur = -1;
   const MODE_KEY = "khpt_ann_mode";
-  let annMode = "rel";
+  let annMode = "all"; // 해설 보기(all) / 해설 끄기(off)
   try {
-    const m = localStorage.getItem(MODE_KEY);
-    if (m === "rel" || m === "all" || m === "off") annMode = m;
+    if (localStorage.getItem(MODE_KEY) === "off") annMode = "off";
   } catch (_) {}
 
   function ensureDialog() {
@@ -232,11 +231,9 @@
           <strong id="t2-qp-title"></strong>
           <span class="t2-qp-sub"></span>
         </div>
-        <div class="t2-qp-mode" role="group" aria-label="단서 표시" hidden>
-          <span>단서</span>
-          <button type="button" data-qp="mode" data-mode="rel">관련</button>
-          <button type="button" data-qp="mode" data-mode="all">전체</button>
-          <button type="button" data-qp="mode" data-mode="off">끄기</button>
+        <div class="t2-qp-mode" role="group" aria-label="해설 표시" hidden>
+          <button type="button" data-qp="mode" data-mode="all">해설 보기</button>
+          <button type="button" data-qp="mode" data-mode="off">해설 끄기</button>
         </div>
         <button type="button" class="t2-qp-back" data-qp="grid" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h6v6H4zM14 6h6v6h-6zM4 16h6v2H4zM14 16h6v2h-6z"/></svg>목록
