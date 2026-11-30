@@ -247,6 +247,9 @@ def build(era):
             elif not pin:
                 # 지문 핀: 단어 왼쪽 위 모서리
                 pin = ["c", rects[0][0] - 3, rects[0][1] - 3]
+            if rects and at.startswith("c") and (choices.get(qid) or {}).get(at, "").startswith("[이미지]"):
+                # 사진 선지의 이름표: 여러 선지가 한 줄에 있으므로 핀을 그 글자 왼쪽 위에
+                pin = ["c", rects[0][0] - 3, rects[0][1] - 3]
             ans = at == f"c{q['answer']}"
             out_marks.append({"at": at, "kw": kw, "note": m["note"], "ans": ans, "r": rects, "p": pin, "s": round(score, 2)})
         result[qid] = {"w": q["width"], "h": q["height"], "m": out_marks}
