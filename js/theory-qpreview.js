@@ -33,7 +33,8 @@
   const cleanText = (el) => {
     if (!el) return "";
     const cl = el.cloneNode(true);
-    cl.querySelectorAll(".t2-src-ref, .sr-only").forEach((x) => x.remove());
+    // 출처 버튼(.t2-src-ref)은 『신당서』 같은 낱말 자체를 감싸므로 통째로 지우면 안 됨 — 아이콘만 지움
+    cl.querySelectorAll(".t2-src-ic, .sr-only").forEach((x) => x.remove());
     return cl.textContent || "";
   };
   const esc = (s) =>
