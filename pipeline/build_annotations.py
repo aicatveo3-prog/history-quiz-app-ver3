@@ -212,6 +212,11 @@ def build(era):
                     rng = None
                 if not rng and first_choice < len(ws):
                     score, rects = find_phrase(ws, kw, (first_choice, len(ws) - 1))
+                    if not rects and len(nk) >= 4:
+                        s_max_y = max((r[1] + r[3] for om in out_marks if om["at"] == "s" for r in om["r"]), default=0)
+                        lo = next((i for i, w in enumerate(ws) if w["y"] > s_max_y), 0)
+                        if lo < first_choice:
+                            score, rects = find_phrase(ws, kw, (lo, first_choice - 1))
                     if rects:
                         ry = rects[0][1] + rects[0][3] / 2
                         same = [w for w in ws if w["y"] <= ry <= w["y"] + w["h"] and w["x"] <= rects[0][0] + 2]
