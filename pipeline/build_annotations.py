@@ -218,7 +218,7 @@ def build(era):
                         w0 = min(same, key=lambda w: w["x"]) if same else None
                         if w0:
                             own = w0["x"] - 36 if w0["n"] else w0["x"]
-                            px = margin if abs(own - margin) < 60 else own
+                            px = margin if -60 < own - margin < 130 else own
                             pin = ["l", px - 2, round(w0["y"] + w0["h"] / 2)]
                             m["line"] = [w for w in ws if w["line"] == w0["line"]]
                             m["mismatch"] = True
@@ -236,7 +236,7 @@ def build(era):
                         same = [w for w in ws[rng[0] : rng[1] + 1] if w["y"] <= ry <= w["y"] + w["h"]]
                         w0 = min(same, key=lambda w: w["x"]) if same else ws[rng[0]]
                         own = w0["x"] - 36 if w0["n"] else w0["x"]
-                        px = margin if abs(own - margin) < 60 else own  # 오른쪽 칸 선지는 자기 자리
+                        px = margin if -60 < own - margin < 130 else own  # 오른쪽 칸 선지는 자기 자리
                         pin = ["l", px - 2, round(w0["y"] + w0["h"] / 2)]
             else:
                 score, rects = find_phrase(ws, kw, (0, max(0, first_choice - 1)))
