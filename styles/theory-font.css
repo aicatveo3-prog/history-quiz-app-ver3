@@ -31,13 +31,70 @@
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   box-shadow: var(--shadow-sm);
-  transition: box-shadow var(--dur, 0.18s) var(--ease-out, ease), border-color var(--dur, 0.18s) var(--ease-out, ease);
+  /* 평소: 반투명 '가 100%' 알약 — 마우스를 떼면 0.5초 뒤 접힘 */
+  opacity: 0.62;
+  transition: opacity 0.2s 0.5s, box-shadow 0.2s 0.5s, border-color 0.2s 0.5s;
 }
 
 .t2-fontbar:hover,
-.t2-fontbar:focus-within {
+.t2-fontbar:focus-within,
+.t2-fontbar.is-open,
+.t2-fontbar.is-drag {
+  opacity: 1;
   border-color: var(--green-border);
   box-shadow: var(--shadow-md);
+  transition-delay: 0s;
+}
+
+/* 접혔을 때 보이는 '가' 글자 */
+.t2-fz-peek {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  max-width: 22px;
+  overflow: hidden;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+  transition: max-width 0.25s 0.5s, opacity 0.2s 0.5s;
+}
+
+/* 펼쳤을 때만 보이는 가 ━●━ 가 */
+.t2-fz-ext {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-width 0.3s ease 0.5s, opacity 0.2s 0.5s;
+}
+
+.t2-fontbar:hover .t2-fz-peek,
+.t2-fontbar:focus-within .t2-fz-peek,
+.t2-fontbar.is-open .t2-fz-peek,
+.t2-fontbar.is-drag .t2-fz-peek {
+  max-width: 0;
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+.t2-fontbar:hover .t2-fz-ext,
+.t2-fontbar:focus-within .t2-fz-ext,
+.t2-fontbar.is-open .t2-fz-ext,
+.t2-fontbar.is-drag .t2-fz-ext {
+  max-width: 220px;
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t2-fontbar,
+  .t2-fz-peek,
+  .t2-fz-ext { transition-duration: 0s; }
 }
 
 /* 가 / 가 버튼 */
@@ -167,6 +224,7 @@
   .t2-fontbar {
     margin-top: 0;
     box-shadow: var(--shadow-md);
+    opacity: 0.85;
   }
   .t2-fz-range { width: 88px; }
 }

@@ -54,18 +54,34 @@
     wrap.className = "t2-fontbar-wrap";
     wrap.innerHTML = `
       <div class="t2-fontbar" role="group" aria-label="본문 글자 크기">
-        <button type="button" class="t2-fz-btn is-small" data-fz="down" aria-label="글자 작게" title="글자 작게">가</button>
-        <input type="range" class="t2-fz-range" min="${MIN}" max="${MAX}" step="${STEP}" value="${pct}" aria-label="본문 글자 크기">
-        <button type="button" class="t2-fz-btn is-big" data-fz="up" aria-label="글자 크게" title="글자 크게">가</button>
+        <span class="t2-fz-peek" aria-hidden="true">가</span>
+        <span class="t2-fz-ext">
+          <button type="button" class="t2-fz-btn is-small" data-fz="down" aria-label="글자 작게" title="글자 작게">가</button>
+          <input type="range" class="t2-fz-range" min="${MIN}" max="${MAX}" step="${STEP}" value="${pct}" aria-label="본문 글자 크기">
+          <button type="button" class="t2-fz-btn is-big" data-fz="up" aria-label="글자 크게" title="글자 크게">가</button>
+        </span>
         <button type="button" class="t2-fz-val num" data-fz="reset" title="기본 크기(100%)로 되돌리기" aria-label="기본 글자 크기로 되돌리기"></button>
       </div>`;
     const bar = wrap.firstElementChild;
+
+    // 평소엔 '가 100%' 알약으로 접혀 있고, 마우스를 올리면(CSS :hover) 펼쳐짐.
+    // 터치: 첫 탭은 펼치기만 하고, 바깥을 탭하면 접힘. 슬라이더를 끄는 동안은 접히지 않음.
+    let openedAt = 0;
+    bar.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" && !bar.classList.contains("is-open")) {
+        bar.classList.add("is-open");
+        openedAt = Date.now();
+      }
+      if (e.target.classList.contains("t2-fz-range")) bar.classList.add("is-drag");
+    });
+
     bar.addEventListener("input", (e) => {
       if (!e.target.classList.contains("t2-fz-range")) return;
       pct = clamp(Number(e.target.value));
       apply(true);
     });
     bar.addEventListener("click", (e) => {
+      if (Date.now() - openedAt < 600) return; // 터치로 펼친 바로 그 탭은 무시
       const b = e.target.closest("[data-fz]");
       if (!b) return;
       const act = b.dataset.fz;
@@ -84,6 +100,16 @@
     if (old) old.remove();
     page.prepend(build());
   }
+
+  // 끄는 중 표시 해제 · 바깥을 누르면 접기
+  const endDrag = () => document.querySelectorAll(".t2-fontbar.is-drag").forEach((b) => b.classList.remove("is-drag"));
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", endDrag);
+  document.addEventListener("pointerdown", (e) => {
+    document.querySelectorAll(".t2-fontbar.is-open").forEach((b) => {
+      if (!b.contains(e.target)) b.classList.remove("is-open");
+    });
+  });
 
   apply(false);
 
