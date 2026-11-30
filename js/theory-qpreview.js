@@ -429,6 +429,11 @@
       b.tabIndex = 0;
       b.setAttribute("role", "button");
       b.title = `${b.title ? `${b.title} · ` : ""}클릭해서 관련 기출 문제 보기`;
+      // 누를 수 있다는 표시: 오른쪽 › 동그라미
+      b.insertAdjacentHTML(
+        "beforeend",
+        '<span class="t2-freq-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span>'
+      );
     });
   }
 

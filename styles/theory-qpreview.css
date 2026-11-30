@@ -1,17 +1,59 @@
 /* ================= 출제 횟수 배지 → 관련 기출 미리보기 ================= */
 
-/* 누를 수 있는 배지 */
+/* 누를 수 있는 배지 (C안: 초록 테두리 칩 + › , 올리면 초록으로 꽉 참) */
 .t2-page .t2-freq[data-qp-ready] {
+  gap: 5px;
+  padding: 1px 3px 1px 9px;
+  border: 1.5px solid var(--green);
+  background-color: var(--bg-surface);
+  color: var(--green);
   cursor: pointer;
-  transition: box-shadow 0.15s ease, transform 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
-.t2-page .t2-freq[data-qp-ready]:hover {
-  box-shadow: 0 0 0 2px var(--green-border, var(--green));
-  transform: translateY(-1px);
+/* 최다 빈출은 연두 바탕 유지 */
+.t2-page .t2-freq.lv-3[data-qp-ready] {
+  background-color: var(--lime);
+  color: var(--lime-ink);
+  border-color: var(--green);
+}
+.t2-freq-go {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.45em;
+  height: 1.45em;
+  margin-left: 1px;
+  border-radius: 50%;
+  background-color: var(--green-soft);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.t2-freq-go svg {
+  width: 0.95em;
+  height: 0.95em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.t2-page .t2-freq[data-qp-ready]:hover,
+.t2-page .t2-freq[data-qp-ready]:focus-visible {
+  background-color: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+.t2-page .t2-freq[data-qp-ready]:hover .t2-freq-go,
+.t2-page .t2-freq[data-qp-ready]:focus-visible .t2-freq-go {
+  background-color: rgba(255, 255, 255, 0.22);
+  transform: translateX(2px);
 }
 .t2-page .t2-freq[data-qp-ready]:focus-visible {
   outline: 2px solid var(--green);
   outline-offset: 2px;
+}
+[data-theme="dark"] .t2-page .t2-freq[data-qp-ready]:hover,
+[data-theme="dark"] .t2-page .t2-freq[data-qp-ready]:focus-visible {
+  color: #0f1614;
 }
 
 /* 창 */
