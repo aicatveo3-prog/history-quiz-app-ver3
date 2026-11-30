@@ -28,6 +28,7 @@
 .ann-fig {
   position: relative;
   flex: none;
+  container-type: inline-size; /* 번호 크기를 사진 폭(cqw)에 맞춤 */
 }
 .ann-fig img {
   display: block;
@@ -90,13 +91,14 @@
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
   font-family: var(--font-sans, system-ui);
 }
-/* 지문 단어: 왼쪽 위 모서리에 작게 */
+/* 지문 단어: 낱말을 가리지 않게 왼쪽 위 바깥에 작게 (좁은 사진에서는 더 작게) */
 .ann-pin.is-c {
-  width: 17px;
-  height: 17px;
-  margin: -9px 0 0 -9px;
-  font-size: 10.5px;
-  border: 1.5px solid #fff;
+  --pin: clamp(11px, 3.1cqw, 17px);
+  width: var(--pin);
+  height: var(--pin);
+  margin: calc(var(--pin) * -0.8) 0 0 calc(var(--pin) * -0.8);
+  font-size: calc(var(--pin) * 0.62);
+  border: 1px solid #fff;
 }
 
 /* ---------- 해설 ---------- */
@@ -236,12 +238,14 @@
     flex: 1 1 0;
     min-width: 0;
     max-height: 100%;
-    justify-content: center;
     gap: 12px;
     padding: 22px 24px;
     font-size: 17px;
     line-height: 1.55;
   }
+  /* 해설이 짧으면 세로 가운데, 길면 맨 위부터 (justify-content:center 는 넘칠 때 위가 잘림) */
+  .ann-wrap .ann-legend > :first-child { margin-top: auto; }
+  .ann-wrap .ann-legend > :last-child { margin-bottom: auto; }
   .ann-wrap .ann-legend ol { gap: 10px; }
   .ann-wrap .ann-legend li { gap: 10px; }
   .ann-wrap .ann-num {
@@ -280,11 +284,10 @@
 .ann-hl.is-rel {
   background: rgba(47, 111, 222, 0.16);
   mix-blend-mode: normal;
-  box-shadow: 0 0 0 2.5px #2f6fde;
+  box-shadow: 0 0 0 clamp(1.5px, 0.4cqw, 2.5px) #2f6fde;
 }
 .ann-pin.is-rel {
   background: #2f6fde;
-  box-shadow: 0 0 0 2.5px #fff, 0 0 0 4.5px #2f6fde;
   z-index: 2;
 }
 .ann-rel {
