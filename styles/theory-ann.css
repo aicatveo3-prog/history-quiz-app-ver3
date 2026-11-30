@@ -23,13 +23,26 @@
   .ann-wrap .ann-box {
     align-self: stretch;
   }
+  /* 오른쪽 설명: 크게 (본문 글자 크기 슬라이더 배율도 따라감) */
   .ann-wrap .ann-legend {
-    width: clamp(250px, 27%, 340px);
+    width: clamp(320px, 34%, 460px);
     max-height: 100%;
     grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-    padding: 14px 14px;
-    font-size: 0.9rem;
+    gap: 14px;
+    padding: 20px 20px;
+    font-size: calc(1.18rem * var(--t2-user-fz, 1));
+    line-height: 1.5;
+  }
+  .ann-wrap .ann-legend li { gap: 10px; }
+  .ann-wrap .ann-num {
+    width: 26px;
+    height: 26px;
+    margin-top: 1px;
+    font-size: 14px;
+  }
+  .ann-wrap .ann-txt em {
+    font-size: 0.78em;
+    padding: 2px 9px;
   }
 }
 
@@ -159,9 +172,9 @@
 @media (max-width: 720px) {
   .ann-legend {
     grid-template-columns: minmax(0, 1fr);
-    max-height: 30%;
+    max-height: 32%;
     padding: 8px 10px;
-    font-size: 0.78rem;
+    font-size: calc(0.9rem * var(--t2-user-fz, 1));
   }
   .ann-host { gap: 6px; }
   .ann-pin {
