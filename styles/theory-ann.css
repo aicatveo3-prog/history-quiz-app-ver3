@@ -24,21 +24,29 @@
     align-self: stretch;
   }
   /* 오른쪽 설명: 크게 (본문 글자 크기 슬라이더 배율도 따라감) */
+  /* 사진 칸 : 해설 칸 = 반반 */
+  .ann-wrap .ann-box {
+    flex: 1 1 0;
+    min-width: 0;
+  }
   .ann-wrap .ann-legend {
-    width: clamp(320px, 34%, 460px);
+    flex: 1 1 0;
+    min-width: 0;
     max-height: 100%;
+    align-self: stretch;
     grid-template-columns: minmax(0, 1fr);
+    align-content: center;
     gap: 14px;
-    padding: 20px 20px;
-    font-size: calc(1.18rem * var(--t2-user-fz, 1));
-    line-height: 1.5;
+    padding: 22px 24px;
+    font-size: 17px;
+    line-height: 1.55;
   }
   .ann-wrap .ann-legend li { gap: 10px; }
   .ann-wrap .ann-num {
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
     margin-top: 1px;
-    font-size: 14px;
+    font-size: 13px;
   }
   .ann-wrap .ann-txt em {
     font-size: 0.78em;
