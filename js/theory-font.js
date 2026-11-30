@@ -111,6 +111,46 @@
     });
   });
 
+  // ---------- 사료 원문 창(.t2-src-pop) 폭 넓히기 ----------
+  // theory.js가 폭 410px로 자리를 잡으면, 같은 가운데를 기준으로 더 넓게 다시 맞춤
+  const POP_W = 540;
+  let lastY = 0;
+  document.addEventListener("pointermove", (e) => (lastY = e.clientY), { passive: true });
+  document.addEventListener("pointerdown", (e) => (lastY = e.clientY), { passive: true });
+
+  function widenPop(pop) {
+    if (pop.hidden || pop.classList.contains("is-sheet")) return;
+    const oldW = parseFloat(pop.style.width);
+    const W = Math.min(POP_W, window.innerWidth - 24);
+    if (!oldW || oldW >= W) return; // 이미 넓힘(또는 화면이 좁음)
+    const oldL = parseFloat(pop.style.left) || 0;
+    const oldT = parseFloat(pop.style.top) || 0;
+    const oldH = pop.offsetHeight;
+    const above = oldT + oldH <= lastY; // 창이 사료 단어 위쪽에 떠 있었는지
+    const center = oldL + oldW / 2;
+    const left = Math.max(12, Math.min(window.innerWidth - W - 12, center - W / 2));
+    pop.style.width = `${W}px`;
+    pop.style.left = `${Math.round(left)}px`;
+    if (above) pop.style.top = `${Math.round(Math.max(12, oldT + (oldH - pop.offsetHeight)))}px`;
+  }
+
+  const popWatch = new MutationObserver((list) => list.forEach((m) => widenPop(m.target)));
+  const findPop = () => {
+    const pop = document.querySelector(".t2-src-pop");
+    if (pop && !pop.dataset.wide) {
+      pop.dataset.wide = "1";
+      popWatch.observe(pop, { attributes: true, attributeFilter: ["style", "hidden", "class"] });
+      widenPop(pop);
+    }
+    return !!pop;
+  };
+  if (!findPop()) {
+    const bodyWatch = new MutationObserver(() => findPop() && bodyWatch.disconnect());
+    const startBody = () => bodyWatch.observe(document.body, { childList: true });
+    if (document.body) startBody();
+    else document.addEventListener("DOMContentLoaded", startBody);
+  }
+
   apply(false);
 
   const start = () => {

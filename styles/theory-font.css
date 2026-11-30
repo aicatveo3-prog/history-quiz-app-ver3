@@ -229,6 +229,11 @@
   .t2-fz-range { width: 88px; }
 }
 
+/* 사료 원문 창: 폭은 js/theory-font.js에서 540px로 넓힘 */
+.t2-src-pop {
+  max-width: min(540px, calc(100vw - 24px));
+}
+
 @media print {
   .t2-fontbar-wrap { display: none; }
 }
