@@ -218,19 +218,6 @@
   filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.22));
 }
 
-.t2-sm-credit {
-  margin: 10px 8px 0;
-  font-size: calc(11px * var(--t2-fz, 1));
-  line-height: 1.5;
-  color: var(--ink-muted);
-}
-
-.t2-sm-credit a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
 /* 좁은 화면: 지도 위, 목록 아래 */
 @media (max-width: 760px) {
   .t2-sm {
