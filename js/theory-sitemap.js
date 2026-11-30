@@ -66,7 +66,13 @@
       legend: "철제 농기구 · 중국과 교류",
       vb: [0, 178, 345, 340],
       sites: [{ name: "창원 다호리", x: 230, y: 466, lx: 230, ly: 494, la: "middle", desc: "붓 출토 → 한자 사용", q: 0 }],
-      flows: [{ name: "명도전", q: 5 }, { name: "반량전", q: 4 }, { name: "오수전", q: 3 }],
+      flows: [
+        { name: "명도전", q: 5, img: "data/coins/ming.webp", w: 320, h: 73, alt: "명도전 (손칼 모양 청동 화폐)" },
+        { name: "반량전", q: 4, img: "data/coins/banliang.webp", w: 128, h: 130, alt: "반량전 (네모 구멍 둥근 청동 화폐)" },
+        { name: "오수전", q: 3, img: "data/coins/wuzhu.webp", w: 128, h: 125, alt: "오수전 (네모 구멍 둥근 청동 화폐)" },
+      ],
+      // 사진: Wikimedia Commons
+      credit: `화폐 사진: Wikimedia Commons — <a href="https://commons.wikimedia.org/wiki/File:Knife_Coin_with_Characters_%22Ming%22.jpg" target="_blank" rel="noopener">명도전</a> 幽灵巴尼 (<a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>, 배경 제거) · <a href="https://commons.wikimedia.org/wiki/File:Bronze_ban-liang,_under_Eastern_Zhou_Dynasty,_%22Warring_State%22,_China_-_Hartill_7.5_-_Coinsandrings.jpg" target="_blank" rel="noopener">반량전</a> · <a href="https://commons.wikimedia.org/wiki/File:Wu_Zhu_Karlsvognen_forside.jpg" target="_blank" rel="noopener">오수전</a> 퍼블릭 도메인`,
     },
   ];
 
@@ -143,13 +149,15 @@
         <li class="t2-sm-row is-flow">
           <svg class="t2-sm-ic" viewBox="0 0 16 16" aria-hidden="true"><path class="t2-sm-flow" d="M2,8H12"/><path class="t2-sm-arrowhead" d="M10,4.5L14.5,8L10,11.5Z"/></svg>
           <b>${esc(f.name)}</b>
+          ${f.img ? `<span class="t2-sm-coin"><img src="${f.img}" width="${f.w}" height="${f.h}" alt="${esc(f.alt || f.name)}" decoding="async"></span>` : ""}
           <span class="t2-sm-desc">중국 화폐 → 중국과 교역</span>
           ${badge(f.q)}
         </li>`
           )
           .join("")
       : "";
-    return `<ul class="t2-sm-list">${rows}${flows}</ul>`;
+    const credit = era.credit ? `<p class="t2-sm-credit">${era.credit}</p>` : "";
+    return `<ul class="t2-sm-list">${rows}${flows}</ul>${credit}`;
   }
 
   function blockHtml(era) {
