@@ -26,7 +26,7 @@
       .map(
         (it) => `
         <figure class="t2-relic">
-          <span class="t2-relic-img"><img src="${it.img}" width="${it.w}" height="${it.h}" alt="${esc(it.name)} 사진" decoding="async"></span>
+          <span class="t2-relic-img"><img src="${it.img}" data-zoom-src="${it.img.replace(/\.webp$/, "-lg.webp")}" width="${it.w}" height="${it.h}" alt="${esc(it.name)}" decoding="async"></span>
           <figcaption><b>${esc(it.name)}</b>${it.note ? `<span>${esc(it.note)}</span>` : ""}</figcaption>
         </figure>`
       )

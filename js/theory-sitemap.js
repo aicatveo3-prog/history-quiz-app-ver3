@@ -147,7 +147,7 @@
         <li class="t2-sm-row is-flow">
           <svg class="t2-sm-ic" viewBox="0 0 16 16" aria-hidden="true"><path class="t2-sm-flow" d="M2,8H12"/><path class="t2-sm-arrowhead" d="M10,4.5L14.5,8L10,11.5Z"/></svg>
           <b>${esc(f.name)}</b>
-          ${f.img ? `<span class="t2-sm-coin"><img src="${f.img}" width="${f.w}" height="${f.h}" alt="${esc(f.alt || f.name)}" decoding="async"></span>` : ""}
+          ${f.img ? `<span class="t2-sm-coin"><img src="${f.img}" data-zoom-src="${f.img.replace(/\.webp$/, "-lg.webp")}" width="${f.w}" height="${f.h}" alt="${esc(f.alt || f.name)}" decoding="async"></span>` : ""}
           <span class="t2-sm-desc">중국 화폐 → 중국과 교역</span>
           ${badge(f.q)}
         </li>`
