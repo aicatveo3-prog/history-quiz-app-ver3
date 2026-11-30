@@ -120,13 +120,15 @@
       : "";
 
     host.innerHTML = `
-      <div class="ann-box">
-        <div class="ann-fig">
-          <img src="${esc(opts.src)}" width="${w}" height="${h}" alt="${esc(opts.alt || "")}" decoding="async">
-          <div class="ann-layer" aria-hidden="true">${layer}</div>
+      <div class="ann-wrap">
+        <div class="ann-box">
+          <div class="ann-fig">
+            <img src="${esc(opts.src)}" width="${w}" height="${h}" alt="${esc(opts.alt || "")}" decoding="async">
+            <div class="ann-layer" aria-hidden="true">${layer}</div>
+          </div>
         </div>
-      </div>
-      ${legend}`;
+        ${legend}
+      </div>`;
     const box = host.querySelector(".ann-box");
     const fig = host.querySelector(".ann-fig");
     const doFit = () => fit(box, fig, w, h);

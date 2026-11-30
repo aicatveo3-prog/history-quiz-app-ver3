@@ -1,10 +1,36 @@
 /* ================= 기출 문제 위 단서 표시 (E안) ================= */
+/* 칸 폭이 넓으면(820px 이상) 설명을 사진 오른쪽에, 좁으면 아래에 */
 .ann-host {
   flex: 1;
   min-height: 0;
   display: flex;
+  container-type: inline-size;
+}
+.ann-wrap {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
   flex-direction: column;
   gap: 10px;
+}
+@container (min-width: 820px) {
+  .ann-wrap {
+    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+  }
+  .ann-wrap .ann-box {
+    align-self: stretch;
+  }
+  .ann-wrap .ann-legend {
+    width: clamp(250px, 27%, 340px);
+    max-height: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 14px 14px;
+    font-size: 0.9rem;
+  }
 }
 
 .ann-box {
