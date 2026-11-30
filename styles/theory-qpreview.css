@@ -240,10 +240,55 @@
   object-position: top center;
 }
 .t2-qp-num {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   padding: 8px 12px 10px;
   border-top: 1px solid var(--border);
   font-size: 0.85rem;
   font-weight: 800;
+}
+.t2-qp-sec {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 2px 2px;
+  border-bottom: 1px solid var(--border);
+}
+.t2-qp-sec.is-ref {
+  margin-top: 10px;
+}
+.t2-qp-sec b {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+.t2-qp-sec.is-ref b {
+  color: var(--ink-secondary);
+}
+.t2-qp-sec span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+.t2-qp-tag,
+.t2-qp-cap-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  color: var(--ink-secondary);
+  font-style: normal;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.t2-qp-card.is-ref {
+  border-style: dashed;
 }
 
 /* 크게 보기 */
