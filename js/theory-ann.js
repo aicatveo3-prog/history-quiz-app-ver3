@@ -4,6 +4,7 @@
  * - window.KHPT_Ann.render(host, { qid, src, alt, keywords, mode }) 로 그립니다.
  *   keywords: 배지 핵심어 묶음 [[단어,...],...] — 관련 단서만 골라 보여 줄 때 사용
  *   mode: "rel"(관련만, 없으면 전체) | "all" | "off"
+ *   rel: 배지 배정의 관련 줄 ["a","c3","s:단어"] — 있으면 해설 맨 위에 '이 주제와 관련된 곳'을 보여 주고 사진에서도 진하게
  */
 (() => {
   "use strict";
@@ -84,9 +85,40 @@
     fig.style.height = `${Math.floor(h * k)}px`;
   }
 
+  // 배지 배정(badge-map.js 의 m)에서 '이 주제와 관련된 줄' 찾기
+  //   rel: ["a", "c3", "s:거란도", ...]  → { idx: Set(표시 순번), whole: 문제 전체가 이 주제인지, free: [표시 단서 없는 지문 단어] }
+  function relOf(marks, rel) {
+    const out = { idx: new Set(), whole: false, free: [] };
+    if (!rel || !rel.length) return out;
+    rel.forEach((at) => {
+      if (at === "a") {
+        out.whole = true;
+        return;
+      }
+      if (/^c\d$/.test(at)) {
+        marks.forEach((m, k) => m.at === at && out.idx.add(k));
+        return;
+      }
+      if (at === "s") {
+        marks.forEach((m, k) => m.at === "s" && out.idx.add(k));
+        return;
+      }
+      if (at.startsWith("s:")) {
+        const kw = norm(at.slice(2));
+        const ss = marks.map((m, k) => [m, k]).filter(([m]) => m.at === "s");
+        let hit = ss.filter(([m]) => norm(m.kw) === kw);
+        if (!hit.length) hit = ss.filter(([m]) => norm(m.kw).includes(kw) || kw.includes(norm(m.kw)));
+        if (hit.length) hit.forEach(([, k]) => out.idx.add(k));
+        else out.free.push(at.slice(2));
+      }
+    });
+    return out;
+  }
+
   function render(host, opts) {
     const ann = opts.ann;
     const marks = pickMarks(ann, opts.keywords, opts.mode, subjectOf(opts.title));
+    const rel = relOf(marks, marks.length ? opts.rel : null);
     const w = (ann && ann.w) || opts.w || 814;
     const h = (ann && ann.h) || opts.h || 1000;
     const pct = (v, t) => `${((v / t) * 100).toFixed(3)}%`;
@@ -94,15 +126,16 @@
     const layer = marks
       .map((m, k) => {
         if (!m.r || !m.r.length) return "";
+        const isRel = rel.idx.has(k) ? " is-rel" : "";
         const hl = m.r
           .map(
             ([x, y, rw, rh]) =>
-              `<span class="ann-hl${m.ans ? " is-ans" : ""}" style="left:${pct(x - 3, w)};top:${pct(y - 3, h)};width:${pct(rw + 6, w)};height:${pct(rh + 6, h)}"></span>`
+              `<span class="ann-hl${m.ans ? " is-ans" : ""}${isRel}" style="left:${pct(x - 3, w)};top:${pct(y - 3, h)};width:${pct(rw + 6, w)};height:${pct(rh + 6, h)}"></span>`
           )
           .join("");
         const [x, y, , rh] = m.r[0];
         const p = m.p || ["l", x - 4, y + rh / 2];
-        const pin = `<span class="ann-pin is-${p[0]}${m.ans ? " is-ans" : ""}" style="left:${pct(p[1], w)};top:${pct(p[2], h)}">${k + 1}</span>`;
+        const pin = `<span class="ann-pin is-${p[0]}${m.ans ? " is-ans" : ""}${isRel}" style="left:${pct(p[1], w)};top:${pct(p[2], h)}">${k + 1}</span>`;
         return hl + pin;
       })
       .join("");
@@ -118,15 +151,29 @@
       ansBox = `<span class="ann-ansbox" style="left:${pct(x0, w)};top:${pct(y0, h)};width:${pct(x1 - x0, w)};height:${pct(y1 - y0, h)}"><em>정답</em></span>`;
     }
 
-    const row = (m, k) => {
+    const row = (m, k, inRel) => {
       const ch = /^c(\d)$/.exec(m.at);
-      return `<li class="${m.ans ? "is-ans" : ""}${m.r && m.r.length ? "" : " no-pos"}">
+      const cls = [m.ans ? "is-ans" : "", m.r && m.r.length ? "" : "no-pos", !inRel && rel.idx.has(k) ? "is-rel" : ""].filter(Boolean).join(" ");
+      return `<li class="${cls}">
               <span class="ann-num">${k + 1}</span>
               <span class="ann-txt">${ch ? `<i>${CIRCLED[Number(ch[1])]}</i>` : ""}<b>${esc(m.kw)}</b> → ${esc(m.note)}${m.ans ? `<em>정답</em>` : ""}</span>
             </li>`;
     };
     const stimRows = marks.map((m, k) => (m.at === "s" ? row(m, k) : "")).join("");
     const choiceRows = marks.map((m, k) => (m.at !== "s" ? row(m, k) : "")).join("");
+
+    // 이 주제와 관련된 곳 (배지에서 열었을 때만)
+    const relRows =
+      [...rel.idx].sort((a, b) => a - b).map((k) => row(marks[k], k, true)).join("") +
+      rel.free.map((kw) => `<li class="no-pos"><span class="ann-num is-free">·</span><span class="ann-txt"><b>${esc(kw)}</b> → 지문에 나오는 단서</span></li>`).join("");
+    const relBox =
+      relRows || rel.whole
+        ? `<div class="ann-rel">
+            <div class="ann-rel-k">이 주제와 관련된 곳</div>
+            ${rel.whole && f && f.v ? `<div class="ann-rel-whole">문제가 바로 이 주제를 묻고 있어요 · <b>${esc(f.v)}</b></div>` : ""}
+            ${relRows ? `<ol>${relRows}</ol>` : ""}
+          </div>`
+        : "";
     const card =
       f && (f.v || f.t)
         ? `<div class="ann-find">
@@ -136,6 +183,7 @@
         : "";
     const legend = marks.length
       ? `<div class="ann-legend">
+          ${relBox}
           ${card}
           ${stimRows ? `<div class="ann-sec">지문 단서</div><ol>${stimRows}</ol>` : ""}
           ${choiceRows ? `<div class="ann-sec">선지</div><ol>${choiceRows}</ol>` : ""}

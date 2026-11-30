@@ -172,6 +172,7 @@
     !!badge.closest(".t2-def, .t2-clue, .t2-sm-row, .t2-art, .t2-cmp");
 
   let curGroups = []; // 지금 연 배지의 핵심어 (단서 표시에서 관련 것만 고를 때 사용)
+  let curRel = null; // 지금 연 배지의 '관련 줄' (badge-map.js 의 m: {문제: ["a","c3","s:단어"]})
 
   function badgeKeyFor(badge, topic) {
     if (!topic) return null;
@@ -208,6 +209,7 @@
 
   async function findQuestions(badge) {
     curGroups = [];
+    curRel = null;
     const fromArt = artifactQuestions(badge);
     if (fromArt && !badge.closest(".t2-def, .t2-clue, .t2-sm-row")) {
       return { core: fromArt, ref: [] };
@@ -221,6 +223,7 @@
       await loadBadgeMap();
       const mapped = lookupMapped(badge, topic);
       if (mapped && (mapped.c.length || mapped.r.length)) {
+        curRel = mapped.m || null;
         return { core: mapped.c.slice(), ref: mapped.r.slice() };
       }
     } catch (_) {}
@@ -392,6 +395,7 @@
           src: `data/${it.image}`,
           alt: `${label(it)} 문제`,
           keywords: curGroups,
+          rel: (curRel && curRel[it.id]) || null,
           title: dlg.querySelector("#t2-qp-title").textContent,
           mode: annMode,
         });

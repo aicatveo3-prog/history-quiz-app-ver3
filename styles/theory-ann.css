@@ -274,3 +274,50 @@
   }
   .ann-ansbox em { font-size: 10px; padding: 2px 6px; }
 }
+
+/* ---------- 이 주제와 관련된 곳 (배지에서 열었을 때) ----------
+   파란색: 정답(초록) · 일반 단서(빨강 핀 · 노랑 형광펜)와 구분 */
+.ann-hl.is-rel {
+  background: rgba(47, 111, 222, 0.16);
+  mix-blend-mode: normal;
+  box-shadow: 0 0 0 2.5px #2f6fde;
+}
+.ann-pin.is-rel {
+  background: #2f6fde;
+  box-shadow: 0 0 0 2.5px #fff, 0 0 0 4.5px #2f6fde;
+  z-index: 2;
+}
+.ann-rel {
+  flex: none;
+  padding: 11px 14px;
+  border: 2px solid #2f6fde;
+  border-radius: 12px;
+  background: #e8f0fd;
+  color: #16203a;
+}
+[data-theme="dark"] .ann-rel {
+  background: #1b2740;
+  color: #e6ecf8;
+}
+.ann-rel-k {
+  margin-bottom: 4px;
+  font-size: 0.78em;
+  font-weight: 800;
+  color: #2f6fde;
+}
+[data-theme="dark"] .ann-rel-k { color: #8fb4ff; }
+.ann-rel-whole {
+  margin-bottom: 4px;
+  font-size: 0.95em;
+}
+.ann-rel ol { gap: 4px; }
+.ann-rel .ann-num { background: #2f6fde; }
+.ann-rel .ann-num.is-free { background: transparent; color: #2f6fde; font-size: 1.2em; }
+.ann-rel .ann-txt b { color: inherit; }
+.ann-legend li.is-rel .ann-num { background: #2f6fde; }
+.ann-legend li.is-rel .ann-txt b { color: #2f6fde; }
+[data-theme="dark"] .ann-legend li.is-rel .ann-txt b { color: #8fb4ff; }
+@container (min-width: 820px) {
+  .ann-wrap .ann-rel { padding: 13px 18px; }
+  .ann-wrap .ann-rel ol { gap: 8px; }
+}
