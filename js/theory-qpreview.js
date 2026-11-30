@@ -161,13 +161,17 @@
     !badge.closest(SKIP) &&
     !!badge.closest(".t2-def, .t2-clue, .t2-sm-row, .t2-art, .t2-cmp");
 
+  let curGroups = []; // 지금 연 배지의 핵심어 (단서 표시에서 관련 것만 고를 때 사용)
+
   async function findQuestions(badge) {
+    curGroups = [];
     const fromArt = artifactQuestions(badge);
     if (fromArt && !badge.closest(".t2-def, .t2-clue, .t2-sm-row")) return fromArt;
     const topic = topicInfo();
     if (!topic) return [];
     await loadCorpus(topic.era);
     const groups = keywordsFor(badge, topic);
+    curGroups = groups;
     if (!groups.length) return [];
     const own = match(groups, [...questionTexts(topic.era).values()], badge);
     if (own.length) return own;
@@ -210,6 +214,12 @@
   let dlg = null;
   let items = [];
   let cur = -1;
+  const MODE_KEY = "khpt_ann_mode";
+  let annMode = "rel";
+  try {
+    const m = localStorage.getItem(MODE_KEY);
+    if (m === "rel" || m === "all" || m === "off") annMode = m;
+  } catch (_) {}
 
   function ensureDialog() {
     if (dlg) return dlg;
@@ -221,6 +231,12 @@
         <div class="t2-qp-titles">
           <strong id="t2-qp-title"></strong>
           <span class="t2-qp-sub"></span>
+        </div>
+        <div class="t2-qp-mode" role="group" aria-label="단서 표시" hidden>
+          <span>단서</span>
+          <button type="button" data-qp="mode" data-mode="rel">관련</button>
+          <button type="button" data-qp="mode" data-mode="all">전체</button>
+          <button type="button" data-qp="mode" data-mode="off">끄기</button>
         </div>
         <button type="button" class="t2-qp-back" data-qp="grid" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h6v6H4zM14 6h6v6h-6zM4 16h6v2H4zM14 16h6v2h-6z"/></svg>목록
@@ -252,6 +268,13 @@
       else if (act === "prev") go(-1);
       else if (act === "next") go(1);
       else if (act === "open") showOne(Number(b.dataset.i));
+      else if (act === "mode") {
+        annMode = b.dataset.mode;
+        try {
+          localStorage.setItem(MODE_KEY, annMode);
+        } catch (_) {}
+        if (cur >= 0) showOne(cur);
+      }
     });
     dlg.addEventListener("keydown", (e) => {
       if (cur < 0) return;
@@ -280,6 +303,7 @@
   function showGrid() {
     cur = -1;
     dlg.classList.remove("is-view");
+    dlg.querySelector(".t2-qp-mode").hidden = true;
     dlg.querySelector(".t2-qp-grid").hidden = false;
     dlg.querySelector(".t2-qp-view").hidden = true;
     dlg.querySelector(".t2-qp-back").hidden = true;
@@ -295,10 +319,33 @@
     dlg.querySelector(".t2-qp-grid").hidden = true;
     dlg.querySelector(".t2-qp-view").hidden = false;
     dlg.querySelector(".t2-qp-back").hidden = false;
-    dlg.querySelector(".t2-qp-imgs").classList.toggle("is-fit", !it.shared);
-    dlg.querySelector(".t2-qp-imgs").innerHTML =
+    const box = dlg.querySelector(".t2-qp-imgs");
+    box.classList.toggle("is-fit", !it.shared);
+    box.classList.remove("is-ann");
+    box.innerHTML =
       (it.shared ? imgTag(it.shared.image, { ...it, w: it.shared.width, h: it.shared.height }, "is-shared") : "") +
       imgTag(it.image, it, "is-q");
+    const modeBar = dlg.querySelector(".t2-qp-mode");
+    modeBar.hidden = true;
+    // 단서 표시 (공통 지문 문제는 제외)
+    if (!it.shared && window.KHPT_Ann) {
+      const want = cur;
+      window.KHPT_Ann.load(it.id).then((ann) => {
+        if (!ann || cur !== want || !dlg.open) return;
+        modeBar.hidden = false;
+        modeBar.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === annMode)));
+        box.classList.add("is-ann");
+        box.innerHTML = '<div class="ann-host"></div>';
+        window.KHPT_Ann.render(box.firstElementChild, {
+          ann,
+          src: `data/${it.image}`,
+          alt: `${label(it)} 문제`,
+          keywords: curGroups,
+          title: dlg.querySelector("#t2-qp-title").textContent,
+          mode: annMode,
+        });
+      });
+    }
     dlg.querySelector(".t2-qp-cap").innerHTML = `<b>${esc(label(it))}</b><span class="num">${cur + 1} / ${items.length}</span>`;
     dlg.querySelector(".t2-qp-imgs").scrollTop = 0;
     dlg.querySelectorAll(".t2-qp-card").forEach((c, k) => c.classList.toggle("is-last", k === cur));

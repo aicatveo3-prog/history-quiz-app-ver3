@@ -1,0 +1,144 @@
+/**
+ * 기출 문제 사진 위 단서 표시 (E안: 옅은 형광펜 + 번호 핀 + 아래 설명)
+ * - 데이터: data/annotations/index.js (문제번호 → 파일), data/annotations/ann-XX.js
+ * - window.KHPT_Ann.render(host, { qid, src, alt, keywords, mode }) 로 그립니다.
+ *   keywords: 배지 핵심어 묶음 [[단어,...],...] — 관련 단서만 골라 보여 줄 때 사용
+ *   mode: "rel"(관련만, 없으면 전체) | "all" | "off"
+ */
+(() => {
+  "use strict";
+
+  const norm = (s) => String(s || "").replace(/\s+/g, "");
+  const esc = (s) =>
+    String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const CIRCLED = ["", "①", "②", "③", "④", "⑤"];
+
+  function loadScript(src, ready) {
+    if (ready()) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = src;
+      s.async = true;
+      s.onload = () => (ready() ? resolve() : reject(new Error(src)));
+      s.onerror = () => reject(new Error(src));
+      document.head.appendChild(s);
+    });
+  }
+
+  async function load(qid) {
+    try {
+      await loadScript("data/annotations/index.js", () => !!window.__KHPT_ANN_INDEX__);
+    } catch (_) {
+      return null;
+    }
+    const file = window.__KHPT_ANN_INDEX__[qid];
+    if (!file) return null;
+    try {
+      await loadScript(`data/annotations/ann-${file}.js`, () => !!(window.__KHPT_ANN__ && window.__KHPT_ANN__[qid]));
+    } catch (_) {
+      return null;
+    }
+    return window.__KHPT_ANN__[qid] || null;
+  }
+
+  // 배지 제목의 '주인공'(나라·시대)이 있으면 그 주인공 단서만 고름
+  const SUBJECTS = [
+    "구석기", "신석기", "청동기", "철기", "고조선", "위만 조선", "부여", "고구려", "옥저", "동예", "삼한", "마한", "진한", "변한",
+    "백제", "신라", "가야", "통일 신라", "발해", "후백제", "태봉", "후고구려", "고려", "조선", "대한 제국",
+  ];
+  function subjectOf(title) {
+    const t = String(title || "");
+    let best = null;
+    SUBJECTS.forEach((s) => {
+      const i = t.indexOf(s);
+      if (i >= 0 && (best === null || i < best.i || (i === best.i && s.length > best.s.length))) best = { s, i };
+    });
+    // 제목 맨 앞쪽(10글자 안)에 나올 때만 주인공으로 봄
+    return best && best.i <= 10 ? best.s : "";
+  }
+  const headOf = (note) => String(note || "").split(/\s·\s|\(|→/)[0];
+
+  function pickMarks(ann, keywords, mode, subject) {
+    if (!ann || mode === "off") return [];
+    const all = ann.m.map((m, i) => ({ ...m, i }));
+    if (mode === "all") return all;
+    if (subject) {
+      const bySubj = all.filter((m) => headOf(m.note).includes(subject) && !/✗/.test(m.note));
+      if (bySubj.length) return bySubj;
+    }
+    if (!keywords || !keywords.length) return all;
+    const rel = all.filter((m) => {
+      const hay = norm(`${m.kw}${m.note}`);
+      return keywords.some((g) => g.every((w) => hay.includes(w)));
+    });
+    return rel.length ? rel : all;
+  }
+
+  // 사진 크기를 칸에 맞춰 계산 (가로·세로 모두 넘치지 않게)
+  function fit(box, fig, w, h) {
+    const bw = box.clientWidth;
+    const bh = box.clientHeight;
+    if (!bw || !bh) return;
+    const k = Math.min(bw / w, bh / h);
+    fig.style.width = `${Math.floor(w * k)}px`;
+    fig.style.height = `${Math.floor(h * k)}px`;
+  }
+
+  function render(host, opts) {
+    const ann = opts.ann;
+    const marks = pickMarks(ann, opts.keywords, opts.mode, subjectOf(opts.title));
+    const w = (ann && ann.w) || opts.w || 814;
+    const h = (ann && ann.h) || opts.h || 1000;
+    const pct = (v, t) => `${((v / t) * 100).toFixed(3)}%`;
+
+    const layer = marks
+      .map((m, k) => {
+        if (!m.r || !m.r.length) return "";
+        const hl = m.r
+          .map(
+            ([x, y, rw, rh]) =>
+              `<span class="ann-hl${m.ans ? " is-ans" : ""}" style="left:${pct(x - 3, w)};top:${pct(y - 3, h)};width:${pct(rw + 6, w)};height:${pct(rh + 6, h)}"></span>`
+          )
+          .join("");
+        const [x, y, , rh] = m.r[0];
+        const p = m.p || ["l", x - 4, y + rh / 2];
+        const pin = `<span class="ann-pin is-${p[0]}${m.ans ? " is-ans" : ""}" style="left:${pct(p[1], w)};top:${pct(p[2], h)}">${k + 1}</span>`;
+        return hl + pin;
+      })
+      .join("");
+
+    const legend = marks.length
+      ? `<ol class="ann-legend">${marks
+          .map((m, k) => {
+            const ch = /^c(\d)$/.exec(m.at);
+            return `<li class="${m.ans ? "is-ans" : ""}${m.r && m.r.length ? "" : " no-pos"}">
+              <span class="ann-num">${k + 1}</span>
+              <span class="ann-txt">${ch ? `<i>${CIRCLED[Number(ch[1])]}</i>` : ""}<b>${esc(m.kw)}</b> → ${esc(m.note)}${m.ans ? `<em>정답</em>` : ""}</span>
+            </li>`;
+          })
+          .join("")}</ol>`
+      : "";
+
+    host.innerHTML = `
+      <div class="ann-box">
+        <div class="ann-fig">
+          <img src="${esc(opts.src)}" width="${w}" height="${h}" alt="${esc(opts.alt || "")}" decoding="async">
+          <div class="ann-layer" aria-hidden="true">${layer}</div>
+        </div>
+      </div>
+      ${legend}`;
+    const box = host.querySelector(".ann-box");
+    const fig = host.querySelector(".ann-fig");
+    const doFit = () => fit(box, fig, w, h);
+    doFit();
+    requestAnimationFrame(doFit);
+    if (host._annRO) host._annRO.disconnect();
+    if (window.ResizeObserver) {
+      host._annRO = new ResizeObserver(doFit);
+      host._annRO.observe(box);
+    }
+    return marks.length;
+  }
+
+  window.KHPT_Ann = { load, render, pickMarks, subjectOf };
+})();

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../">
+<title>단서 표시 검수</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/theory-ann.css">
+<style>
+  body { margin: 0; background: var(--bg-canvas, #f5f7f3); color: var(--ink-primary, #17211c); font-family: "Pretendard Variable", Pretendard, system-ui, sans-serif; }
+  .top { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding: 12px 20px; background: var(--bg-surface, #fff); border-bottom: 1px solid var(--border, #dce3d6); }
+  .top h1 { margin: 0; font-size: 18px; }
+  .top p { margin: 0; font-size: 13px; color: var(--ink-secondary, #4a5a51); }
+  .top button, .top select { height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border, #dce3d6); background: var(--bg-surface, #fff); font: inherit; font-weight: 700; cursor: pointer; }
+  .top .count b { color: #e5332a; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(520px, 1fr)); gap: 16px; padding: 16px 20px 60px; }
+  .card { display: flex; flex-direction: column; height: 900px; border: 1px solid var(--border, #dce3d6); border-radius: 14px; background: var(--bg-subtle, #eef2ea); overflow: hidden; }
+  .card.is-flag { border-color: #e5332a; box-shadow: 0 0 0 2px rgba(229, 51, 42, .25); }
+  .card-head { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--bg-surface, #fff); border-bottom: 1px solid var(--border, #dce3d6); font-size: 14px; }
+  .card-head b { font-size: 15px; }
+  .card-head .warn { color: #b45309; font-size: 12px; font-weight: 700; }
+  .card-head label { margin-left: auto; display: inline-flex; gap: 6px; align-items: center; font-weight: 700; cursor: pointer; }
+  .card-head input[type=text] { flex: 1; min-width: 0; height: 30px; padding: 0 10px; border: 1px solid var(--border, #dce3d6); border-radius: 8px; font: inherit; font-size: 13px; }
+  .body { flex: 1; min-height: 0; display: flex; padding: 10px; background: #fff; }
+  .body .ann-host { flex: 1; }
+  textarea { width: 100%; height: 120px; margin-top: 6px; font: inherit; font-size: 13px; }
+  .out { padding: 0 20px 20px; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <h1>단서 표시 검수</h1>
+    <p>모든 단서를 켠 상태예요. 위치가 틀렸거나 설명이 이상하면 '이상 있음'을 체크하고 메모를 남겨 주세요.</p>
+    <select id="era"><option value="01">선사 · 고조선 · 여러 나라</option></select>
+    <span class="count">이상 있음 <b id="nflag">0</b>개</span>
+    <button type="button" id="copy">이상 목록 복사</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="out"><textarea id="list" readonly placeholder="이상 있음으로 표시한 목록이 여기에 모여요"></textarea></div>
+
+  <script src="data/annotations/index.js"></script>
+  <script src="js/theory-ann.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const KEY = "khpt_ann_review";
+      let state = {};
+      try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (_) {}
+      const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {} summary(); };
+
+      function summary() {
+        const flagged = Object.entries(state).filter(([, v]) => v.flag);
+        document.getElementById("nflag").textContent = flagged.length;
+        document.getElementById("list").value = flagged.map(([q, v]) => `${q}: ${v.memo || "(메모 없음)"}`).join("\n");
+      }
+
+      async function show(era) {
+        const ids = Object.entries(window.__KHPT_ANN_INDEX__).filter(([, e]) => e === era).map(([q]) => q)
+          .sort((a, b) => b.localeCompare(a));
+        await window.KHPT_Ann.load(ids[0]);
+        const grid = document.getElementById("grid");
+        grid.innerHTML = "";
+        for (const qid of ids) {
+          const ann = window.__KHPT_ANN__[qid];
+          const [e, n] = qid.split("-");
+          const miss = ann.m.filter((m) => !m.r || !m.r.length).length;
+          const weak = ann.m.filter((m) => m.r && m.r.length && m.s < 0.8).length;
+          const st = state[qid] || {};
+          const card = document.createElement("section");
+          card.className = "card" + (st.flag ? " is-flag" : "");
+          card.innerHTML = `
+            <div class="card-head">
+              <b>제${e}회 ${Number(n)}번</b>
+              ${miss ? `<span class="warn">위치 못 찾음 ${miss}</span>` : ""}
+              ${weak ? `<span class="warn">불확실 ${weak}</span>` : ""}
+              <input type="text" placeholder="메모 (예: 3번 위치 틀림)" value="${(st.memo || "").replace(/"/g, "&quot;")}">
+              <label><input type="checkbox" ${st.flag ? "checked" : ""}> 이상 있음</label>
+            </div>
+            <div class="body"><div class="ann-host"></div></div>`;
+          grid.appendChild(card);
+          window.KHPT_Ann.render(card.querySelector(".ann-host"), {
+            ann, src: `data/assets/${e}/q${n}.webp`, alt: qid, mode: "all",
+          });
+          const memo = card.querySelector("input[type=text]");
+          const chk = card.querySelector("input[type=checkbox]");
+          const upd = () => {
+            state[qid] = { flag: chk.checked, memo: memo.value };
+            card.classList.toggle("is-flag", chk.checked);
+            save();
+          };
+          memo.addEventListener("input", () => { if (memo.value && !chk.checked) chk.checked = true; upd(); });
+          chk.addEventListener("change", upd);
+        }
+        summary();
+      }
+
+      document.getElementById("copy").addEventListener("click", () => {
+        const t = document.getElementById("list");
+        t.select();
+        try { navigator.clipboard.writeText(t.value); } catch (_) { document.execCommand("copy"); }
+      });
+      show(document.getElementById("era").value);
+    })();
+  </script>
+</body>
+</html>
