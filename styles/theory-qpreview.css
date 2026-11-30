@@ -277,7 +277,8 @@
   cursor: pointer;
   box-shadow: var(--shadow-sm);
 }
-.t2-qp-nav:hover { border-color: var(--green); color: var(--green); }
+.t2-qp-nav:hover:not(:disabled) { border-color: var(--green); color: var(--green); }
+.t2-qp-nav:disabled { opacity: 0.3; cursor: default; box-shadow: none; }
 .t2-qp-nav[hidden] { visibility: hidden; display: grid; }
 .t2-qp-nav svg { width: 22px; height: 22px; }
 

@@ -310,7 +310,7 @@
 
   function showOne(i) {
     if (!items.length) return;
-    cur = (i + items.length) % items.length;
+    cur = Math.max(0, Math.min(items.length - 1, i));
     const it = items[cur];
     dlg.classList.add("is-view");
     dlg.querySelector(".t2-qp-grid").hidden = true;
@@ -346,12 +346,21 @@
     dlg.querySelector(".t2-qp-cap").innerHTML = `<b>${esc(label(it))}</b><span class="num">${cur + 1} / ${items.length}</span>`;
     dlg.querySelector(".t2-qp-imgs").scrollTop = 0;
     dlg.querySelectorAll(".t2-qp-card").forEach((c, k) => c.classList.toggle("is-last", k === cur));
-    const many = items.length > 1;
-    dlg.querySelectorAll(".t2-qp-nav").forEach((b) => (b.hidden = !many));
+    // 처음·끝에서는 더 못 넘어가게 (화살표 버튼도 흐리게 · 누를 수 없게)
+    const prev = dlg.querySelector(".t2-qp-nav.is-prev");
+    const next = dlg.querySelector(".t2-qp-nav.is-next");
+    prev.hidden = next.hidden = items.length < 2;
+    prev.disabled = cur <= 0;
+    next.disabled = cur >= items.length - 1;
     dlg.querySelector(".t2-qp-view").focus({ preventScroll: true });
   }
 
-  const go = (d) => cur >= 0 && showOne(cur + d);
+  const go = (d) => {
+    if (cur < 0) return;
+    const n = cur + d;
+    if (n < 0 || n >= items.length) return; // 처음·끝에서 멈춤
+    showOne(n);
+  };
 
   async function open(badge) {
     ensureDialog();
