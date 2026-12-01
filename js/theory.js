@@ -36,31 +36,115 @@
 
   // ================= KEYWORD HIGHLIGHT + PRIMARY SOURCE LINKS =================
   // 05 사료 키워드와 ‘따옴표 용어’를 본문 전체에서 형광 밑줄로 강조 + note.sources 트리거를 원문 팝오버 링크로 변환
+  // 사료 링크 절제 원칙: 사료 1건당 본문 설명 1회 + 05 사료 키워드 1회(최대 2회)만 연결하고,
+  // 상단 흐름·소제목·리드 요약·주의 박스·오답 함정에는 링크를 넣지 않습니다.
   let KW_RE = null;
-  let SRC_RE = null;
-  let SRC_TRIG_MAP = new Map();
+  let BODY_SRC_RE = null;
+  let BODY_SRC_TRIG_MAP = new Map();
+  let CLUE_SRC_RE = null;
+  let CLUE_SRC_TRIG_MAP = new Map();
+  let BODY_SRC_USED = new Set();
+  let CLUE_SRC_USED = new Set();
+  let BODY_FALLBACK_KEYS = new Set();
   const SRC_REGISTRY = new Map();
 
+  function extractRichBodyTexts(val, out) {
+    if (val == null) return;
+    if (typeof val === "object" && !Array.isArray(val)) {
+      const hasDetail = Boolean(val.body || (Array.isArray(val.points) && val.points.length));
+      if (!hasDetail && val.lead) out.push(String(val.lead));
+      if (val.body) out.push(String(val.body));
+      if (Array.isArray(val.points)) {
+        for (const pt of val.points) {
+          if (pt && pt.text) out.push(String(pt.text));
+        }
+      }
+      return;
+    }
+    out.push(String(val));
+  }
+
+  function collectEligibleBodyText(note) {
+    const out = [];
+    for (const sec of (note && note.sections) || []) {
+      for (const b of sec.bullets || []) {
+        extractRichBodyTexts(b && b.desc, out);
+      }
+      if (sec.table && Array.isArray(sec.table.rows)) {
+        const headers = sec.table.headers || [];
+        const lastIdx = Math.max(0, headers.length - 1);
+        const hasArts = Boolean((sec.artifacts && sec.artifacts.length) || (sec.artifactIds && sec.artifactIds.length));
+        const hasDiag = sec.table.rows.some((r) => r.some((c) => c && typeof c === "object" && c.diagram && DIAGRAMS[c.diagram]));
+        if (isGeoTable(sec.table)) {
+          for (const r of sec.table.rows) {
+            if (r && r[2] != null) out.push(String(r[2]));
+          }
+        } else if (hasArts || hasDiag) {
+          for (const r of sec.table.rows) {
+            if (r && r.length) extractRichBodyTexts(r[r.length - 1], out);
+          }
+        } else {
+          for (const r of sec.table.rows) {
+            if (!Array.isArray(r)) continue;
+            for (let ci = 1; ci < r.length; ci++) {
+              const cell = r[ci];
+              if (cell && typeof cell === "object") extractRichBodyTexts(cell, out);
+              else if (ci !== 1 || ci === lastIdx) out.push(String(cell == null ? "" : cell));
+            }
+          }
+        }
+      }
+    }
+    return out.join("\n");
+  }
+
+  function compileTriggerRegex(triggers) {
+    if (!triggers.length) return null;
+    const unique = [...new Set(triggers)].sort((a, b) => b.length - a.length);
+    return new RegExp(unique.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "g");
+  }
+
   function buildSourceMatchers(note) {
-    SRC_TRIG_MAP = new Map();
+    BODY_SRC_TRIG_MAP = new Map();
+    CLUE_SRC_TRIG_MAP = new Map();
+    BODY_SRC_USED = new Set();
+    CLUE_SRC_USED = new Set();
+    BODY_FALLBACK_KEYS = new Set();
+
     const sources = (note && note.sources) || {};
-    const triggers = [];
+    const bodyText = collectEligibleBodyText(note);
+    const bodyTriggers = [];
+    const clueTriggers = [];
+
     for (const [sid, src] of Object.entries(sources)) {
       const fullKey = `${note.id || "note"}::${sid}`;
       SRC_REGISTRY.set(fullKey, src);
-      for (const trig of src.triggers || []) {
-        const clean = String(trig || "").trim();
-        if (!clean) continue;
-        SRC_TRIG_MAP.set(clean, fullKey);
-        triggers.push(clean);
+      const cleanTrigs = (src.triggers || []).map((t) => String(t || "").trim()).filter(Boolean);
+      if (!cleanTrigs.length) continue;
+
+      for (const t of cleanTrigs) {
+        if (!CLUE_SRC_TRIG_MAP.has(t)) CLUE_SRC_TRIG_MAP.set(t, fullKey);
+        clueTriggers.push(t);
+      }
+
+      // 본문에서는 사료별 대표 트리거(triggers 앞쪽 우선) 중 실제 본문에 등장하는 첫 트리거 1개만 연결
+      const preferred = cleanTrigs.find((t) => bodyText.includes(t) && !BODY_SRC_TRIG_MAP.has(t));
+      if (preferred) {
+        BODY_SRC_TRIG_MAP.set(preferred, fullKey);
+        bodyTriggers.push(preferred);
+      } else {
+        BODY_FALLBACK_KEYS.add(fullKey);
+        for (const t of cleanTrigs) {
+          if (!BODY_SRC_TRIG_MAP.has(t)) {
+            BODY_SRC_TRIG_MAP.set(t, fullKey);
+            bodyTriggers.push(t);
+          }
+        }
       }
     }
-    if (!triggers.length) {
-      SRC_RE = null;
-      return;
-    }
-    triggers.sort((a, b) => b.length - a.length);
-    SRC_RE = new RegExp(triggers.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "g");
+
+    BODY_SRC_RE = compileTriggerRegex(bodyTriggers);
+    CLUE_SRC_RE = compileTriggerRegex(clueTriggers);
   }
 
   function buildKeywordRegex(note) {
@@ -99,27 +183,41 @@
   function hl(text, opts = {}) {
     const s = String(text == null ? "" : text);
     const plain = (part) => (opts.srcOnly ? esc(part) : hlPlain(part));
-    if (!SRC_RE) return plain(s);
+    if (opts.noSrc) return plain(s);
+
+    const zone = opts.zone || "body";
+    const isClueZone = zone === "clues" || zone === "cluesFallback";
+    const re = isClueZone ? CLUE_SRC_RE : BODY_SRC_RE;
+    const trigMap = isClueZone ? CLUE_SRC_TRIG_MAP : BODY_SRC_TRIG_MAP;
+    const usedSet = isClueZone ? CLUE_SRC_USED : BODY_SRC_USED;
+    if (!re) return plain(s);
+
     let out = "";
     let last = 0;
-    SRC_RE.lastIndex = 0;
+    re.lastIndex = 0;
     let m;
-    while ((m = SRC_RE.exec(s))) {
-      out += plain(s.slice(last, m.index));
-      const key = SRC_TRIG_MAP.get(m[0]);
-      if (key) {
+    while ((m = re.exec(s))) {
+      const key = trigMap.get(m[0]);
+      const canLink =
+        key &&
+        (zone === "cluesFallback"
+          ? !BODY_SRC_USED.has(key) && !CLUE_SRC_USED.has(key)
+          : zone === "subFallback"
+            ? BODY_FALLBACK_KEYS.has(key) && !BODY_SRC_USED.has(key)
+            : !usedSet.has(key));
+      if (canLink) {
+        out += plain(s.slice(last, m.index));
         out += `<button type="button" class="t2-src-ref" data-src-key="${esc(key)}" aria-haspopup="dialog" aria-expanded="false">${esc(m[0])}${IC.book}</button>`;
-      } else {
-        out += plain(m[0]);
+        usedSet.add(key);
+        last = m.index + m[0].length;
       }
-      last = m.index + m[0].length;
-      if (m[0].length === 0) SRC_RE.lastIndex++;
+      if (m[0].length === 0) re.lastIndex++;
     }
     return out + plain(s.slice(last));
   }
 
-  function hlSrcOnly(text) {
-    return hl(text, { srcOnly: true });
+  function hlSrcOnly(text, opts = {}) {
+    return hl(text, { ...opts, srcOnly: true });
   }
 
   // ================= FREQUENCY METER =================
@@ -162,29 +260,30 @@
 
   // ================= TEXT BLOCKS =================
   // "A → B → C" 흐름은 단계마다 줄을 바꾸고, 둘째 줄부터 화살표를 앞에 둡니다(줄바꿈돼도 글머리 정렬 유지)
-  function arrowSteps(text) {
+  function arrowSteps(text, opts = {}) {
     const s = String(text == null ? "" : text);
     const parts = s.split(/\s*→\s*/).filter((p) => p.trim());
-    if (parts.length < 2) return hl(s);
+    if (parts.length < 2) return hl(s, opts);
     return `<span class="t2-steps">${parts
       .map((p, i) =>
         i === 0
-          ? `<span class="t2-step">${hl(p)}</span>`
-          : `<span class="t2-step is-next"><i class="t2-step-arrow">→</i><span>${hl(p)}</span></span>`
+          ? `<span class="t2-step">${hl(p, opts)}</span>`
+          : `<span class="t2-step is-next"><i class="t2-step-arrow">→</i><span>${hl(p, opts)}</span></span>`
       )
       .join("")}</span>`;
   }
 
   function renderRich(val, opts = {}) {
     if (val && typeof val === "object" && !Array.isArray(val)) {
-      const lead = val.lead ? `<p class="t2-rich-lead">${arrowSteps(val.lead)}</p>` : "";
+      const hasDetail = Boolean(val.body || (Array.isArray(val.points) && val.points.length));
+      const lead = val.lead ? `<p class="t2-rich-lead">${arrowSteps(val.lead, { noSrc: hasDetail })}</p>` : "";
       const body = val.body ? `<p class="t2-rich-body">${arrowSteps(val.body)}</p>` : "";
       const pts =
         Array.isArray(val.points) && val.points.length
           ? `<ul class="t2-rich-points">${val.points
               .map(
                 (pt) =>
-                  `<li>${pt.sub ? `<strong class="t2-rich-sub">${hlSrcOnly(pt.sub)}</strong><span class="t2-rich-sep">:</span> ` : ""}${arrowSteps(pt.text || "")}</li>`
+                  `<li>${pt.sub ? `<strong class="t2-rich-sub">${hlSrcOnly(pt.sub, { zone: "subFallback" })}</strong><span class="t2-rich-sep">:</span> ` : ""}${arrowSteps(pt.text || "")}</li>`
               )
               .join("")}</ul>`
           : "";
@@ -265,7 +364,7 @@
             }
           }
 
-          const inner = `${ci === 1 && ci !== lastIdx ? `<strong class="t2-td-strong">${hl(text)}</strong>` : cellBody(text)}${extra}`;
+          const inner = `${ci === 1 && ci !== lastIdx ? `<strong class="t2-td-strong">${hl(text, { noSrc: true })}</strong>` : cellBody(text)}${extra}`;
           return `<td data-label="${label}">${inner}</td>`;
         });
         return `<tr>${cells.join("")}</tr>`;
@@ -877,7 +976,7 @@
       const short = stripEraPrefix(a.name);
       return `
         <div class="t2-ag-detail">
-          ${a.summary ? `<p class="t2-ag-summary">${short !== it.name ? `<b>${esc(short)}</b> · ` : ""}${hl(a.summary)}</p>` : ""}
+          ${a.summary ? `<p class="t2-ag-summary">${short !== it.name ? `<b>${esc(short)}</b> · ` : ""}${hl(a.summary, { noSrc: true })}</p>` : ""}
           ${a.location ? `<p class="t2-ag-meta"><span class="t2-ag-meta-k">소재</span>${esc(a.location)}</p>` : ""}
         </div>`;
     };
@@ -1023,13 +1122,13 @@
               (p, i) => `
                 <div class="t2-cmp-card ${i === 0 ? "is-a" : "is-b"}">
                   <b>${esc(p.a)}</b>
-                  <span>${hl(p.b)}</span>
+                  <span>${hl(p.b, { noSrc: true })}</span>
                 </div>`
             )
             .join(`<span class="t2-cmp-vs" aria-hidden="true">vs</span>`)}
         </div>`;
     } else {
-      body = `<p>${arrowSteps(d)}</p>`;
+      body = `<p>${arrowSteps(d, { noSrc: true })}</p>`;
     }
     return `
       <div class="t2-trap">
@@ -1044,7 +1143,7 @@
         <span class="t2-sec-num num ${opts.warn ? "is-warn" : ""}" aria-hidden="true">${esc(num)}</span>
         <div class="t2-sec-titles">
           <h2>${esc(title)}</h2>
-          ${intro ? `<p>${hl(intro)}</p>` : ""}
+          ${intro ? `<p>${hl(intro, { noSrc: true })}</p>` : ""}
         </div>
       </div>`;
   }
@@ -1183,7 +1282,7 @@
             <span class="t2-tl-dot" aria-hidden="true"></span>
             <span class="t2-tl-meta num ${isYear ? "is-year" : "is-era"}">${metaTxt}</span>
             <strong class="t2-tl-name">${esc(p.main)}</strong>
-            <span class="t2-tl-text">${hl(step.text)}</span>
+            <span class="t2-tl-text">${hl(step.text, { noSrc: true })}</span>
           </li>`;
       })
       .join("");
@@ -1232,7 +1331,7 @@
           ? `
             <aside class="t2-callout">
               <div class="t2-callout-title">${IC.alert}<strong>${esc(sec.callout.label)}</strong></div>
-              <p>${arrowSteps(sec.callout.text)}</p>
+              <p>${arrowSteps(sec.callout.text, { noSrc: true })}</p>
               ${renderCalloutTimelines(sec.callout.timelines)}
             </aside>`
           : "";
@@ -1298,11 +1397,11 @@
               <div class="t2-clue-head">
                 <div class="t2-clue-kw">${String(c.keyword)
                   .split(/\s*·\s*/)
-                  .map((k) => `<span>${hlSrcOnly(k)}</span>`)
+                  .map((k) => `<span>${hlSrcOnly(k, { zone: "clues" })}</span>`)
                   .join('<i aria-hidden="true">·</i>')}</div>
                 ${c.freq != null ? freqBadge(c.freq, { compact: false }) : ""}
               </div>
-              <div class="t2-clue-desc">${hlSrcOnly(c.meaning)}</div>
+              <div class="t2-clue-desc">${hlSrcOnly(c.meaning, { zone: "cluesFallback" })}</div>
             </div>
             ${thumbsHtml}
           </div>`;
@@ -1354,7 +1453,7 @@
         <section class="t2-flow" id="sec-flow">
           <div class="t2-flow-head"><span class="t2-kicker">핵심 흐름 한눈에 보기</span></div>
           <ul class="t2-flow-list">
-            ${((note.tldr && note.tldr.summary) || []).map((s) => `<li>${arrowSteps(s)}</li>`).join("")}
+            ${((note.tldr && note.tldr.summary) || []).map((s) => `<li>${arrowSteps(s, { noSrc: true })}</li>`).join("")}
           </ul>
           <ol class="t2-timeline" aria-label="시대 흐름">${timelineHtml}</ol>
         </section>
