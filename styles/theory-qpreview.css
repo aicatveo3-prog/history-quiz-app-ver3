@@ -179,7 +179,7 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.t2-qp-back svg { fill: currentColor; stroke: none; width: 16px; height: 16px; }
+.t2-qp-back svg { width: 16px; height: 16px; }
 
 .t2-qp-body {
   flex: 1;
@@ -364,8 +364,8 @@
   cursor: pointer;
   box-shadow: var(--shadow-sm);
 }
-.t2-qp-nav:hover:not(:disabled) { border-color: var(--green); color: var(--green); }
-.t2-qp-nav:disabled { opacity: 0.3; cursor: default; box-shadow: none; }
+.t2-qp-nav:hover:not([aria-disabled="true"]) { border-color: var(--green); color: var(--green); }
+.t2-qp-nav[aria-disabled="true"] { opacity: 0.3; cursor: default; box-shadow: none; }
 .t2-qp-nav[hidden] { visibility: hidden; display: grid; }
 .t2-qp-nav svg { width: 22px; height: 22px; }
 
@@ -410,3 +410,177 @@
   .t2-qp-card,
   .t2-page .t2-freq[data-qp-ready] { transition: none; }
 }
+
+/* 함정 상자 제목 오른쪽의 기출 버튼 (상자 색에 맞춤) */
+.t2-trap-title > strong { flex: 1; min-width: 0; }
+.t2-page .t2-trap-title .t2-trap-q {
+  flex: none;
+  margin-left: auto;
+  border-color: var(--warn);
+  background-color: var(--bg-surface);
+  color: var(--warn);
+  white-space: nowrap;
+}
+.t2-page .t2-trap-title .t2-trap-q .t2-freq-go { background-color: var(--warn-bg); }
+.t2-page .t2-trap-title .t2-trap-q:hover,
+.t2-page .t2-trap-title .t2-trap-q:focus-visible {
+  border-color: var(--warn);
+  background-color: var(--warn);
+  color: var(--bg-surface);
+  outline-color: var(--warn);
+}
+@media (max-width: 720px) {
+  /* 좁은 화면: 제목이 눌리지 않게 버튼은 제목 아래 줄로 */
+  .t2-page .t2-trap-title { flex-wrap: wrap; }
+  .t2-trap-title > strong { flex: 1 1 calc(100% - 32px); }
+  .t2-page .t2-trap-title .t2-trap-q { margin-left: 26px; }
+}
+
+/* 관련 기출이 없는 것으로 확인한 버튼 */
+.t2-page .t2-freq.is-empty { display: none; }
+
+/* 크게 보기: 2 · 3문제 나란히 */
+dialog.t2-qp.is-multi {
+  width: 98vw;
+  height: 98vh;
+  height: 98dvh;
+}
+.t2-qp.is-multi .t2-qp-view {
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  gap: 6px;
+  padding: 6px;
+}
+.t2-qp.is-multi .t2-qp-nav { width: 40px; height: 40px; }
+.t2-qp.is-multi .t2-qp-imgs.is-multi {
+  flex-direction: row;
+  align-items: stretch;
+  gap: 8px;
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+}
+.t2-qp-slot {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  background: #fff;
+}
+.t2-qp.is-multi .t2-qp-slot > .t2-qp-imgs { padding: 6px; }
+.t2-qp-slot-cap {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 8px 7px;
+  border-top: 1px solid #e3e6ea;
+  color: #16203a;
+  font-size: 0.85rem;
+}
+.t2-qp-cols button[hidden] { display: none; }
+/* 문제 번호가 같은 높이에 오게 위로 맞춤 */
+/* align-self 가 없으면 사진이 칸 높이로 늘어나 높이 맞춤이 안 되어 아래가 잘림 */
+.t2-qp.is-multi .t2-qp-slot .ann-sheet { margin: 0 auto; align-self: flex-start; }
+.t2-qp.is-multi .t2-qp-slot > .t2-qp-imgs.is-fit:not(.is-ann) { justify-content: flex-start; }
+
+/* 해설 표시가 없는 공통 지문 문제: 지문 | 문제를 나란히 놓아 스크롤 없이 */
+@media (min-width: 721px) {
+  .t2-qp-imgs.is-pair:not(.is-ann) {
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    overflow: hidden;
+  }
+  .t2-qp-imgs.is-pair:not(.is-ann) img {
+    flex: 0 1 auto;
+    width: auto;
+    height: auto;
+    min-width: 0;
+    max-width: calc(50% - 5px);
+    max-height: 100%;
+    object-fit: contain;
+    object-position: top center;
+  }
+}
+.t2-qp-slot.is-blank { background: transparent; }
+/* 지문을 함께 쓰는 문제: 두 칸 폭 */
+.t2-qp-slot.is-wide { flex-grow: 2; }
+/* 나란히 볼 때는 다른 문제처럼 위에서부터 */
+.t2-qp.is-multi .t2-qp-slot .ann-passage { align-self: flex-start; }
+
+/* ---------- 조작 버튼을 진하게: 목록 · 해설/개수 선택 · 닫기 · 쪽 번호 ---------- */
+.t2-qp { --qp-on: #fff; } /* 초록 채움 위의 글자 */
+[data-theme="dark"] .t2-qp { --qp-on: #0f1614; }
+
+.t2-qp .t2-qp-back {
+  padding: 0 18px 0 14px;
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--qp-on);
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+.t2-qp .t2-qp-mode {
+  border: 1.5px solid var(--green);
+  background: var(--bg-surface);
+  font-size: 0.85rem;
+}
+.t2-qp .t2-qp-mode button { color: var(--green); font-weight: 800; }
+.t2-qp .t2-qp-mode button:hover { background: var(--green-soft); }
+.t2-qp .t2-qp-mode button[aria-pressed="true"] {
+  background: var(--green);
+  color: var(--qp-on);
+  box-shadow: none;
+}
+.t2-qp .t2-qp-close {
+  border-color: var(--ink-primary);
+  background: var(--ink-primary);
+  color: var(--bg-surface);
+}
+.t2-qp .t2-qp-close svg { stroke-width: 2.6; }
+.t2-qp .t2-qp-back:hover,
+.t2-qp .t2-qp-close:hover { filter: brightness(1.2); }
+.t2-qp .t2-qp-back:hover { background: var(--green); }
+.t2-qp .t2-qp-close:hover { background: var(--ink-primary); }
+.t2-qp .t2-qp-back:focus-visible,
+.t2-qp .t2-qp-close:focus-visible,
+.t2-qp .t2-qp-mode button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+.t2-qp .t2-qp-cap { align-items: center; }
+.t2-qp .t2-qp-cap .num {
+  padding: 2px 18px;
+  border-radius: 999px;
+  background: var(--green);
+  color: var(--qp-on);
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+/* ---------- 첫·마지막 페이지 안내: 아래 가운데에 옅게 떴다가 사라짐 ---------- */
+.t2-qp-view { position: relative; }
+.t2-qp-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 64px;
+  z-index: 5;
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink-primary) 74%, transparent);
+  color: var(--bg-surface);
+  font-size: 0.92rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.t2-qp-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 720px) { .t2-qp-toast { bottom: 118px; } }
+@media (prefers-reduced-motion: reduce) { .t2-qp-toast { transition: none; transform: translate(-50%, 0); } }

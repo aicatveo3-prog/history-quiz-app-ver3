@@ -53245,10 +53245,10 @@
       "slug": "modern",
       "name": "개항기 · 대한제국",
       "range": "1863 ~ 1910",
-      "count": 966,
+      "count": 967,
       "countsByKind": {
         "stimulus": 142,
-        "choice": 758,
+        "choice": 759,
         "artifact": 1,
         "choice-symbol": 65
       },
@@ -63867,10 +63867,10 @@
         {
           "id": "07-7",
           "name": "애국 계몽 운동과 근대 문물 · 언론 · 교육 · 경제 구국",
-          "count": 256,
+          "count": 257,
           "countsByKind": {
             "stimulus": 29,
-            "choice": 212,
+            "choice": 213,
             "choice-symbol": 15
           },
           "items": [
@@ -64769,7 +64769,7 @@
               "number": 38,
               "questionId": "79-38",
               "sourceLabel": "제79회 38번 ①",
-              "text": "일본의 토지 침탈에 맞서 농광 회사가 설립되었다.",
+              "text": "함경도와 황해도에서 방곡령이 선포되었다.",
               "parentTheme": "08-7",
               "movedFromParent": true,
               "choiceIndex": 1,
@@ -64784,10 +64784,25 @@
               "number": 38,
               "questionId": "79-38",
               "sourceLabel": "제79회 38번 ②",
-              "text": "흐닝국 중앙 총상회의 상권 수호 운동이 전개되었다.",
+              "text": "일본의 토지 침탈에 맞서 농광 회사가 설립되었다.",
               "parentTheme": "08-7",
               "movedFromParent": true,
               "choiceIndex": 2,
+              "isAnswer": false
+            },
+            {
+              "atomId": "q:79-38:c3",
+              "kind": "choice",
+              "era": "07",
+              "theme": "07-7",
+              "examId": 79,
+              "number": 38,
+              "questionId": "79-38",
+              "sourceLabel": "제79회 38번 ③",
+              "text": "황국 중앙 총상회의 상권 수호 운동이 전개되었다.",
+              "parentTheme": "08-7",
+              "movedFromParent": true,
+              "choiceIndex": 3,
               "isAnswer": false
             },
             {
@@ -67694,10 +67709,10 @@
       "slug": "colonial",
       "name": "일제 강점기",
       "range": "1910 ~ 1945",
-      "count": 913,
+      "count": 912,
       "countsByKind": {
         "stimulus": 162,
-        "choice": 726,
+        "choice": 725,
         "choice-symbol": 25
       },
       "themes": [
@@ -68524,18 +68539,18 @@
               "isAnswer": false
             },
             {
-              "atomId": "q:79-38:c3",
+              "atomId": "q:79-38:c4",
               "kind": "choice",
               "era": "08",
               "theme": "08-1",
               "examId": 79,
               "number": 38,
               "questionId": "79-38",
-              "sourceLabel": "제79회 38번 ③",
-              "text": "회사 설립 시 총독의 허기를 받도록 히는 회사령이 공포되었다.",
+              "sourceLabel": "제79회 38번 ④",
+              "text": "회사 설립 시 총독의 허가를 받도록 하는 회사령이 공포되었다.",
               "parentTheme": "08-7",
               "movedFromParent": true,
-              "choiceIndex": 3,
+              "choiceIndex": 4,
               "isAnswer": false
             },
             {
@@ -76250,10 +76265,10 @@
         {
           "id": "08-7",
           "name": "사회 · 노동 · 농민 · 형평 운동과 민족 문화 수호",
-          "count": 214,
+          "count": 213,
           "countsByKind": {
             "stimulus": 39,
-            "choice": 175
+            "choice": 174
           },
           "items": [
             {
@@ -77028,21 +77043,6 @@
               "isAnswer": true
             },
             {
-              "atomId": "q:79-38:c4",
-              "kind": "choice",
-              "era": "08",
-              "theme": "08-7",
-              "examId": 79,
-              "number": 38,
-              "questionId": "79-38",
-              "sourceLabel": "제79회 38번 ④",
-              "text": "일본인 감독의 한국인 노동자 구타 사건을 계기로 원산 총파업이",
-              "parentTheme": "08-7",
-              "movedFromParent": false,
-              "choiceIndex": 4,
-              "isAnswer": false
-            },
-            {
               "atomId": "q:79-38:c5",
               "kind": "choice",
               "era": "08",
@@ -77051,7 +77051,7 @@
               "number": 38,
               "questionId": "79-38",
               "sourceLabel": "제79회 38번 ⑤",
-              "text": "일어났다.",
+              "text": "일본인 감독의 한국인 노동자 구타 사건을 계기로 원산 총파업이 일어났다.",
               "parentTheme": "08-7",
               "movedFromParent": false,
               "choiceIndex": 5,

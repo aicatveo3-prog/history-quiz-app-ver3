@@ -18,7 +18,11 @@ import json
 import os
 import re
 import sys
+import unicodedata
 from difflib import SequenceMatcher
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import snap_rects  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "pipeline", "annotations_src")
@@ -70,6 +74,30 @@ def load_exams():
     return out
 
 
+def load_passages():
+    """{문제: 여러 문제가 함께 보는 지문 사진 경로}"""
+    out = {}
+    for f in glob.glob(os.path.join(ROOT, "data", "exams", "exam-*.json")):
+        e = json.load(open(f, encoding="utf-8"))
+        for sp in e.get("sharedPassages", []):
+            for n in sp.get("questions", []):
+                out[f"{e['id']}-{int(n):02d}"] = sp["image"]
+    return out
+
+
+def load_extra():
+    """extra-marks.txt → {문제: [파란 네모만 더하는 표시]} (설명은 "-" : 화면이 줄을 만들지 않음)"""
+    out = {}
+    path = os.path.join(SRC, "extra-marks.txt")
+    if os.path.exists(path):
+        for raw in open(path, encoding="utf-8"):
+            p = [x.strip() for x in raw.split("|")]
+            if raw.startswith("#") or len(p) < 3 or not re.match(r"^(s|c[1-5])$", p[1]):
+                continue
+            out.setdefault(p[0], []).append({"at": p[1], "kw": p[2], "note": "-", "extra": True})
+    return out
+
+
 # ---------- OCR 단어 목록 ----------
 def words_of(ocr):
     ws = []
@@ -111,6 +139,43 @@ def char_rects(ws, a, b, start, end):
     return [[round(r[0]), round(r[1]), round(r[2] - r[0]), round(r[3] - r[1])] for _, r in sorted(rects.items())]
 
 
+def widen(words, st, en, head, tail):
+    """[st, en) 를 앞으로 head, 뒤로 tail 글자까지 넓힘. 띄어 쓴 다른 낱말로는 넘어가지 않음"""
+    owner = [w for w in words for _ in w["n"]]
+
+    def joined(i, j):  # 글자 i, j 가 붙어 있는 낱말인가
+        a, b = owner[i], owner[j]
+        return a is b or (a["line"] == b["line"] and b["x"] - (a["x"] + a["w"]) < 0.15 * a["h"])
+
+    for _ in range(head):
+        if st > 0 and joined(st - 1, st):
+            st -= 1
+    for _ in range(tail):
+        if en < len(owner) and joined(en - 1, en):
+            en += 1
+    return st, en
+
+
+def stretch(words, a, b, st, en, rect, kw, head, tail):
+    """OCR이 한 글자를 두 글자로 읽는 등(감→7남) 글자 수 비례가 어긋난 경우: 같은 줄의 평균 글자 폭만큼 넓힘"""
+    part = words[a : b + 1]
+    owner = [w for w in part for _ in w["n"]]
+    first, last = owner[min(st, len(owner) - 1)], owner[max(0, min(en, len(owner)) - 1)]
+    others = sorted(w["w"] / len(w["n"]) for w in words if w["line"] == first["line"] and len(w["n"]) >= 2 and w is not first and w is not last)
+    if not others:
+        return rect
+    cw = others[len(others) // 2]
+    need = round(cw * (len(nrm(kw)) + 0.25 * kw.strip().count(" ")))
+    x, y, w, h = rect
+    if w >= need * 0.95:
+        return rect
+    if tail >= head:
+        right = min(x + need, round(last["x"] + last["w"]))
+        return [x, y, max(w, right - x), h]
+    left = max(x + w - need, round(first["x"]))
+    return [min(x, left), y, x + w - min(x, left), h]
+
+
 def find_phrase(ws, kw, idx_range=None):
     """핵심어를 단어 묶음에서 찾기 → (점수, 사각형들)"""
     nk = nrm(kw)
@@ -135,13 +200,101 @@ def find_phrase(ws, kw, idx_range=None):
         if cover >= 0.75 and blocks:
             st, en = blocks[0].a, blocks[-1].a + blocks[-1].size
             if en - st <= len(nk) * 1.6:
+                # OCR이 앞 · 뒤 글자를 잘못 읽어도(바퀴→바귀) 핵심어 길이만큼 칠함
+                head = blocks[0].b
+                tail = len(nk) - (blocks[-1].b + blocks[-1].size)
+                full_st, full_en = widen(sub[a : b + 1], st, en, head, tail)
                 score = 0.9 * cover - 0.001 * (len(s) - len(nk))
+                if full_en - full_st < en - st + head + tail:
+                    score -= 0.05  # 모자란 글자까지 담는 더 긴 묶음을 먼저
                 if score > best[0]:
-                    best = (score, (a, b, st, en))
+                    best = (score, (a, b, full_st, full_en, head, tail))
     if not best[1]:
         return 0, []
-    a, b, st, en = best[1]
-    return best[0], char_rects(sub, a, b, st, en)
+    a, b, st, en = best[1][:4]
+    rects = char_rects(sub, a, b, st, en)
+    if len(best[1]) == 6 and len(rects) == 1 and (best[1][4] or best[1][5]):
+        rects = [stretch(sub, a, b, st, en, rects[0], kw, best[1][4], best[1][5])]
+    # 줄이 바뀐 낱말이면 다음 줄은 왼쪽에서 시작함 — 오른쪽 다른 칸의 글자가 섞인 것은 버림
+    kept = rects[:1]
+    for r in rects[1:]:
+        if r[0] <= kept[-1][0] + kept[-1][2]:
+            kept.append(r)
+    return best[0], kept
+
+
+def find_by_text(ws, rng, text, kw):
+    """OCR이 핵심어를 잘못 읽었을 때: 검수된 선지 문장과 OCR 글자를 맞춰 핵심어 자리를 계산.
+    단어 상자 폭은 정확하므로, 각 상자에 실제 글자를 나눠 담은 뒤 그 안에서 위치를 잡음 (글자가 빠져도 맞음)"""
+    correct, nk = nrm(re.sub(r"^[①-⑤]\s*", "", text)), nrm(kw)
+    i = correct.find(nk)
+    if not nk or i < 0:
+        return []
+    lo, hi = rng
+    while lo > 0 and ws[lo - 1]["line"] == ws[rng[0]]["line"]:
+        lo -= 1
+    words = [w for w in ws[lo : hi + 1] if w["n"]]
+    seen = "".join(w["n"] for w in words)
+    sm = SequenceMatcher(None, seen, correct, autojunk=False)
+    if sm.ratio() < 0.6:
+        return []
+    ops = sm.get_opcodes()
+
+    def to_correct(pos):
+        """OCR 글자 경계 → 실제 문장의 글자 경계 (빠진 글자는 앞 단어에 붙임)"""
+        out = 0
+        for _, i1, i2, j1, j2 in ops:
+            if i1 < pos < i2:
+                return j1 + round((pos - i1) * (j2 - j1) / (i2 - i1))
+            if i2 <= pos:
+                out = j2
+        return out
+
+    fixed, p = [], 0
+    for k, w in enumerate(words):
+        a, b = to_correct(p) if k else 0, to_correct(p + len(w["n"]))
+        if k == len(words) - 1:
+            b = max(b, len(correct)) if b >= len(correct) - 2 else b
+        fixed.append({**w, "n": correct[a:b]})
+        p += len(w["n"])
+    # fixed 를 이어 붙인 문자열에서의 핵심어 위치
+    joined = "".join(w["n"] for w in fixed)
+    j = joined.find(nk)
+    if j < 0:
+        return []
+    return char_rects(fixed, 0, len(fixed) - 1, j, j + len(nk))
+
+
+def jamo(s):
+    """한글을 자모로 풀어 씀 — OCR 오독은 대개 받침 · 모음 하나 차이(흑→혹, 읍→음)"""
+    return unicodedata.normalize("NFD", s)
+
+
+def find_by_jamo(ws, a, b, kw, need=0.7):
+    """글자 단위로는 못 찾을 때, 자모가 가장 비슷한 자리를 찾음 (범위: 단어 a..b)"""
+    nk = nrm(kw)
+    if len(nk) < 2:
+        return []
+    jk = jamo(nk)
+    best = (0, None)
+    for i, j, s in windows(ws[a : b + 1], 6):
+        if len(s) > len(nk) * 3 + 8:
+            continue
+        for size in (len(nk), len(nk) + 1, len(nk) - 1):
+            for st in range(0, len(s) - size + 1):
+                part = s[st : st + size]
+                r = SequenceMatcher(None, jamo(part), jk, autojunk=False).ratio()
+                r -= 0.001 * (len(s) - size) + (0.02 if size != len(nk) else 0)
+                if r > best[0]:
+                    best = (r, (i, j, st, st + size))
+    if best[0] < need:
+        return []
+    i, j, st, en = best[1]
+    part = ws[a : b + 1]
+    rects = char_rects(part, i, j, st, en)
+    if len(rects) == 1 and en - st < len(nk):
+        rects = [stretch(part, i, j, st, en, rects[0], kw, 0, 1)]
+    return rects
 
 
 def find_choice(ws, text):
@@ -163,7 +316,12 @@ def build(era):
     src = parse_src(os.path.join(SRC, f"era-{era}.txt"))
     ocr = json.load(open(os.path.join(SRC, f"ocr-{era}.json"), encoding="utf-8-sig"))
     choices, exams = load_choices(), load_exams()
+    shared = load_passages()
+    extra = load_extra()
     result, report = {}, []
+    # 사진에서 글자를 읽지 못한 곳은 사람이 위치를 지정 ("문제|위치|핵심어": {"r": 문제 사진, "pr": 공통 지문 사진})
+    ov_path = os.path.join(SRC, "rect-overrides.json")
+    overrides = json.load(open(ov_path, encoding="utf-8")) if os.path.exists(ov_path) else {}
     for qid, marks in src.items():
         q = exams.get(qid)
         o = ocr.get(qid)
@@ -194,7 +352,7 @@ def build(era):
         margin = lefts[len(lefts) // 2] if lefts else 0  # 가운데 값 (튀는 OCR 조각 무시)
         out_marks = []
         find = next((m for m in marks if m["at"] == "a"), None)
-        marks = [m for m in marks if m["at"] != "a"]
+        marks = [m for m in marks if m["at"] != "a"] + extra.get(qid, [])  # 더하는 표시는 항상 뒤에
         for m in marks:
             at, kw = m["at"], m["kw"]
             rects, score, pin = [], 0, None
@@ -232,6 +390,13 @@ def build(era):
                 if rng:
                     if not rects:
                         score, rects = find_phrase(ws, kw, rng)
+                    if score < 0.99:  # 오독이 있으면 검수된 선지 문장으로 위치를 다시 계산
+                        better = find_by_text(ws, rng, (choices.get(qid) or {}).get(at, ""), kw)
+                        if better:
+                            rects, score = better, 0.95
+                    if not rects:
+                        rects = find_by_jamo(ws, rng[0], rng[1], kw)
+                        score = 0.85 if rects else 0
                     if not rects:  # 핵심어를 못 찾으면 선지 전체
                         rects = char_rects(ws, rng[0], rng[1], 0, 10**6)
                         score = 0.5
@@ -247,9 +412,19 @@ def build(era):
                 score, rects = find_phrase(ws, kw, (0, max(0, first_choice - 1)))
                 if not rects:
                     score, rects = find_phrase(ws, kw)
-            if not rects:
+                if not rects and len(nrm(kw)) >= 3:  # 지문은 범위가 넓으므로 더 비슷할 때만
+                    rects = find_by_jamo(ws, 0, max(0, first_choice - 1), kw, 0.8)
+                    score = 0.85 if rects else 0
+            over = overrides.get(f"{qid}|{at}|{kw}") or {}
+            if m.get("extra") and not over and (not rects or score <= 0.5 or m.get("mismatch")):
+                report.append(f"{qid} {at} '{kw}' (더하는 표시) 위치 못 찾음")
+                continue  # 선지 전체를 칠하지 않고 건너뜀
+            if over.get("r"):
+                rects, score = over["r"], 1.0
+                pin = pin if at.startswith("c") and pin else ["c", rects[0][0] - 3, rects[0][1] - 3]
+            if not rects and not over.get("pr"):
                 report.append(f"{qid} {at} '{kw}' 위치 못 찾음")
-            elif not pin:
+            elif rects and not pin:
                 # 지문 핀: 단어 왼쪽 위 모서리
                 pin = ["c", rects[0][0] - 3, rects[0][1] - 3]
             if rects and at.startswith("c") and (choices.get(qid) or {}).get(at, "").startswith("[이미지]"):
@@ -257,6 +432,14 @@ def build(era):
                 pin = ["c", rects[0][0] - 3, rects[0][1] - 3]
             ans = at == f"c{q['answer']}"
             out_marks.append({"at": at, "kw": kw, "note": m["note"], "ans": ans, "r": rects, "p": pin, "s": round(score, 2)})
+            if over.get("pr"):
+                out_marks[-1]["pr"] = over["pr"]
+        # 좌우 끝을 사진 속 글자 틈에 맞춤 (화면은 좌우 여백 없이 이 좌표대로 그림)
+        data_dir = os.path.join(ROOT, "data")
+        passage = shared.get(qid)
+        snap_rects.snap_marks(
+            qid, out_marks, os.path.join(data_dir, q["image"]), os.path.join(data_dir, passage) if passage else None
+        )
         result[qid] = {"w": q["width"], "h": q["height"], "m": out_marks}
         # 찾는 것 → 답, 그리고 정답 선지(문장 · 사진 속 줄 위치)
         ac = f"c{q['answer']}"
@@ -283,6 +466,11 @@ def build(era):
             "L": ans_rects,
             "x0": (ans_pin[1] - 24) if ans_pin else (ans_rects[0][0] - 36 if ans_rects else None),
         }
+        # 자동 계산이 틀린 정답 테두리는 사람이 지정 ("문제|ans": {"L": 줄별 사각형, "x0": 왼쪽 끝})
+        fix = overrides.get(f"{qid}|ans")
+        if fix:
+            ans_rects = result[qid]["f"]["L"] = fix["L"]
+            result[qid]["f"]["x0"] = fix["x0"]
         if not find:
             report.append(f"{qid}: 찾는 것(a) 메모 없음")
         if not ans_rects:

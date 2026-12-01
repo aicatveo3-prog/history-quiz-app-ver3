@@ -284,7 +284,9 @@
 .ann-hl.is-rel {
   background: rgba(47, 111, 222, 0.16);
   mix-blend-mode: normal;
-  box-shadow: 0 0 0 clamp(1.5px, 0.4cqw, 2.5px) #2f6fde;
+  /* 테두리 선의 가운데가 네모 끝(글자 틈)에 오게 — 바깥으로만 그리면 옆 글자를 덮음 */
+  --rel-line: clamp(0.75px, 0.18cqw, 1.1px);
+  box-shadow: 0 0 0 var(--rel-line) #2f6fde, inset 0 0 0 var(--rel-line) #2f6fde;
 }
 .ann-pin.is-rel {
   background: #2f6fde;
@@ -323,4 +325,275 @@
 @container (min-width: 820px) {
   .ann-wrap .ann-rel { padding: 13px 18px; }
   .ann-wrap .ann-rel ol { gap: 8px; }
+}
+
+/* ================= 사진 벌려 끼우기 =================
+   원본 사진을 가로 흰 줄에서 나눠 보여 주고, 그 사이 · 선지 옆에 해설을 넣음.
+   글자 크기는 사진 폭에 비례 (사진 폭 814 기준 21px = 2.58cqw) */
+.ann-inline {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden; /* 사진 + 해설을 줄여서 항상 한 화면에 */
+  display: flex;
+}
+.ann-sheet {
+  flex: none;
+  position: relative;
+  margin: auto;
+  container-type: inline-size;
+  background: #fff;
+  color: #16203a;
+}
+.ann-sheet > * {
+  font-size: 2.58cqw;
+  line-height: 1.4;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+.ann-slice {
+  position: relative;
+  width: 100%;
+}
+.ann-slice > span {
+  position: absolute;
+  pointer-events: none;
+}
+.ann-slice > .ann-crop {
+  inset: 0;
+  overflow: hidden; /* 이 조각에 해당하는 부분만 */
+}
+.ann-inline .ann-crop > img {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  object-fit: fill;
+}
+.ann-slice .ann-ansbox {
+  border-width: 0.37cqw;
+  border-radius: 1.2cqw;
+}
+
+.ann-tip,
+.ann-line {
+  --c: #d92d20;
+  --bg: #fff1f0;
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  color: var(--c);
+}
+.ann-slice > .ann-tip {
+  transform: translateY(-50%);
+  white-space: nowrap;
+}
+.ann-tip b {
+  min-width: 0;
+  padding: 0.04em 0.34em;
+  border: 1px solid currentColor;
+  border-radius: 0.45em;
+  background: var(--bg);
+  font-weight: 800;
+}
+.ann-tip.is-ans,
+.ann-line.is-sum,
+.ann-line.is-ans-line {
+  --c: #1f8a5b;
+  --bg: #e4f5eb;
+}
+.ann-tip.is-rel,
+.ann-line.is-rel {
+  --c: #2f6fde;
+  --bg: #e8f0fd;
+}
+.ann-arrow {
+  flex: none;
+  position: relative;
+  width: 1.15em;
+  height: 0.12em;
+  background: currentColor;
+}
+.ann-arrow::after {
+  content: "";
+  position: absolute;
+  right: -0.04em;
+  top: 50%;
+  transform: translateY(-50%);
+  border-style: solid;
+  border-width: 0.28em 0 0.28em 0.46em;
+  border-color: transparent transparent transparent currentColor;
+}
+.ann-band {
+  display: grid;
+  gap: 0.35em;
+  padding: 0.35em 2% 0.45em 6.1%;
+}
+.ann-line em {
+  flex: 0 1 auto;
+  padding: 0.02em 0.3em;
+  border-radius: 0.28em;
+  background: #fff0a5;
+  color: #16203a;
+  font-style: normal;
+}
+.ann-line b {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-weight: 800;
+}
+.ann-line.is-rel em { background: #dce8ff; }
+.ann-line.is-sum em,
+.ann-line.is-ans-line em {
+  background: var(--bg);
+  color: var(--c);
+}
+
+/* 한 화면에 크게 보이도록, 이 화면일 때는 창을 키우고 위 · 아래 여백을 줄임 */
+.t2-qp:has(.ann-inline) {
+  width: min(98vw, 1320px);
+  height: 98vh;
+  height: 98dvh;
+}
+.t2-qp:has(.ann-inline) .t2-qp-head { padding-block: 6px; }
+.t2-qp:has(.ann-inline) .t2-qp-titles {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 12px;
+}
+.t2-qp:has(.ann-inline) .t2-qp-titles strong { flex: none; max-width: 60%; }
+.t2-qp:has(.ann-inline) .t2-qp-sub {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.t2-qp:has(.ann-inline) .t2-qp-view { padding-block: 6px; }
+.t2-qp:has(.ann-inline) .t2-qp-stage { gap: 4px; }
+.t2-qp:has(.ann-inline) .t2-qp-imgs { padding-block: 4px; }
+
+/* 그림 선지: 정답 · 관련 그림 테두리와 그림 아래 해설 */
+.ann-slice > .ann-cell {
+  border: 0.37cqw solid #1f8a5b;
+  border-radius: 1.2cqw;
+}
+.ann-slice > .ann-cell.is-ans { background: rgba(31, 138, 91, 0.08); }
+.ann-slice > .ann-cell.is-rel {
+  border-color: #2f6fde;
+  background: rgba(47, 111, 222, 0.08);
+}
+.ann-caps {
+  display: flex;
+  align-items: flex-start;
+  padding-bottom: 0.3em;
+}
+/* 그림 문제는 세로로 길어 전체가 많이 줄어드므로 해설 글자를 더 크게 (폭 814 기준 25px) */
+.ann-sheet.is-pic > * { font-size: 3.07cqw; }
+.ann-cap {
+  flex: none;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.2em;
+  line-height: 1.25;
+  overflow-wrap: anywhere; /* 아주 긴 이름은 칸 안에서 끊음 */
+}
+.ann-capline { grid-template-columns: minmax(0, 1fr); }
+.ann-capline {
+  --c: #d92d20;
+  --bg: #fff1f0;
+  display: grid;
+  justify-items: start;
+  gap: 0.15em;
+  color: var(--c);
+}
+.ann-capline.is-ans { --c: #1f8a5b; --bg: #e4f5eb; }
+.ann-capline.is-rel { --c: #2f6fde; --bg: #e8f0fd; }
+.ann-capline em {
+  padding: 0 0.3em;
+  border-radius: 0.28em;
+  background: #fff0a5;
+  color: #16203a;
+  font-style: normal;
+}
+.ann-capline.is-rel em { background: #dce8ff; }
+.ann-capline span {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35em;
+}
+.ann-capline .ann-arrow {
+  margin-top: 0.62em;
+  width: 0.8em;
+}
+.ann-capline b {
+  min-width: 0;
+  padding: 0 0.3em;
+  border: 1px solid currentColor;
+  border-radius: 0.4em;
+  background: var(--bg);
+  font-weight: 800;
+}
+
+/* 공통 지문 문제: 지문 | 문제 두 칸 */
+.ann-shared {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  gap: 14px;
+  container-type: size; /* 지문 사진 폭을 칸의 폭 · 높이로 계산 */
+}
+.ann-passage {
+  position: relative;
+  flex: none; /* 폭은 화면이 정해 줌 — 높이는 원본 비율대로 (눌려 보이지 않게) */
+  align-self: center;
+  height: auto;
+  min-width: 0;
+}
+.ann-passage > img {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+}
+.ann-passage > span {
+  position: absolute;
+  pointer-events: none;
+}
+.ann-qside { min-width: 0; }
+.t2-qp-imgs .ann-qside > img.ann-qplain {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* 해설을 켜고 끌 때 지문 사진이 칸을 넘지 않게 */
+.ann-passage { container-type: normal; }
+
+.ann-under { padding: 0 2% 0.25em 9.8%; }
+
+/* 목록형 해설을 한 화면에 맞출 때 (크게 보기, 넓은 화면) */
+.ann-host.is-fitting {
+  min-width: 0;
+  overflow: hidden;
+  align-items: flex-start;
+}
+/* 스크롤바가 생기면 줄 바꿈이 달라져 맞춤 계산이 어긋남 */
+.ann-wrap.is-fitted .ann-legend { overflow: hidden; }
+@container (max-width: 819.98px) {
+  .ann-wrap.is-fitted .ann-legend {
+    max-height: none;
+    overflow: visible;
+  }
+}
+/* 칸이 어느 정도 넓으면 목록을 두 줄로 나눠 높이를 줄임 (사진과 글자가 커짐) */
+@container (min-width: 560px) and (max-width: 819.98px) {
+  .ann-wrap.is-fitted .ann-legend ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 14px;
+  }
 }

@@ -61,6 +61,14 @@ VERIFIED_TEXT_CHOICES: dict[str, list[str]] = {
     "65-26": ORD4_A,
     "67-47": ORD4_B,
     "69-47": ORD4_B,
+    # OCR dropped choice 1 and split choice 5 over two lines, shifting every choice by one
+    "79-38": [
+        "함경도와 황해도에서 방곡령이 선포되었다.",
+        "일본의 토지 침탈에 맞서 농광 회사가 설립되었다.",
+        "황국 중앙 총상회의 상권 수호 운동이 전개되었다.",
+        "회사 설립 시 총독의 허가를 받도록 하는 회사령이 공포되었다.",
+        "일본인 감독의 한국인 노동자 구타 사건을 계기로 원산 총파업이 일어났다.",
+    ],
     # Multi-line shared-passage text question
     "66-30": [
         "(가) - 만권당에서 원의 학자들과 교유하였으며, 성리학의 보급에 기여하였다.",

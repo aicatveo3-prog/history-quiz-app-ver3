@@ -1,8 +1,11 @@
 /**
  * 이론정리 출제 횟수 배지(예: "15회 최다")를 누르면 관련 기출 문제를 한 화면에 미리보기
- * - 풀이는 없고 문제 사진만 보여 줍니다. 사진을 누르면 크게 보이고, ← → 키로 이동합니다.
+ * - 풀이는 없고 문제 사진만 보여 줍니다. 배지를 누르면 문제가 바로 보이고(← → 키로 이동),
+ *   왼쪽 위 '← 목록'(또는 Esc)으로 목록에 가서 다른 문제를 고를 수 있습니다.
  * - 배지에는 문제 목록이 없어서, 항목의 핵심어(제목 · 형광펜 단어 · 유적/키워드 이름)로
  *   그 시대 기출 지문 · 선지를 찾아 관련 문제를 모읍니다. 유물 카드는 유물 DB의 문제 목록을 그대로 씁니다.
+ * - 크게 보기는 넓은 화면에서 한 번에 1 · 2 · 3문제를 나란히 볼 수 있습니다 (고른 값은 기억).
+ *   첫·마지막 페이지에서 더 넘기려 하면 안내 문구를 잠깐 띄웁니다.
  * - theory.js와 분리된 파일입니다.
  */
 (() => {
@@ -25,7 +28,8 @@
   const loadExam = (examId) =>
     loadScript(`data/bundle/exam-${examId}.js`, () => !!(window.__KHPT_EXAMS__ && window.__KHPT_EXAMS__[examId]));
   const loadBadgeMap = () =>
-    loadScript("data/annotations/badge-map.js", () => !!window.__KHPT_BADGE_MAP__);
+    // 배지 연결표는 자주 고치므로 페이지를 열 때마다 새로 받음 (브라우저에 남은 예전 파일 방지)
+    loadScript(`data/annotations/badge-map.js?t=${Date.now()}`, () => !!window.__KHPT_BADGE_MAP__);
 
   const norm = (s) => String(s || "").replace(/\s+/g, "");
   const mapNorm = (s) =>
@@ -162,6 +166,7 @@
       pick({ box: ".t2-sm-row", name: "b" }) ||
       pick({ box: ".t2-art", name: ".t2-art-name" }) ||
       pick({ box: ".t2-cmp", name: ".t2-cmp-top b" }) ||
+      pick({ box: ".t2-trap-title", name: "strong" }) ||
       "관련 기출"
     );
   }
@@ -170,13 +175,20 @@
   const usable = (badge) =>
     badge.closest(".t2-page") &&
     !badge.closest(SKIP) &&
-    !!badge.closest(".t2-def, .t2-clue, .t2-sm-row, .t2-art, .t2-cmp");
+    !!badge.closest(".t2-def, .t2-clue, .t2-sm-row, .t2-art, .t2-cmp, .t2-trap-title");
 
   let curGroups = []; // 지금 연 배지의 핵심어 (단서 표시에서 관련 것만 고를 때 사용)
   let curRel = null; // 지금 연 배지의 '관련 줄' (badge-map.js 의 m: {문제: ["a","c3","s:단어"]})
 
+  const trapKey = (title, topic) => {
+    const s = title.querySelector("strong");
+    return s ? `${topic.id}|trap|${mapNorm(cleanText(s))}` : null;
+  };
+
   function badgeKeyFor(badge, topic) {
     if (!topic) return null;
+    const trap = badge.closest(".t2-trap-title");
+    if (trap) return trapKey(trap, topic);
     const def = badge.closest(".t2-def");
     if (def) {
       const el = def.querySelector(".t2-def-term");
@@ -193,7 +205,7 @@
       return b ? `${topic.id}|sm|${mapNorm(cleanText(b))}` : null;
     }
     const cmp = badge.closest(".t2-cmp");
-    if (cmp && !cmp.querySelector("img")) {
+    if (cmp) {
       const b = cmp.querySelector(".t2-cmp-top b");
       return b ? `${topic.id}|cmp|${mapNorm(cleanText(b))}` : null;
     }
@@ -205,6 +217,9 @@
     if (!bm) return null;
     const key = badgeKeyFor(badge, topic);
     if (!key || !Object.prototype.hasOwnProperty.call(bm, key)) return null;
+    // 사진 비교 버튼은 배정을 마친 항목(img 표시)만 지도를 쓰고, 나머지는 유물 DB의 문제 목록
+    const cmp = badge.closest(".t2-cmp");
+    if (cmp && cmp.querySelector("img") && !bm[key].img) return null;
     return bm[key];
   }
 
@@ -212,10 +227,19 @@
     curGroups = [];
     curRel = null;
     const fromArt = artifactQuestions(badge);
+    const topic = topicInfo();
     if (fromArt && !badge.closest(".t2-def, .t2-clue, .t2-sm-row")) {
+      try {
+        await loadBadgeMap();
+        const mapped = lookupMapped(badge, topic);
+        if (mapped && mapped.img && (mapped.c.length || mapped.r.length)) {
+          curGroups = keywordsFor(badge, topic);
+          curRel = mapped.m || null;
+          return { core: mapped.c.slice(), ref: mapped.r.slice() };
+        }
+      } catch (_) {}
       return { core: fromArt, ref: [] };
     }
-    const topic = topicInfo();
     if (!topic) return { core: [], ref: [] };
     curGroups = keywordsFor(badge, topic);
 
@@ -223,7 +247,7 @@
     try {
       await loadBadgeMap();
       const mapped = lookupMapped(badge, topic);
-      if (mapped && (mapped.c.length || mapped.r.length)) {
+      if (mapped && (mapped.c.length || mapped.r.length || mapped.done)) {
         curRel = mapped.m || null;
         return { core: mapped.c.slice(), ref: mapped.r.slice() };
       }
@@ -272,11 +296,27 @@
   let dlg = null;
   let items = [];
   let cur = -1;
+  let subBase = ""; // 제목 아래 설명의 앞부분 (화면에 따라 뒤에 사용법을 붙임)
+  let openSeq = 0; // 문제를 찾는 동안 창을 닫거나 다른 배지를 누르면 늦은 결과는 버림
+  const setSub = (hint) => {
+    if (subBase) dlg.querySelector(".t2-qp-sub").textContent = `${subBase} · ${hint}`;
+  };
   const MODE_KEY = "khpt_ann_mode";
   let annMode = "all"; // 해설 보기(all) / 해설 끄기(off)
   try {
     if (localStorage.getItem(MODE_KEY) === "off") annMode = "off";
   } catch (_) {}
+
+  // 한 번에 볼 문제 수: 고른 값(colsPref)을 화면 폭이 허락하는 만큼만 사용
+  const COLS_KEY = "khpt_qp_cols";
+  let colsPref = 1;
+  try {
+    colsPref = Math.min(3, Math.max(1, Number(localStorage.getItem(COLS_KEY)) || 1));
+  } catch (_) {}
+  const maxCols = () => (window.innerWidth >= 1360 ? 3 : window.innerWidth >= 960 ? 2 : 1);
+  const colsNow = () => Math.max(1, Math.min(colsPref, maxCols(), items.length));
+  let shown = 1; // 지금 화면에 놓은 문제 수
+  let drawSeq = 0; // 화면을 새로 그릴 때마다 늘림 (늦게 도착한 해설이 다른 화면에 그려지지 않게)
 
   function ensureDialog() {
     if (dlg) return dlg;
@@ -285,6 +325,9 @@
     dlg.setAttribute("aria-labelledby", "t2-qp-title");
     dlg.innerHTML = `
       <div class="t2-qp-head">
+        <button type="button" class="t2-qp-back" data-qp="grid" aria-label="뒤로 가기: 문제 목록" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>목록
+        </button>
         <div class="t2-qp-titles">
           <strong id="t2-qp-title"></strong>
           <span class="t2-qp-sub"></span>
@@ -293,9 +336,11 @@
           <button type="button" data-qp="mode" data-mode="all">해설 보기</button>
           <button type="button" data-qp="mode" data-mode="off">해설 끄기</button>
         </div>
-        <button type="button" class="t2-qp-back" data-qp="grid" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h6v6H4zM14 6h6v6h-6zM4 16h6v2H4zM14 16h6v2h-6z"/></svg>목록
-        </button>
+        <div class="t2-qp-mode t2-qp-cols" role="group" aria-label="한 번에 볼 문제 수" hidden>
+          <button type="button" data-qp="cols" data-cols="1">1개</button>
+          <button type="button" data-qp="cols" data-cols="2">2개</button>
+          <button type="button" data-qp="cols" data-cols="3">3개</button>
+        </div>
         <button type="button" class="t2-qp-close" data-qp="close" aria-label="미리보기 닫기">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
@@ -309,6 +354,7 @@
             <figcaption class="t2-qp-cap"></figcaption>
           </figure>
           <button type="button" class="t2-qp-nav is-next" data-qp="next" aria-label="다음 문제"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+          <div class="t2-qp-toast" role="status"></div>
         </div>
       </div>`;
     document.body.appendChild(dlg);
@@ -327,6 +373,12 @@
         annMode = b.dataset.mode;
         try {
           localStorage.setItem(MODE_KEY, annMode);
+        } catch (_) {}
+        if (cur >= 0) showOne(cur);
+      } else if (act === "cols") {
+        colsPref = Number(b.dataset.cols);
+        try {
+          localStorage.setItem(COLS_KEY, String(colsPref));
         } catch (_) {}
         if (cur >= 0) showOne(cur);
       }
@@ -355,79 +407,142 @@
   const imgTag = (src, it, cls) =>
     `<img class="${cls}" src="data/${esc(src)}" ${it.w ? `width="${it.w}" height="${it.h}"` : ""} alt="${esc(label(it))} 문제" decoding="async">`;
 
+  // 처음·끝에서 더 넘기려 할 때 잠깐 떴다 사라지는 안내
+  const TOAST_MS = 1500;
+  let toastTimer = 0;
+  function toast(msg) {
+    const el = dlg.querySelector(".t2-qp-toast");
+    clearTimeout(toastTimer);
+    el.classList.toggle("is-on", !!msg);
+    if (!msg) return; // 숨길 때는 글자를 남겨 둔 채 흐려지게
+    el.textContent = msg;
+    toastTimer = setTimeout(() => {
+      el.classList.remove("is-on");
+      // 같은 안내를 다음에 다시 읽어 줄 수 있게, 다 사라진 뒤 비움
+      toastTimer = setTimeout(() => (el.textContent = ""), 400);
+    }, TOAST_MS);
+  }
+
   function showGrid() {
+    toast("");
     cur = -1;
-    dlg.classList.remove("is-view");
+    drawSeq++;
+    dlg.classList.remove("is-view", "is-multi");
     dlg.querySelector(".t2-qp-mode").hidden = true;
+    dlg.querySelector(".t2-qp-cols").hidden = true;
     dlg.querySelector(".t2-qp-grid").hidden = false;
     dlg.querySelector(".t2-qp-view").hidden = true;
     dlg.querySelector(".t2-qp-back").hidden = true;
+    setSub("누르면 문제 보기");
     const last = dlg.querySelector(".t2-qp-card.is-last");
     if (last) last.focus({ preventScroll: false });
   }
 
-  function showOne(i) {
-    if (!items.length) return;
-    cur = Math.max(0, Math.min(items.length - 1, i));
-    const it = items[cur];
-    dlg.classList.add("is-view");
-    dlg.querySelector(".t2-qp-grid").hidden = true;
-    dlg.querySelector(".t2-qp-view").hidden = false;
-    dlg.querySelector(".t2-qp-back").hidden = false;
-    const box = dlg.querySelector(".t2-qp-imgs");
+  const capHtml = (it) =>
+    `<b>${esc(label(it))}</b>` + (it.tier === "ref" ? `<span class="t2-qp-cap-tag">선지 등장</span>` : "");
+
+  // 문제 하나를 box 에 그림 (사진 → 해설 데이터가 있으면 단서 표시)
+  function draw(box, it, seq) {
     box.classList.toggle("is-fit", !it.shared);
+    box.classList.toggle("is-pair", !!it.shared);
     box.classList.remove("is-ann");
     box.innerHTML =
       (it.shared ? imgTag(it.shared.image, { ...it, w: it.shared.width, h: it.shared.height }, "is-shared") : "") +
       imgTag(it.image, it, "is-q");
-    const modeBar = dlg.querySelector(".t2-qp-mode");
-    modeBar.hidden = true;
-    // 단서 표시 (공통 지문 문제는 제외)
-    if (!it.shared && window.KHPT_Ann) {
-      const want = cur;
-      window.KHPT_Ann.load(it.id).then((ann) => {
-        if (!ann || cur !== want || !dlg.open) return;
-        modeBar.hidden = false;
-        modeBar.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === annMode)));
-        box.classList.add("is-ann");
-        box.innerHTML = '<div class="ann-host"></div>';
-        window.KHPT_Ann.render(box.firstElementChild, {
-          ann,
-          src: `data/${it.image}`,
-          alt: `${label(it)} 문제`,
-          keywords: curGroups,
-          rel: (curRel && curRel[it.id]) || null,
-          title: dlg.querySelector("#t2-qp-title").textContent,
-          mode: annMode,
-        });
+    // 단서 표시 (공통 지문 문제는 지문 | 문제 두 칸 위치가 준비된 것만)
+    if (!window.KHPT_Ann) return;
+    window.KHPT_Ann.load(it.id).then((ann) => {
+      if (!ann || seq !== drawSeq || !dlg.open) return;
+      if (it.shared && !(ann.lay && ann.lay.shared && window.matchMedia("(min-width: 721px)").matches)) return;
+      const modeBar = dlg.querySelector(".t2-qp-mode");
+      modeBar.hidden = false;
+      modeBar.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === annMode)));
+      box.classList.add("is-ann");
+      box.innerHTML = '<div class="ann-host"></div>';
+      window.KHPT_Ann.render(box.firstElementChild, {
+        ann,
+        src: `data/${it.image}`,
+        alt: `${label(it)} 문제`,
+        keywords: curGroups,
+        rel: (curRel && curRel[it.id]) || null,
+        title: dlg.querySelector("#t2-qp-title").textContent,
+        mode: annMode,
+        inline: true,
+        compact: shown > 1,
       });
+    });
+  }
+
+  function showOne(i) {
+    if (!items.length) return;
+    shown = colsNow();
+    // 묶음 단위로 넘김 (3개 보기: 1~3, 4~5) — 고른 문제가 든 묶음의 첫 문제부터
+    cur = Math.floor(Math.max(0, Math.min(items.length - 1, i)) / shown) * shown;
+    const seq = ++drawSeq;
+    const page = items.slice(cur, cur + shown);
+    const multi = shown > 1;
+    dlg.classList.add("is-view");
+    dlg.classList.toggle("is-multi", multi);
+    dlg.querySelector(".t2-qp-grid").hidden = true;
+    dlg.querySelector(".t2-qp-view").hidden = false;
+    dlg.querySelector(".t2-qp-back").hidden = false;
+    setSub("← → 로 이동");
+    dlg.querySelector(".t2-qp-mode").hidden = true;
+    const colsBar = dlg.querySelector(".t2-qp-cols");
+    colsBar.hidden = maxCols() < 2 || items.length < 2;
+    colsBar.querySelectorAll("button").forEach((b) => {
+      b.hidden = Number(b.dataset.cols) > maxCols();
+      b.setAttribute("aria-pressed", String(Number(b.dataset.cols) === Math.min(colsPref, maxCols())));
+    });
+    const box = dlg.querySelector(".t2-qp-imgs");
+    box.className = multi ? "t2-qp-imgs is-multi" : "t2-qp-imgs";
+    if (multi) {
+      box.innerHTML = page
+        // 지문을 함께 쓰는 문제는 지문 | 문제가 있어 두 칸을 차지함 (3개 보기가 4칸처럼)
+        .map((it) => `<div class="t2-qp-slot${it.shared ? " is-wide" : ""}"><div class="t2-qp-imgs"></div><div class="t2-qp-slot-cap">${capHtml(it)}</div></div>`)
+        .join("") +
+        // 마지막 묶음이 덜 차도 칸 크기는 같게 (남는 자리는 비움)
+        '<div class="t2-qp-slot is-blank" aria-hidden="true"></div>'.repeat(shown - page.length);
+      box.querySelectorAll(".t2-qp-slot > .t2-qp-imgs").forEach((b, k) => draw(b, page[k], seq));
+    } else {
+      draw(box, page[0], seq);
     }
-    dlg.querySelector(".t2-qp-cap").innerHTML =
-      `<b>${esc(label(it))}</b>` +
-      (it.tier === "ref" ? `<span class="t2-qp-cap-tag">선지 등장</span>` : "") +
-      `<span class="num">${cur + 1} / ${items.length}</span>`;
-    dlg.querySelector(".t2-qp-imgs").scrollTop = 0;
+    const range = page.length > 1 ? `${cur + 1}–${cur + page.length}` : `${cur + 1}`;
+    dlg.querySelector(".t2-qp-cap").innerHTML = multi
+      ? `<span class="num">${range} / ${items.length}</span>`
+      : `${capHtml(page[0])}<span class="num">${cur + 1} / ${items.length}</span>`;
+    box.scrollTop = 0;
     dlg.querySelectorAll(".t2-qp-card").forEach((c, k) => c.classList.toggle("is-last", k === cur));
-    // 처음·끝에서는 더 못 넘어가게 (화살표 버튼도 흐리게 · 누를 수 없게)
+    // 처음·끝에서는 화살표를 흐리게 (누르면 안내가 뜨도록 disabled 대신 aria-disabled)
     const prev = dlg.querySelector(".t2-qp-nav.is-prev");
     const next = dlg.querySelector(".t2-qp-nav.is-next");
-    prev.hidden = next.hidden = items.length < 2;
-    prev.disabled = cur <= 0;
-    next.disabled = cur >= items.length - 1;
+    prev.hidden = next.hidden = items.length <= shown;
+    prev.setAttribute("aria-disabled", String(cur <= 0));
+    next.setAttribute("aria-disabled", String(cur + shown >= items.length));
     dlg.querySelector(".t2-qp-view").focus({ preventScroll: true });
   }
 
   const go = (d) => {
     if (cur < 0) return;
-    const n = cur + d;
-    if (n < 0 || n >= items.length) return; // 처음·끝에서 멈춤
-    showOne(n);
+    const n = cur + d * shown; // 다음 · 이전 묶음, 처음·끝에서 멈춤
+    if (n >= 0 && n < items.length) {
+      toast("");
+      showOne(n);
+    } else toast(d < 0 ? "첫 페이지입니다" : "마지막 페이지입니다");
   };
+
+  // 창 폭이 바뀌어 놓을 수 있는 문제 수가 달라지면 다시 그림
+  window.addEventListener("resize", () => {
+    if (dlg && dlg.open && cur >= 0 && colsNow() !== shown) showOne(cur);
+  });
 
   async function open(badge) {
     ensureDialog();
     const title = titleFor(badge);
     dlg.querySelector("#t2-qp-title").textContent = title;
+    const seq = ++openSeq;
+    subBase = "";
+    items = [];
     dlg.querySelector(".t2-qp-sub").textContent = "관련 기출을 찾는 중…";
     dlg.querySelector(".t2-qp-grid").innerHTML = "";
     showGrid();
@@ -442,6 +557,7 @@
     const allIds = [...new Set([...res.core, ...res.ref])];
     const exams = [...new Set(allIds.map((id) => Number(id.split("-")[0])))];
     await Promise.all(exams.map((e) => loadExam(e).catch(() => null)));
+    if (seq !== openSeq || !dlg.open) return;
 
     const toItems = (ids, tier) =>
       ids
@@ -464,11 +580,11 @@
     if (!items.length) {
       subEl.textContent = "관련 기출 문제를 찾지 못했어요.";
     } else if (coreItems.length && refItems.length) {
-      subEl.textContent = `관련 기출 ${items.length}문제 (직접 출제 ${coreItems.length} · 선지 등장 ${refItems.length}) · 누르면 크게 보기 · ← → 로 이동`;
+      subBase = `관련 기출 ${items.length}문제 (직접 출제 ${coreItems.length} · 선지 등장 ${refItems.length})`;
     } else if (refItems.length && !coreItems.length) {
-      subEl.textContent = `관련 기출 ${items.length}문제 (선지 등장) · 누르면 크게 보기 · ← → 로 이동`;
+      subBase = `관련 기출 ${items.length}문제 (선지 등장)`;
     } else {
-      subEl.textContent = `관련 기출 ${items.length}문제 · 누르면 크게 보기 · ← → 로 이동`;
+      subBase = `관련 기출 ${items.length}문제`;
     }
 
     const cardHtml = (it, i) => `
@@ -488,6 +604,7 @@
     }
     dlg.querySelector(".t2-qp-grid").innerHTML = gridHtml;
     dlg.querySelectorAll(".t2-qp-thumb img").forEach((img) => (img.loading = "lazy"));
+    if (items.length) showOne(0); // 문제를 먼저 보여 줌 (목록은 '← 목록')
   }
 
   // ---------- 배지 연결 ----------
@@ -511,11 +628,15 @@
     const topic = topicInfo();
     if (!topic) return;
     document.querySelectorAll(".t2-page .t2-freq[data-qp-ready]").forEach((b) => {
-      if (b.dataset.qpSynced === topic.id) return;
+      if (b.dataset.qpSynced === topic.id || b.classList.contains("t2-trap-q")) return;
       const entry = lookupMapped(b, topic);
       if (!entry) return;
       const total = entry.c.length + entry.r.length;
-      if (!total) return;
+      if (!total) {
+        if (entry.done) b.classList.add("is-empty"); // 관련 기출이 없는 버튼은 숨김
+        return;
+      }
+      b.classList.remove("is-empty");
       b.dataset.qpSynced = topic.id;
       const numEl = b.querySelector(".t2-freq-num");
       if (numEl) numEl.textContent = `${total}회`;
@@ -538,8 +659,27 @@
     });
   }
 
+  // 함정 상자: 연결표에 문제가 있는 상자만 제목 오른쪽에 버튼을 붙임
+  function addTrapButtons() {
+    const topic = topicInfo();
+    if (!window.__KHPT_BADGE_MAP__ || !topic) return;
+    document.querySelectorAll(".t2-page .t2-trap-title").forEach((title) => {
+      if (title.querySelector(".t2-trap-q")) return;
+      const key = trapKey(title, topic);
+      const e = key && window.__KHPT_BADGE_MAP__[key];
+      const total = e ? e.c.length + e.r.length : 0;
+      if (!total) return;
+      const desc = `이 함정이 함께 나온 기출 ${total}문제`;
+      title.insertAdjacentHTML(
+        "beforeend",
+        `<span class="t2-freq t2-trap-q" title="${desc}"><span class="t2-freq-num num">함정 기출 ${total}문제</span><span class="sr-only">${desc}</span></span>`
+      );
+    });
+  }
+
   let mapRequested = false;
   function mark() {
+    addTrapButtons();
     document.querySelectorAll(".t2-page .t2-freq:not([data-qp-ready])").forEach((b) => {
       if (!usable(b)) return;
       b.dataset.qpReady = "";
@@ -556,7 +696,7 @@
       syncBadgeCounts();
     } else if (!mapRequested && document.querySelector(".t2-page .t2-freq[data-qp-ready]")) {
       mapRequested = true;
-      loadBadgeMap().then(syncBadgeCounts).catch(() => {});
+      loadBadgeMap().then(mark).catch(() => {});
     }
   }
 
