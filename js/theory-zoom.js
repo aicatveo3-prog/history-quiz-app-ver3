@@ -13,7 +13,7 @@
   let ours = false; // 확대 창을 이 파일이 열었는지
 
   const zoomable = (img) =>
-    img instanceof HTMLImageElement && img.closest(".t2-page") && !img.closest(SKIP);
+    img instanceof HTMLImageElement && img.closest('.t2-page:not([data-theory-ver="2"])') && !img.closest(SKIP);
 
   function captionOf(img) {
     const fig = img.closest("figure, .t2-art, .t2-cmp, .t2-sm-row");
@@ -71,6 +71,7 @@
   const dlg = document.getElementById("lightbox");
   if (dlg) {
     new MutationObserver(() => {
+      if (document.documentElement.dataset.theoryVer === "2") return;
       if (dlg.open) {
         dlg.classList.toggle("is-t2-zoom", ours);
         if (!ours) document.getElementById("lightbox-img")?.removeAttribute("style");
@@ -80,7 +81,7 @@
   }
 
   function mark() {
-    document.querySelectorAll(".t2-page img:not([data-zoomable])").forEach((img) => {
+    document.querySelectorAll('.t2-page:not([data-theory-ver="2"]) img:not([data-zoomable])').forEach((img) => {
       if (!zoomable(img)) return;
       img.dataset.zoomable = "";
       img.tabIndex = 0;

@@ -1,0 +1,239 @@
+/* ================= 02-2 백제 도읍지 지도 + 지역별 유적 · 유물 ================= */
+.t2-trap.has-bk > .t2-cmp-row { display: none; }
+
+.t2-bk {
+  display: grid;
+  grid-template-columns: minmax(300px, 420px) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  margin-top: 12px;
+}
+
+/* 지역 색 */
+.t2-bk .is-hanseong { --bk-c: #1f7a63; }
+.t2-bk .is-ungjin { --bk-c: #2f63b8; }
+.t2-bk .is-sabi { --bk-c: #7a46a8; }
+.t2-bk .is-iksan { --bk-c: #b85c14; }
+[data-theme="dark"] .t2-bk .is-hanseong { --bk-c: #5fcfae; }
+[data-theme="dark"] .t2-bk .is-ungjin { --bk-c: #8db4f5; }
+[data-theme="dark"] .t2-bk .is-sabi { --bk-c: #c9a1ec; }
+[data-theme="dark"] .t2-bk .is-iksan { --bk-c: #f0a865; }
+
+/* 지도 */
+.t2-bk-map { min-width: 0; }
+.t2-bk-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.t2-bk-svg text { font-family: var(--font-sans); letter-spacing: -0.02em; }
+.t2-bk-sea { fill: var(--t2-map-sea); }
+.t2-bk-land { fill: var(--t2-map-land); stroke: var(--t2-map-coast); stroke-width: 0.7; stroke-linejoin: round; }
+.t2-bk-sea-t { fill: var(--t2-map-coast); font-size: 7.5px; font-weight: 700; letter-spacing: 0.3em; }
+.t2-bk-river { fill: none; stroke: #6aa6d8; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.t2-bk-river-t { fill: #3f7fb5; font-size: 6.8px; font-weight: 700; }
+[data-theme="dark"] .t2-bk-river-t { fill: #8cc4ee; }
+.t2-bk-move { fill: none; stroke: var(--ink-secondary); stroke-width: 1.2; stroke-dasharray: 3.5 2.2; }
+.t2-bk-arrowhead { fill: var(--ink-secondary); }
+.t2-bk-move-t {
+  fill: var(--ink-secondary);
+  font-size: 6.8px;
+  font-weight: 800;
+  paint-order: stroke;
+  stroke: var(--t2-map-land);
+  stroke-width: 2.4px;
+  stroke-linejoin: round;
+}
+.t2-bk-pin { cursor: pointer; transition: opacity 0.15s; }
+.t2-bk-pin circle {
+  fill: var(--bk-c);
+  stroke: var(--t2-map-land);
+  stroke-width: 1.4;
+  transition: transform 0.15s;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.t2-bk-pin-n { fill: var(--bg-surface); font-size: 8px; font-weight: 800; pointer-events: none; }
+.t2-bk-pin-t {
+  fill: var(--bk-c);
+  font-size: 9.6px;
+  font-weight: 800;
+  paint-order: stroke;
+  stroke: var(--t2-map-land);
+  stroke-width: 2.8px;
+  stroke-linejoin: round;
+}
+.t2-bk-pin-s { fill: var(--ink-secondary); font-size: 6.8px; font-weight: 700; }
+.t2-bk-pin.is-hot circle { transform: scale(1.4); }
+.t2-bk.has-hot .t2-bk-pin:not(.is-hot) { opacity: 0.35; }
+
+/* 지역 카드 */
+/* 유물 수에 맞춰 폭을 나눔: 한성 + 웅진 / 사비 + 익산 */
+.t2-bk-cards {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.t2-bk-card {
+  box-sizing: border-box;
+  flex: var(--bk-n) 1 calc(var(--bk-n) * 84px + 20px);
+  min-width: 0;
+  padding: 10px 10px 12px;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--bk-c);
+  border-radius: 12px;
+  background-color: var(--bg-surface);
+  cursor: pointer;
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+.t2-bk-card.is-hot { border-color: var(--bk-c); box-shadow: 0 0 0 2px var(--bk-c); }
+.t2-bk-card:focus-visible { outline: 2px solid var(--bk-c); outline-offset: 2px; }
+
+.t2-bk-head { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 7px; margin-bottom: 8px; }
+.t2-bk-head i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--bk-c);
+  color: var(--bg-surface);
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 800;
+}
+.t2-bk-head strong { color: var(--bk-c); font-size: calc(var(--t2-fs-md) * var(--t2-fz, 1)); font-weight: 800; letter-spacing: -0.02em; }
+.t2-bk-now { color: var(--ink-primary); font-size: calc(var(--t2-fs-sm) * var(--t2-fz, 1)); font-weight: 700; }
+.t2-bk-period { margin-left: auto; color: var(--ink-secondary); font-size: calc(var(--t2-fs-sm) * var(--t2-fz, 1) * 0.92); font-weight: 600; }
+
+.t2-bk-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); gap: 8px; }
+.t2-bk-item { min-width: 0; margin: 0; text-align: center; }
+.t2-bk-pic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  height: calc(96px * var(--t2-fz, 1));
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background-color: #fff;
+}
+.t2-bk-pic img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; }
+.t2-bk-pic.is-cover img { width: 100%; height: 100%; object-fit: cover; }
+.t2-bk-pic.is-icon { background-color: color-mix(in srgb, var(--bk-c) 9%, var(--bg-surface)); border-style: dashed; }
+.t2-bk-pic.is-icon svg { width: 52%; height: 62%; fill: var(--bk-c); opacity: 0.75; }
+.t2-bk-item figcaption { margin-top: 5px; line-height: 1.35; word-break: keep-all; }
+.t2-bk-item figcaption b {
+  display: block;
+  color: var(--ink-primary);
+  font-size: calc(var(--t2-fs-sm) * var(--t2-fz, 1));
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.t2-bk-item figcaption span {
+  display: block;
+  color: var(--ink-secondary);
+  font-size: calc(var(--t2-fs-sm) * var(--t2-fz, 1) * 0.88);
+}
+
+/* 좁은 화면: 지도 위, 카드 아래 */
+@media (max-width: 860px) {
+  .t2-bk { grid-template-columns: minmax(0, 1fr); }
+  .t2-bk-map { width: 100%; max-width: 440px; margin: 0 auto; }
+}
+@media (max-width: 560px) {
+  .t2-bk-card { flex-basis: 100%; }
+  .t2-bk-items { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t2-bk-pin, .t2-bk-pin circle, .t2-bk-card { transition: none; }
+}
+
+@media print {
+  .t2-bk-card { break-inside: avoid; }
+}
+
+/* ---------- 시기별 영토 ---------- */
+.t2-bk .t2-bk-land { stroke: none; }
+.t2-bk-coast { fill: none; stroke: var(--t2-map-sea-ink); stroke-width: 0.9; stroke-linejoin: round; }
+.t2-bk .is-goguryeo { --bk-s: #c24a35; }
+.t2-bk .is-baekje { --bk-s: #9a7008; }
+.t2-bk .is-silla { --bk-s: #6a45b8; }
+.t2-bk .is-gaya { --bk-s: #4f7547; }
+.t2-bk .is-etc { --bk-s: var(--ink-muted); }
+[data-theme="dark"] .t2-bk .is-goguryeo { --bk-s: #ee8a74; }
+[data-theme="dark"] .t2-bk .is-baekje { --bk-s: #e6c263; }
+[data-theme="dark"] .t2-bk .is-silla { --bk-s: #b8a2f0; }
+[data-theme="dark"] .t2-bk .is-gaya { --bk-s: #a3c999; }
+.t2-bk-area {
+  fill: var(--bk-s);
+  fill-opacity: 0.3;
+  stroke: var(--bk-s);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.t2-bk-state {
+  fill: var(--bk-s);
+  font-size: 12.5px;
+  font-weight: 900;
+  paint-order: stroke;
+  stroke: var(--t2-map-land);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.t2-bk-state.is-etc { font-size: 8px; font-weight: 700; }
+.t2-bk-ref circle { fill: var(--ink-secondary); }
+.t2-bk-ref text { fill: var(--ink-secondary); font-size: 7.5px; font-weight: 700; }
+
+.t2-bk-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  margin-bottom: 8px;
+  padding: 3px;
+  border: 1.5px solid var(--green);
+  border-radius: 999px;
+  background-color: var(--bg-surface);
+}
+.t2-bk-tabs button {
+  min-height: 30px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--green);
+  font: inherit;
+  font-size: calc(var(--t2-fs-sm) * var(--t2-fz, 1));
+  font-weight: 800;
+  cursor: pointer;
+}
+.t2-bk-tabs button:hover { background-color: var(--green-soft); }
+.t2-bk-tabs button[aria-pressed="true"] { background-color: var(--green); color: var(--bg-surface); }
+.t2-bk-tabs button:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.t2-trap .t2-bk-note {
+  margin: 8px 0 0;
+  color: var(--ink-primary);
+  font-size: calc(var(--t2-fs-sm) * var(--t2-fz, 1));
+  font-weight: 800;
+  line-height: 1.45;
+  text-align: center;
+  word-break: keep-all;
+}
+.t2-trap .t2-bk-caution {
+  margin: 2px 0 0;
+  color: var(--ink-muted);
+  font-size: calc(var(--t2-fs-sm) * var(--t2-fz, 1) * 0.84);
+  text-align: center;
+}
+
+.t2-bk-item figcaption small { display: block; margin-top: 2px; color: var(--ink-muted); font-size: 0.66rem; line-height: 1.35; }
+.t2-bk-item figcaption small a { color: inherit; }

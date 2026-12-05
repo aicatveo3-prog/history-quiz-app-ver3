@@ -109,13 +109,13 @@ def line_status(path, ents_by_q, registry, exams):
 
 
 def extra_links(out, registry, errors):
-    """extra-marks.txt 의 지문 낱말을 그 버튼의 '관련 줄'(s:낱말)에 더함"""
+    """extra-marks.txt 의 버튼 칸에 적힌 버튼의 '관련 줄'에 지문 낱말(s:낱말)이나 선지(c1~c5)를 더함"""
     path = os.path.join(SRC, "extra-marks.txt")
     if not os.path.exists(path):
         return
     for n, raw in enumerate(open(path, encoding="utf-8"), 1):
         p = [x.strip() for x in raw.split("|")]
-        if raw.startswith("#") or len(p) < 4 or p[1] != "s":
+        if raw.startswith("#") or len(p) < 4 or not re.match(r"^(s|c[1-5])$", p[1]):
             continue
         for bid in [b.strip() for b in p[3].split(";") if b.strip()]:
             r = registry.get(bid)
@@ -124,8 +124,9 @@ def extra_links(out, registry, errors):
                 errors.append(f"extra-marks.txt:{n} {p[0]} 는 버튼 {bid} 에 연결된 문제가 아님")
                 continue
             ms = v.setdefault("m", {}).setdefault(p[0], [])
-            if f"s:{p[2]}" not in ms:
-                ms.append(f"s:{p[2]}")
+            at = f"s:{p[2]}" if p[1] == "s" else p[1]
+            if at not in ms:
+                ms.append(at)
 
 
 def lj(p):

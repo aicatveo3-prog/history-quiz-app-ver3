@@ -1,6 +1,6 @@
 /**
  * 이론정리 출제 횟수 배지(예: "15회 최다")를 누르면 관련 기출 문제를 한 화면에 미리보기
- * - 풀이는 없고 문제 사진만 보여 줍니다. 배지를 누르면 문제가 바로 보이고(← → 키로 이동),
+ * - 풀이는 없고 문제 사진만 보여 줍니다. 배지를 누르면 문제가 바로 보이고(← → 키 · 마우스 휠로 이동),
  *   왼쪽 위 '← 목록'(또는 Esc)으로 목록에 가서 다른 문제를 고를 수 있습니다.
  * - 배지에는 문제 목록이 없어서, 항목의 핵심어(제목 · 형광펜 단어 · 유적/키워드 이름)로
  *   그 시대 기출 지문 · 선지를 찾아 관련 문제를 모읍니다. 유물 카드는 유물 DB의 문제 목록을 그대로 씁니다.
@@ -173,12 +173,14 @@
 
   const SKIP = "button, a, .t2-legend, .t2-qp";
   const usable = (badge) =>
-    badge.closest(".t2-page") &&
+    badge.closest('.t2-page:not([data-theory-ver="2"])') &&
     !badge.closest(SKIP) &&
     !!badge.closest(".t2-def, .t2-clue, .t2-sm-row, .t2-art, .t2-cmp, .t2-trap-title");
 
   let curGroups = []; // 지금 연 배지의 핵심어 (단서 표시에서 관련 것만 고를 때 사용)
   let curRel = null; // 지금 연 배지의 '관련 줄' (badge-map.js 의 m: {문제: ["a","c3","s:단어"]})
+  const PHRASE_ERAS = new Set(["01"]); // 관련 선지에서 핵심 구절(pipeline/annotations_src/phrases.txt)을 칠하는 시대
+  let curPhrase = false;
 
   const trapKey = (title, topic) => {
     const s = title.querySelector("strong");
@@ -228,6 +230,8 @@
     curRel = null;
     const fromArt = artifactQuestions(badge);
     const topic = topicInfo();
+    // 선지의 핵심 구절을 파랗게 칠하는 시대 (01 부터 시범 적용)
+    curPhrase = !!topic && PHRASE_ERAS.has(topic.era);
     if (fromArt && !badge.closest(".t2-def, .t2-clue, .t2-sm-row")) {
       try {
         await loadBadgeMap();
@@ -393,6 +397,7 @@
         go(1);
       }
     });
+    dlg.addEventListener("wheel", onWheel, { passive: false });
     // Esc: 크게 보기 중이면 목록으로, 목록이면 닫기
     dlg.addEventListener("cancel", (e) => {
       if (cur >= 0) {
@@ -465,6 +470,7 @@
         alt: `${label(it)} 문제`,
         keywords: curGroups,
         rel: (curRel && curRel[it.id]) || null,
+        lineHl: curPhrase,
         title: dlg.querySelector("#t2-qp-title").textContent,
         mode: annMode,
         inline: true,
@@ -486,7 +492,7 @@
     dlg.querySelector(".t2-qp-grid").hidden = true;
     dlg.querySelector(".t2-qp-view").hidden = false;
     dlg.querySelector(".t2-qp-back").hidden = false;
-    setSub("← → 로 이동");
+    setSub("← → · 휠로 이동");
     dlg.querySelector(".t2-qp-mode").hidden = true;
     const colsBar = dlg.querySelector(".t2-qp-cols");
     colsBar.hidden = maxCols() < 2 || items.length < 2;
@@ -530,6 +536,47 @@
       showOne(n);
     } else toast(d < 0 ? "첫 페이지입니다" : "마지막 페이지입니다");
   };
+
+  // 마우스 휠로 넘기기: 아래(오른쪽) = 다음, 위(왼쪽) = 이전
+  //  - 한 번 굴리면 한 쪽. 터치패드처럼 잘게 이어지는 신호는 한 묶음으로 보고 한 번만 넘김
+  //  - 화면 안에 스크롤할 내용이 남아 있으면(좁은 화면의 해설 등) 그것부터 스크롤
+  const WHEEL = { last: 0, turned: 0, sum: 0, done: false };
+  function canScroll(el, view, dy) {
+    for (; el && el !== view; el = el.parentElement) {
+      if (el.scrollHeight <= el.clientHeight + 2 || !/(auto|scroll)/.test(getComputedStyle(el).overflowY)) continue;
+      if (dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0) return true;
+    }
+    return false;
+  }
+  function onWheel(e) {
+    if (cur < 0 || e.ctrlKey) return; // 목록 화면 · 확대/축소 동작은 그대로
+    const view = e.target.closest && e.target.closest(".t2-qp-view");
+    if (!view) return;
+    const raw = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    const d = raw * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? 400 : 1);
+    if (!d) return;
+    const now = performance.now();
+    if (now - WHEEL.last > 200) {
+      WHEEL.sum = 0;
+      WHEEL.done = false;
+    }
+    WHEEL.last = now;
+    if (canScroll(e.target, view, d)) {
+      WHEEL.done = true; // 내용을 스크롤하던 동작이 끝에 닿자마자 넘어가지 않게
+      WHEEL.turned = now;
+      return;
+    }
+    e.preventDefault();
+    // 이미 넘긴 동작이면, 잠시 지난 뒤의 큰 신호(휠 한 칸)만 다시 받음
+    if (WHEEL.done && !(now - WHEEL.turned > 450 && Math.abs(d) >= 80)) return;
+    if (WHEEL.sum * d < 0) WHEEL.sum = 0;
+    WHEEL.sum += d;
+    if (Math.abs(WHEEL.sum) < 40) return;
+    go(WHEEL.sum > 0 ? 1 : -1);
+    WHEEL.sum = 0;
+    WHEEL.done = true;
+    WHEEL.turned = now;
+  }
 
   // 창 폭이 바뀌어 놓을 수 있는 문제 수가 달라지면 다시 그림
   window.addEventListener("resize", () => {
@@ -627,7 +674,7 @@
     if (!window.__KHPT_BADGE_MAP__) return;
     const topic = topicInfo();
     if (!topic) return;
-    document.querySelectorAll(".t2-page .t2-freq[data-qp-ready]").forEach((b) => {
+    document.querySelectorAll('.t2-page:not([data-theory-ver="2"]) .t2-freq[data-qp-ready]').forEach((b) => {
       if (b.dataset.qpSynced === topic.id || b.classList.contains("t2-trap-q")) return;
       const entry = lookupMapped(b, topic);
       if (!entry) return;
@@ -663,7 +710,7 @@
   function addTrapButtons() {
     const topic = topicInfo();
     if (!window.__KHPT_BADGE_MAP__ || !topic) return;
-    document.querySelectorAll(".t2-page .t2-trap-title").forEach((title) => {
+    document.querySelectorAll('.t2-page:not([data-theory-ver="2"]) .t2-trap-title').forEach((title) => {
       if (title.querySelector(".t2-trap-q")) return;
       const key = trapKey(title, topic);
       const e = key && window.__KHPT_BADGE_MAP__[key];
@@ -680,7 +727,7 @@
   let mapRequested = false;
   function mark() {
     addTrapButtons();
-    document.querySelectorAll(".t2-page .t2-freq:not([data-qp-ready])").forEach((b) => {
+    document.querySelectorAll('.t2-page:not([data-theory-ver="2"]) .t2-freq:not([data-qp-ready])').forEach((b) => {
       if (!usable(b)) return;
       b.dataset.qpReady = "";
       b.tabIndex = 0;
@@ -694,7 +741,7 @@
     });
     if (window.__KHPT_BADGE_MAP__) {
       syncBadgeCounts();
-    } else if (!mapRequested && document.querySelector(".t2-page .t2-freq[data-qp-ready]")) {
+    } else if (!mapRequested && document.querySelector('.t2-page:not([data-theory-ver="2"]) .t2-freq[data-qp-ready]')) {
       mapRequested = true;
       loadBadgeMap().then(mark).catch(() => {});
     }

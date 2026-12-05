@@ -7,6 +7,7 @@
  *   keywords: 배지 핵심어 묶음 [[단어,...],...] — 관련 단서만 골라 보여 줄 때 사용
  *   mode: "rel"(관련만, 없으면 전체) | "all" | "off"
  *   rel: 배지 배정의 관련 줄 ["a","c3","s:단어"] — 있으면 해설 맨 위에 '이 주제와 관련된 곳'을 보여 주고 사진에서도 진하게
+ *   lineHl: true 면 관련 선지는 해설 낱말 대신 핵심 구절을 파랗게 (ann.cp, 정해 둔 구절이 없으면 문장 전체 ann.cl)
  */
 (() => {
   "use strict";
@@ -128,6 +129,20 @@
     return out;
   }
 
+  // 핵심 구절을 칠할 관련 선지 → { c3: 사각형 목록 }
+  function lineRects(opts) {
+    const ann = opts.ann;
+    const out = {};
+    if (!opts.lineHl || opts.mode === "off" || !ann || !ann.cl) return out;
+    const all = { ...ann.cl, ...ann.cp };
+    (opts.rel || []).forEach((at) => {
+      if (/^c\d$/.test(at) && all[at] && all[at].length) out[at] = all[at];
+    });
+    return out;
+  }
+  // 그 표시의 형광펜 사각형 (핵심 구절을 칠하는 선지의 해설 낱말은 겹쳐 칠하지 않음)
+  const marksRects = (m, rel) => (rel.lines[m.at] || (quiet(m) && !rel.isRel(m)) ? [] : m.r || []);
+
   // ================= 사진 벌려 끼우기 =================
   const REF_W = 814; // 해설 글자 크기(21px)의 기준이 되는 사진 폭
   const MAX_K = 1.5;
@@ -169,10 +184,15 @@
         `<span class="${cls}" style="left:${pct(x, w)};top:${pct(y - y0, sh)};width:${pct(rw, w)};height:${pct(rh, sh)}"></span>`;
       let over = box && inside((box[1] + box[3]) / 2) ? rect("ann-ansbox", box[0], box[1], box[2] - box[0], box[3] - box[1]) : "";
       marks.forEach((m) =>
-        (quiet(m) && !isRel(m) ? [] : m.r || []).forEach(([x, y, rw, rh]) => {
+        marksRects(m, { lines: rel.lines, isRel }).forEach(([x, y, rw, rh]) => {
           if (inside(y + rh / 2)) over += rect(`ann-hl${m.ans ? " is-ans" : ""}${isRel(m) ? " is-rel" : ""}`, x, y - 3, rw, rh + 6); // 좌우 끝은 데이터가 글자 틈에 맞춰 둠
         })
       );
+      Object.values(rel.lines)
+        .flat()
+        .forEach(([x, y, rw, rh]) => {
+          if (inside(y + rh / 2)) over += rect("ann-hl is-rel", x, y - 3, rw, rh + 6);
+        });
       // 그림 선지: 정답은 초록, 누른 버튼과 관련된 그림은 파란 테두리
       Object.entries(lay.cells || {}).forEach(([c, [, , x0, y0c, x1, y1c]]) => {
         const mine = marks.filter((m) => m.at === c);
@@ -374,6 +394,7 @@
     const ann = opts.ann;
     const marks = pickMarks(ann, opts.keywords, opts.mode, subjectOf(opts.title));
     const rel = relOf(marks, marks.length ? opts.rel : null);
+    rel.lines = marks.length ? lineRects(opts) : {};
     const wide = window.matchMedia("(min-width: 721px)").matches;
     if (opts.inline && ann && ann.lay && wide) {
       if (ann.lay.shared) return renderShared(host, opts, marks, rel); // 해설을 꺼도 두 칸 유지
@@ -383,11 +404,15 @@
     const h = (ann && ann.h) || opts.h || 1000;
     const pct = (v, t) => `${((v / t) * 100).toFixed(3)}%`;
 
+    const lineHtml = Object.values(rel.lines)
+      .flat()
+      .map(([x, y, rw, rh]) => `<span class="ann-hl is-rel" style="left:${pct(x, w)};top:${pct(y - 3, h)};width:${pct(rw, w)};height:${pct(rh + 6, h)}"></span>`)
+      .join("");
     const layer = marks
       .map((m, k) => {
         if (!m.r || !m.r.length || (quiet(m) && !rel.idx.has(k))) return "";
         const isRel = rel.idx.has(k) ? " is-rel" : "";
-        const hl = m.r
+        const hl = (rel.lines[m.at] ? [] : m.r)
           .map(
             ([x, y, rw, rh]) =>
               `<span class="ann-hl${m.ans ? " is-ans" : ""}${isRel}" style="left:${pct(x, w)};top:${pct(y - 3, h)};width:${pct(rw, w)};height:${pct(rh + 6, h)}"></span>`
@@ -455,7 +480,7 @@
         <div class="ann-box">
           <div class="ann-fig">
             <img src="${esc(opts.src)}" width="${w}" height="${h}" alt="${esc(opts.alt || "")}" decoding="async">
-            <div class="ann-layer" aria-hidden="true">${ansBox}${layer}</div>
+            <div class="ann-layer" aria-hidden="true">${ansBox}${lineHtml}${layer}</div>
           </div>
         </div>
         ${legend}

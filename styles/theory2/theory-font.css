@@ -1,0 +1,239 @@
+/* ================= 이론정리 본문 글자 크기 조절 =================
+   theory.css의 모든 font-size가 calc(… * var(--t2-fz, 1))로 되어 있어,
+   본문(.t2-article)과 사료 팝오버에만 사용자 배율을 적용합니다. */
+.t2-article,
+.t2-src-pop {
+  --t2-fz: var(--t2-user-fz, 1);
+}
+
+/* 스크롤을 내려도 헤더 바로 아래 오른쪽에 붙어 따라다님 (높이 0이라 아래 내용을 밀지 않음) */
+.t2-fontbar-wrap {
+  position: sticky;
+  top: calc(var(--header-h) + 10px);
+  z-index: 30;
+  height: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.t2-fontbar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 7px;
+  padding: 5px 5px 5px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background-color: color-mix(in srgb, var(--bg-surface) 97%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-sm);
+  /* 평소: 반투명 '가 100%' 알약 — 마우스를 떼면 0.5초 뒤 접힘 */
+  opacity: 0.62;
+  transition: opacity 0.2s 0.5s, box-shadow 0.2s 0.5s, border-color 0.2s 0.5s;
+}
+
+.t2-fontbar:hover,
+.t2-fontbar:focus-within,
+.t2-fontbar.is-open,
+.t2-fontbar.is-drag {
+  opacity: 1;
+  border-color: var(--green-border);
+  box-shadow: var(--shadow-md);
+  transition-delay: 0s;
+}
+
+/* 접혔을 때 보이는 '가' 글자 */
+.t2-fz-peek {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  max-width: 22px;
+  overflow: hidden;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+  transition: max-width 0.25s 0.5s, opacity 0.2s 0.5s;
+}
+
+/* 펼쳤을 때만 보이는 가 ━●━ 가 */
+.t2-fz-ext {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-width 0.3s ease 0.5s, opacity 0.2s 0.5s;
+}
+
+.t2-fontbar:hover .t2-fz-peek,
+.t2-fontbar:focus-within .t2-fz-peek,
+.t2-fontbar.is-open .t2-fz-peek,
+.t2-fontbar.is-drag .t2-fz-peek {
+  max-width: 0;
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+.t2-fontbar:hover .t2-fz-ext,
+.t2-fontbar:focus-within .t2-fz-ext,
+.t2-fontbar.is-open .t2-fz-ext,
+.t2-fontbar.is-drag .t2-fz-ext {
+  max-width: 220px;
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t2-fontbar,
+  .t2-fz-peek,
+  .t2-fz-ext { transition-duration: 0s; }
+}
+
+/* 가 / 가 버튼 */
+.t2-fz-btn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--dur, 0.18s), color var(--dur, 0.18s);
+}
+.t2-fz-btn.is-small { font-size: 12px; }
+.t2-fz-btn.is-big { font-size: 18px; }
+
+.t2-fz-btn:hover:not(:disabled) {
+  background-color: var(--green-soft);
+  color: var(--green);
+}
+.t2-fz-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.t2-fz-btn:focus-visible,
+.t2-fz-val:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 1px;
+}
+
+/* 슬라이더 */
+.t2-fz-range {
+  --fz-p: 27%;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 116px;
+  height: 22px;
+  margin: 0 2px;
+  background: transparent;
+  cursor: pointer;
+}
+.t2-fz-range:focus { outline: none; }
+
+.t2-fz-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--green) 0 var(--fz-p), var(--border-strong) var(--fz-p) 100%);
+}
+.t2-fz-range::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border-strong);
+}
+.t2-fz-range::-moz-range-progress {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--green);
+}
+
+.t2-fz-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--green);
+  background: var(--bg-surface);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  transition: transform 0.12s;
+}
+.t2-fz-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--green);
+  background: var(--bg-surface);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+.t2-fz-range:hover::-webkit-slider-thumb,
+.t2-fz-range:active::-webkit-slider-thumb { transform: scale(1.15); }
+.t2-fz-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px var(--green-soft); }
+.t2-fz-range:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 4px var(--green-soft); }
+
+/* 현재 배율 (누르면 100%로) */
+.t2-fz-val {
+  min-width: 50px;
+  height: 30px;
+  margin-left: 2px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: var(--lime);
+  color: var(--lime-ink);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background-color var(--dur, 0.18s), color var(--dur, 0.18s);
+}
+.t2-fz-val:hover { background-color: var(--lime-hover); }
+.t2-fz-val.is-default {
+  background-color: var(--bg-subtle);
+  color: var(--ink-secondary);
+  cursor: default;
+}
+
+/* 좁은 화면: 탭과 겹치지 않게 왼쪽 아래에 떠 있는 작은 막대로 */
+@media (max-width: 720px) {
+  .t2-fontbar-wrap {
+    position: fixed;
+    top: auto;
+    left: 12px;
+    right: auto;
+    bottom: 20px;
+    height: auto;
+    justify-content: flex-start;
+  }
+  .t2-fontbar {
+    margin-top: 0;
+    box-shadow: var(--shadow-md);
+    opacity: 0.85;
+  }
+  .t2-fz-range { width: 88px; }
+}
+
+/* 사료 원문 창: 폭은 js/theory-font.js에서 540px로 넓힘 */
+.t2-src-pop {
+  max-width: min(540px, calc(100vw - 24px));
+}
+
+@media print {
+  .t2-fontbar-wrap { display: none; }
+}

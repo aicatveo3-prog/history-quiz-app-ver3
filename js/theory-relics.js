@@ -35,7 +35,7 @@
   }
 
   function mount() {
-    const subs = document.querySelectorAll(".t2-article .t2-rich-sub");
+    const subs = document.querySelectorAll('.t2-page:not([data-theory-ver="2"]) .t2-article .t2-rich-sub');
     if (!subs.length) return;
     subs.forEach((sub) => {
       const text = sub.textContent.trim();

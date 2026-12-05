@@ -1,0 +1,31 @@
+/* ================= 시험에 실제로 나온 사진 강조 =================
+   data/artifacts/ 의 사진은 기출 문제에 실린 유물 사진입니다. 굵은 주황 테두리와 '기출' 표시를 붙입니다. */
+.t2-page { --exam-c: #e07b00; }
+[data-theme="dark"] .t2-page { --exam-c: #ffa53d; }
+
+.t2-page :is(.t2-clue-thumb, .t2-cmp-thumb, .t2-ag-photo, .t2-art-stage):has(> img[src^="data/artifacts/"]),
+.t2-page .t2-bk-pic.is-exam {
+  position: relative;
+  border: 3px solid var(--exam-c);
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--exam-c) 28%, transparent);
+}
+.t2-page :is(.t2-clue-thumb, .t2-cmp-thumb, .t2-ag-photo, .t2-art-stage):has(> img[src^="data/artifacts/"])::after,
+.t2-page .t2-bk-pic.is-exam::after {
+  content: "기출";
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  padding: 1px 6px 2px;
+  border-radius: 6px 0 8px 0;
+  background-color: var(--exam-c);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: 0;
+  pointer-events: none;
+}
+[data-theme="dark"] .t2-page :is(.t2-clue-thumb, .t2-cmp-thumb, .t2-ag-photo, .t2-art-stage):has(> img[src^="data/artifacts/"])::after,
+[data-theme="dark"] .t2-page .t2-bk-pic.is-exam::after { color: #1a1204; }

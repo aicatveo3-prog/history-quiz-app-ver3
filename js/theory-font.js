@@ -42,7 +42,8 @@
       range.setAttribute("aria-valuetext", `${pct}%`);
     }
     if (val) {
-      val.textContent = `${pct}%`;
+      const next = `${pct}%`;
+      if (val.textContent !== next) val.textContent = next;
       val.classList.toggle("is-default", pct === DEF);
     }
     bar.querySelector('[data-fz="down"]').disabled = pct <= MIN;
@@ -93,11 +94,12 @@
   }
 
   function mount() {
-    const page = document.querySelector(".t2-page");
+    const page = document.querySelector('.t2-page:not([data-theory-ver="2"])');
     if (!page || !page.querySelector(".t2-article")) return;
     if (page.firstElementChild && page.firstElementChild.classList.contains("t2-fontbar-wrap")) return;
     const old = page.querySelector(".t2-fontbar-wrap");
     if (old) old.remove();
+    root.style.setProperty("--t2-user-fz", String(pct / 100));
     page.prepend(build());
   }
 
@@ -136,7 +138,7 @@
 
   const popWatch = new MutationObserver((list) => list.forEach((m) => widenPop(m.target)));
   const findPop = () => {
-    const pop = document.querySelector(".t2-src-pop");
+    const pop = document.querySelector('.t2-src-pop[data-theory-ver="1"]');
     if (pop && !pop.dataset.wide) {
       pop.dataset.wide = "1";
       popWatch.observe(pop, { attributes: true, attributeFilter: ["style", "hidden", "class"] });

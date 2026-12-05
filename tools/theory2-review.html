@@ -1,0 +1,4007 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../">
+<title>이론정리2 배당 시각 검토 · 03-3 (21문항)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/theory2/theory.css">
+<link rel="stylesheet" href="styles/theory2/theory-sitemap.css?v=20261202-t11">
+<link rel="stylesheet" href="styles/theory2/theory-relics.css">
+<link rel="stylesheet" href="styles/theory2/theory-ann.css?v=20261204-t26">
+<style>
+  /* Base icon / number utilities from app.css so real .t2-* cards render pixel-identically */
+  .num { font-variant-numeric: tabular-nums; }
+  .ic {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+  .ic-sm { width: 14px; height: 14px; }
+  .ic-fill { fill: currentColor; }
+
+  /* Real 이론정리2 card container inside review workbench */
+  .rv-t2-real {
+    margin-top: 10px;
+    width: 100%;
+    --t2-fz: 1.15;
+  }
+  .rv-t2-real .t2-defs,
+  .rv-t2-real .t2-clues,
+  .rv-t2-real .t2-traps {
+    margin: 0;
+  }
+  .rv-t2-real .t2-clues {
+    grid-template-columns: 1fr;
+  }
+  .rv-t2-real .t2-freq {
+    display: none !important;
+  }
+  .rv-t2-real .t2-sm {
+    margin: 0;
+    grid-template-columns: minmax(190px, 260px) minmax(0, 1fr);
+    gap: 14px 20px;
+    padding: 12px 14px;
+  }
+  .rv-t2-real .t2-sm-row.is-hot {
+    background: color-mix(in srgb, var(--sm-c) 12%, #fff);
+    border-radius: 8px;
+    outline: 1.5px solid color-mix(in srgb, var(--sm-c) 55%, transparent);
+  }
+  .q-map-col .rv-t2-real .t2-sm,
+  .b-desc .rv-t2-real .t2-sm {
+    grid-template-columns: minmax(145px, 195px) minmax(0, 1fr);
+    gap: 10px 14px;
+    padding: 10px 12px;
+  }
+  .q-map-col .rv-t2-real .t2-trap-vs,
+  .b-desc .rv-t2-real .t2-trap-vs {
+    gap: 8px;
+  }
+  .t-slot-toprow {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+  }
+  .rv-topic-sw {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #eef2ec;
+    padding: 3px;
+    border-radius: 999px;
+    border: 1px solid var(--rv-border);
+  }
+  .rv-topic-btn {
+    border: 0;
+    background: transparent;
+    color: var(--rv-muted);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background .15s, color .15s;
+  }
+  .rv-topic-btn:hover { background: rgba(22, 91, 76, 0.08); color: var(--rv-green); }
+  .rv-topic-btn.is-active {
+    background: var(--rv-green);
+    color: #fff;
+  }
+  .rv-topic-btn.is-active:hover { background: var(--rv-green); color: #fff; }
+  .rv-done-wrap { position: relative; }
+  .rv-done-pop {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 60;
+    min-width: 280px;
+    max-height: 70vh;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid var(--rv-border);
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(16, 40, 30, 0.16);
+    padding: 10px;
+    display: none;
+  }
+  .rv-done-pop.is-open { display: block; }
+  .rv-done-era {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--rv-muted);
+    padding: 6px 8px 4px;
+    letter-spacing: -0.01em;
+  }
+  .rv-done-era:not(:first-child) {
+    margin-top: 6px;
+    border-top: 1px solid #edf2eb;
+    padding-top: 9px;
+  }
+  .rv-done-item {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--rv-ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 7px 10px;
+    border-radius: 9px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    text-align: left;
+  }
+  .rv-done-item:hover { background: var(--rv-green-soft); color: var(--rv-green); }
+  .rv-done-item.is-active { background: var(--rv-green); color: #fff; }
+  .rv-done-item .d-chk { font-size: 11.5px; opacity: 0.85; font-weight: 800; }
+  .rv-jump a.is-bronze { border-color: #c5c3ec; color: #433fa3; background: #f4f4fd; }
+  .q-era-pill.is-bronze { background: #ecebfd; color: #433fa3; }
+  .rv-jump a.is-gojoseon { border-color: #e4c297; color: #8c4a08; background: #fdf6ec; }
+  .q-era-pill.is-gojoseon { background: #faebd7; color: #8c4a08; }
+  .rv-jump a.is-states { border-color: #9ec9d6; color: #11536a; background: #eef8fb; }
+  .q-era-pill.is-states { background: #e1f3f8; color: #11536a; }
+  .rv-jump a.is-goguryeo { border-color: #deb3b8; color: #8c1f2e; background: #fdf2f3; }
+  .q-era-pill.is-goguryeo { background: #fae4e7; color: #8c1f2e; }
+  .rv-jump a.is-baekje { border-color: #d6b8e6; color: #672b87; background: #f8f1fc; }
+  .q-era-pill.is-baekje { background: #f1e3f9; color: #672b87; }
+  .rv-jump a.is-silla { border-color: #dfc37d; color: #7c5600; background: #fdf8e8; }
+  .q-era-pill.is-silla { background: #faefc9; color: #7c5600; }
+  .rv-ann-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1.5px solid var(--rv-green);
+    background: var(--rv-green-soft);
+    color: var(--rv-green);
+    border-radius: 999px;
+    padding: 0 12px;
+    height: 32px;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .rv-ann-toggle.is-off {
+    border-color: var(--rv-border);
+    background: #fff;
+    color: var(--rv-muted);
+  }
+  .rv-ann-toggle:hover { filter: brightness(0.96); }
+  .rv-plain-img {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+  }
+  .rv-plain-img img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+  :root {
+    --rv-bg: #f4f6f2;
+    --rv-card: #ffffff;
+    --rv-border: #d9e1d6;
+    --rv-ink: #16211c;
+    --rv-muted: #52635a;
+    --rv-green: #165b4c;
+    --rv-green-soft: #e6f2ee;
+    --rv-blue: #1d57b8;
+    --rv-blue-soft: #e9f1fe;
+    --rv-amber: #a35700;
+    --rv-amber-soft: #fef4e4;
+    --rv-red: #b92c25;
+    --rv-red-soft: #fdecec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--rv-bg);
+    color: var(--rv-ink);
+    font-family: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+    line-height: 1.5;
+  }
+
+  /* Top Bar */
+  .rv-top {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rv-border);
+    padding: 10px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+  }
+  .rv-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .rv-brand h1 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .rv-brand .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--rv-green);
+    color: #fff;
+  }
+  .rv-brand p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--rv-muted);
+  }
+  .rv-modes {
+    display: flex;
+    gap: 4px;
+    background: #edf1ea;
+    padding: 4px;
+    border-radius: 999px;
+  }
+  .rv-mode-btn {
+    border: 0;
+    background: transparent;
+    color: var(--rv-muted);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  .rv-mode-btn.is-active {
+    background: var(--rv-green);
+    color: #fff;
+  }
+  .rv-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .rv-btn {
+    height: 34px;
+    padding: 0 13px;
+    border-radius: 999px;
+    border: 1px solid var(--rv-border);
+    background: #fff;
+    color: var(--rv-ink);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .rv-btn:hover { border-color: var(--rv-green); color: var(--rv-green); }
+  .rv-btn.is-primary {
+    background: var(--rv-green);
+    border-color: var(--rv-green);
+    color: #fff;
+  }
+  .rv-btn.is-primary:hover { filter: brightness(1.06); color: #fff; }
+  .rv-fb-count {
+    font-size: 12.5px;
+    color: var(--rv-muted);
+    font-weight: 600;
+  }
+  .rv-fb-count b { color: var(--rv-red); }
+
+  /* Quick Jump Strip */
+  .rv-jump {
+    background: #fff;
+    border-bottom: 1px solid var(--rv-border);
+    padding: 8px 22px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .rv-jump-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--rv-muted);
+    margin-right: 4px;
+  }
+  .rv-jump a, .rv-jump button {
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--rv-border);
+    background: #f8faf7;
+    color: var(--rv-ink);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .rv-jump a:hover, .rv-jump button:hover {
+    border-color: var(--rv-green);
+    background: var(--rv-green-soft);
+    color: var(--rv-green);
+  }
+  .rv-jump .is-paleo { border-left: 3px solid #c96a2b; }
+  .rv-jump .is-neo { border-left: 3px solid #165b4c; }
+  .rv-jump .is-b-in {
+    background: #e3f5ec;
+    border-color: #218566;
+    color: #0e523e;
+  }
+  .rv-jump .is-b-out {
+    background: #fdeaea;
+    border-color: #d65750;
+    color: #9e221b;
+  }
+  .rv-jump .is-b-in:hover { background: #167a5c; color: #fff; border-color: #167a5c; }
+  .rv-jump .is-b-out:hover { background: #c83730; color: #fff; border-color: #c83730; }
+  .rv-b-summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: 6px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .rv-b-summary .s-in {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #167a5c;
+    color: #fff;
+  }
+  .rv-b-summary .s-out {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #c83730;
+    color: #fff;
+  }
+
+  /* Main container */
+  .rv-main {
+    max-width: 1840px;
+    margin: 0 auto;
+    padding: 20px 24px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+
+  /* Question Card (Mode 1: 문항별 보기) */
+  .q-card {
+    background: var(--rv-card);
+    border: 1px solid var(--rv-border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(20, 40, 30, 0.04);
+    scroll-margin-top: 112px;
+  }
+  .q-head {
+    padding: 13px 20px;
+    background: #f9fbf8;
+    border-bottom: 1px solid var(--rv-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .q-id {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--rv-green);
+  }
+  .q-era-pill {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .q-era-pill.is-paleo { background: #fdf0e6; color: #9c4b14; }
+  .q-era-pill.is-neo { background: var(--rv-green-soft); color: var(--rv-green); }
+  .q-ans {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--rv-blue);
+    background: var(--rv-blue-soft);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .q-stats {
+    margin-left: auto;
+    font-size: 13.5px;
+    color: var(--rv-muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .q-body {
+    display: grid;
+    grid-template-columns: minmax(500px, 640px) minmax(0, 1fr);
+    gap: 0;
+  }
+  @media (max-width: 1020px) {
+    .q-body { grid-template-columns: 1fr; }
+  }
+
+  /* Left: Annotated Question Photo */
+  .q-photo-col {
+    border-right: 1px solid var(--rv-border);
+    padding: 14px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: sticky;
+    top: 72px;
+    align-self: start;
+    max-height: calc(100vh - 84px);
+    overflow-y: auto;
+  }
+  @media (max-width: 1020px) {
+    .q-photo-col {
+      position: static;
+      max-height: none;
+      overflow: visible;
+      border-right: 0;
+      border-bottom: 1px solid var(--rv-border);
+    }
+  }
+  .q-photo-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--rv-muted);
+    background: #f5f8f4;
+    padding: 6px 10px;
+    border-radius: 10px;
+  }
+  .q-photo-bar strong { color: var(--rv-blue); font-weight: 700; }
+  .q-photo-bar button {
+    border: 1px solid var(--rv-border);
+    background: #fff;
+    border-radius: 999px;
+    padding: 2px 9px;
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .q-photo-stage {
+    min-height: 620px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+  .q-photo-stage .ann-host {
+    width: 100%;
+    min-height: 600px;
+  }
+
+  /* Right: Mapped Theory2 Cards */
+  .q-map-col {
+    padding: 16px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: #fcfdfb;
+  }
+  .m-group-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .m-group-head .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+  .m-group-head.is-core { color: var(--rv-green); }
+  .m-group-head.is-core .dot { background: var(--rv-green); }
+  .m-group-head.is-ref { color: var(--rv-blue); }
+  .m-group-head.is-ref .dot { background: var(--rv-blue); }
+  .m-group-head.is-trap { color: #8c4b00; }
+  .m-group-head.is-trap .dot { background: #d97706; }
+  .m-group-head.is-border { color: var(--rv-amber); }
+  .m-group-head.is-border .dot { background: var(--rv-amber); }
+
+  .m-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .m-item {
+    border: 1px solid var(--rv-border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color .15s, box-shadow .15s, background .15s;
+  }
+  .m-item:hover {
+    border-color: var(--rv-blue);
+    background: #f9fbff;
+  }
+  .m-item.is-selected {
+    border-color: var(--rv-blue);
+    box-shadow: 0 0 0 2px rgba(29, 87, 184, 0.2);
+    background: #f3f8ff;
+  }
+  .m-item.is-flagged-remove {
+    border-color: var(--rv-red);
+    background: var(--rv-red-soft);
+  }
+  .m-item.is-flagged-add {
+    border-color: var(--rv-green);
+    background: var(--rv-green-soft);
+  }
+  .m-item-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+  }
+  .tag-topic {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: #165b4c;
+    color: #fff;
+  }
+  .tag-topic.is-other { background: #2c4c7c; }
+  .tag-kind {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: #eef2ec;
+    color: #36473f;
+  }
+  .tag-rel {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--rv-blue-soft);
+    color: var(--rv-blue);
+  }
+  .m-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--rv-ink);
+  }
+  .m-excerpt {
+    margin: 4px 0 0;
+    font-size: 12.5px;
+    color: var(--rv-muted);
+    line-height: 1.45;
+  }
+  .m-full {
+    margin-top: 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f6f9f5;
+    border: 1px solid #e2eae0;
+    font-size: 12.5px;
+    color: var(--rv-ink);
+    line-height: 1.55;
+  }
+  .m-full-lead {
+    margin: 0;
+    font-weight: 600;
+    color: #16211c;
+  }
+  .m-full-body {
+    margin: 6px 0 0;
+    color: #2f3e36;
+  }
+  .m-full-pts {
+    margin: 8px 0 0;
+    padding-left: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .m-full-pts li {
+    color: #2f3e36;
+  }
+  .m-full-pts strong {
+    color: var(--rv-green);
+    font-weight: 700;
+  }
+  .m-full-cmp {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+  .m-full-cmp-pill {
+    font-size: 11.5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--rv-border);
+    color: #2c3d35;
+  }
+  .m-full-cmp-pill.is-self {
+    background: var(--rv-green-soft);
+    border-color: var(--rv-green);
+    color: var(--rv-green);
+    font-weight: 700;
+  }
+  .m-full-sm {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .m-full-sm-coin {
+    height: 36px;
+    width: auto;
+    border-radius: 6px;
+    border: 1px solid var(--rv-border);
+    background: #fff;
+    padding: 2px;
+  }
+  .m-full-trap-parts {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .m-full-trap-part {
+    padding: 6px 9px;
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid #e7dfd0;
+    font-size: 12.5px;
+  }
+  .m-full-sec-meta {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--rv-muted);
+    margin-bottom: 5px;
+  }
+  .m-foot {
+    margin-top: 7px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .m-open-link {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--rv-green);
+    text-decoration: none;
+  }
+  .m-open-link:hover { text-decoration: underline; }
+  .m-mini-btn {
+    margin-left: auto;
+    border: 1px solid var(--rv-border);
+    background: #fff;
+    border-radius: 999px;
+    padding: 2px 9px;
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--rv-muted);
+  }
+  .m-mini-btn:hover { border-color: var(--rv-red); color: var(--rv-red); }
+  .m-mini-btn.is-on { background: var(--rv-red); border-color: var(--rv-red); color: #fff; }
+  .m-mini-btn.is-add:hover { border-color: var(--rv-green); color: var(--rv-green); }
+  .m-mini-btn.is-add.is-on { background: var(--rv-green); border-color: var(--rv-green); color: #fff; }
+
+  /* Clickable linked-question chips inside each card */
+  .m-qlinks {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed #dde5da;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+  }
+  .m-qlinks-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--rv-muted);
+    margin-right: 2px;
+  }
+  .m-qpill {
+    border: 1px solid var(--rv-border);
+    background: #fff;
+    border-radius: 999px;
+    padding: 2px 9px;
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: transform .1s, border-color .15s, background .15s;
+  }
+  .m-qpill.is-c {
+    border-color: #b7d7cb;
+    background: #eef7f3;
+    color: var(--rv-green);
+  }
+  .m-qpill.is-r {
+    border-color: #c1d5f4;
+    background: #eef4fd;
+    color: var(--rv-blue);
+  }
+  .m-qpill.is-cur {
+    box-shadow: inset 0 0 0 1.5px currentColor;
+  }
+  .m-qpill:hover {
+    transform: translateY(-1px);
+    filter: brightness(0.96);
+  }
+
+  /* Instant Question Preview Modal (Full-screen 1 / 2 / 3-up edge-to-edge viewer) */
+  dialog.rv-qmodal {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: #e9efe7;
+    box-shadow: none;
+    overflow: hidden;
+  }
+  dialog.rv-qmodal[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  dialog.rv-qmodal::backdrop {
+    background: rgba(12, 24, 19, 0.72);
+  }
+  .rv-qm-wrap {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+  .rv-qm-head {
+    flex: none;
+    padding: 5px 10px;
+    background: #fff;
+    border-bottom: 1px solid var(--rv-border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 42px;
+  }
+  .rv-qm-titles {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 34vw;
+  }
+  .rv-qm-titles strong {
+    font-size: 14px;
+    color: var(--rv-ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .rv-qm-titles span {
+    font-size: 12px;
+    color: var(--rv-muted);
+    white-space: nowrap;
+    flex: none;
+  }
+  .rv-qm-strip {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 4px;
+    align-items: center;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 1px 0;
+  }
+  .rv-qm-strip::-webkit-scrollbar { display: none; }
+  .rv-qm-strip .m-qpill {
+    flex: none;
+    padding: 2px 8px;
+    font-size: 11.5px;
+  }
+  .rv-qm-strip .m-qpill.is-active {
+    background: var(--rv-green);
+    border-color: var(--rv-green);
+    color: #fff;
+  }
+  .rv-qm-strip .m-qpill.is-r.is-active {
+    background: var(--rv-blue);
+    border-color: var(--rv-blue);
+    color: #fff;
+  }
+  .rv-qm-controls {
+    flex: none;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .rv-qm-colgrp {
+    display: inline-flex;
+    background: #e9efe6;
+    padding: 2px;
+    border-radius: 999px;
+    gap: 2px;
+    margin-right: 2px;
+  }
+  .rv-qm-colbtn {
+    border: 0;
+    background: transparent;
+    color: var(--rv-muted);
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .rv-qm-colbtn.is-active {
+    background: var(--rv-green);
+    color: #fff;
+  }
+  .rv-qm-body {
+    padding: 4px;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    overflow: hidden;
+    background: #e6ece4;
+  }
+  .rv-qm-grid {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(var(--qm-cols, 3), minmax(0, 1fr));
+    gap: 4px;
+    align-items: stretch;
+  }
+  .rv-qm-pane {
+    height: 100%;
+    min-height: 0;
+    background: #fff;
+    border: 1px solid #d5ded2;
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .rv-qm-pane-head {
+    flex: none;
+    padding: 4px 10px;
+    background: #f7faf6;
+    border-bottom: 1px solid var(--rv-border);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+  .rv-qm-pane-body {
+    flex: 1;
+    min-height: 0;
+    padding: 2px;
+    display: flex;
+    overflow: hidden;
+    cursor: zoom-out;
+  }
+  .rv-qm-pane-body .ann-host {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+  .t-slot-count-btn {
+    border: 0;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--rv-green);
+    color: #fff;
+    white-space: nowrap;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: filter .15s, transform .1s;
+  }
+  .t-slot-count-btn:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  /* Mode 2: 이론 카드별 보기 */
+  .t-sec-title {
+    font-size: 21px;
+    font-weight: 800;
+    margin: 10px 0 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--rv-green);
+  }
+  .t-slot-card {
+    background: #fff;
+    border: 1px solid var(--rv-border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(20, 40, 30, 0.03);
+  }
+  .t-slot-head {
+    padding: 16px 22px;
+    background: #f8faf7;
+    border-bottom: 1px solid var(--rv-border);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .t-slot-info { width: 100%; min-width: 0; }
+  .t-slot-title {
+    font-size: 17px;
+    font-weight: 800;
+    margin: 4px 0;
+  }
+  .t-slot-count {
+    font-size: 14px;
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--rv-green);
+    color: #fff;
+    white-space: nowrap;
+  }
+  .t-slot-gallery {
+    padding: 16px 18px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(490px, 1fr));
+    gap: 16px;
+    background: #fcfdfb;
+  }
+  .t-q-tile {
+    border: 1px solid var(--rv-border);
+    border-radius: 12px;
+    background: #fff;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .t-q-tile-head {
+    padding: 9px 13px;
+    background: #f6f9f5;
+    border-bottom: 1px solid var(--rv-border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    min-width: 0;
+  }
+  .t-q-tile-head > button,
+  .t-q-tile-head > a,
+  .t-q-tile-head .pill-c,
+  .t-q-tile-head .pill-r {
+    flex: none;
+    white-space: nowrap;
+  }
+  .t-q-tile-head > span:not(.pill-c):not(.pill-r) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12.5px !important;
+  }
+  .t-q-tile-head .m-qpill {
+    font-size: 13px;
+    padding: 3px 10px;
+  }
+  .t-q-tile-head .pill-c { background: var(--rv-green-soft); color: var(--rv-green); padding: 3px 9px; border-radius: 999px; font-size: 12px; }
+  .t-q-tile-head .pill-r { background: var(--rv-blue-soft); color: var(--rv-blue); padding: 3px 9px; border-radius: 999px; font-size: 12px; }
+  .t-q-tile-body {
+    padding: 10px 12px;
+    min-height: 600px;
+  }
+  .t-q-tile-body .ann-host {
+    width: 100%;
+    min-height: 580px;
+  }
+
+  .m-item.is-bmini-in {
+    border: 1.5px solid #228a6b;
+    border-left: 5px solid #167a5c;
+    background: #f2fbf7;
+  }
+  .m-item.is-bmini-out {
+    border: 1.5px solid #dc6660;
+    border-left: 5px solid #c83730;
+    background: #fef5f5;
+  }
+
+  /* Mode 3: 경계선 B1~B12 집중 보기 */
+  .b-card {
+    background: #fff;
+    border: 2px solid #ecd8b8;
+    border-left-width: 7px;
+    border-radius: 16px;
+    overflow: hidden;
+    scroll-margin-top: 112px;
+    transition: border-color .2s, box-shadow .2s, background .2s;
+  }
+  .b-card.is-state-in {
+    border-color: #1c8566;
+    box-shadow: 0 4px 18px rgba(22, 122, 92, 0.14);
+  }
+  .b-card.is-state-out {
+    border-color: #d64e47;
+    box-shadow: 0 4px 18px rgba(200, 55, 48, 0.13);
+    background: #fffafa;
+  }
+  .b-card.is-kb-active {
+    box-shadow: 0 0 0 3px rgba(29, 87, 184, 0.28), 0 6px 22px rgba(20, 40, 30, 0.14);
+  }
+  .b-kb-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--rv-muted);
+    background: #f2f5f1;
+    border: 1px solid var(--rv-border);
+    border-radius: 8px;
+    padding: 4px 8px;
+    margin-left: auto;
+    white-space: nowrap;
+  }
+  .b-card.is-kb-active .b-kb-hint {
+    background: var(--rv-blue-soft);
+    border-color: #aac4ec;
+    color: var(--rv-blue);
+  }
+  .b-head {
+    padding: 13px 18px;
+    border-bottom: 1.5px solid transparent;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    transition: background .2s, border-color .2s;
+  }
+  .b-card.is-state-in .b-head {
+    background: #e2f5ec;
+    border-bottom-color: #b7e2cf;
+  }
+  .b-card.is-state-out .b-head {
+    background: #fde8e7;
+    border-bottom-color: #f3c1be;
+  }
+  .b-code {
+    font-size: 14px;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 8px;
+    color: #fff;
+  }
+  .b-card.is-state-in .b-code { background: #147054; }
+  .b-card.is-state-out .b-code { background: #c5342d; }
+  .b-status {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .b-status.is-in {
+    background: #147054;
+    color: #fff;
+  }
+  .b-status.is-out {
+    background: #c5342d;
+    color: #fff;
+  }
+  .b-card.is-state-out .b-photo {
+    background: #fffcfc;
+  }
+  .b-card.is-state-out .b-desc {
+    background: #fff9f9;
+  }
+  .b-card.is-state-in .b-box {
+    background: #f3fbf7;
+    border-color: #bfe0d1;
+  }
+  .b-card.is-state-out .b-box {
+    background: #fff3f2;
+    border-color: #f1c7c4;
+  }
+  .b-card.is-state-out .b-box h4 {
+    color: #a82822;
+  }
+  .b-toggle-wrap {
+    margin-left: auto;
+    display: flex;
+    gap: 6px;
+  }
+  .b-toggle {
+    border: 1.5px solid var(--rv-border);
+    background: #fff;
+    border-radius: 999px;
+    padding: 5px 13px;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s;
+  }
+  .b-toggle.is-keep { color: #147054; border-color: #8cc9b3; }
+  .b-toggle.is-drop { color: #b92c25; border-color: #e6a29e; }
+  .b-toggle.is-keep:hover, .b-toggle.is-keep.is-on { background: #147054; border-color: #147054; color: #fff; }
+  .b-toggle.is-drop:hover, .b-toggle.is-drop.is-on { background: #c5342d; border-color: #c5342d; color: #fff; }
+  .b-body {
+    display: grid;
+    grid-template-columns: minmax(480px, 600px) minmax(0, 1fr);
+  }
+  @media (max-width: 980px) {
+    .b-body { grid-template-columns: 1fr; }
+  }
+  .b-photo {
+    padding: 14px;
+    border-right: 1px solid var(--rv-border);
+    background: #fff;
+  }
+  .b-photo .ann-host { width: 100%; min-height: 580px; }
+  .b-desc {
+    padding: 18px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .b-box {
+    background: #f8faf7;
+    border: 1px solid var(--rv-border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .b-box h4 { margin: 0 0 8px; font-size: 14.5px; color: var(--rv-green); }
+  .b-box p { margin: 0; font-size: 14px; color: var(--rv-ink); }
+  .b-pros {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 680px) { .b-pros { grid-template-columns: 1fr; } }
+  .b-pro {
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+  .b-pro.is-yes { background: #edf7f2; border: 1px solid #c3e2d4; }
+  .b-pro.is-no { background: #fdf3f2; border: 1px solid #f0cbc8; }
+  .b-pro b { display: block; margin-bottom: 5px; }
+  .b-rule {
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.55;
+  }
+  .b-rule.is-in {
+    background: #daf3e7;
+    border: 1.5px solid #1c8566;
+    color: #0d4a38;
+  }
+  .b-rule.is-out {
+    background: #fce4e3;
+    border: 1.5px solid #d64e47;
+    color: #8f1d17;
+  }
+  .b-rule b {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 3px;
+  }
+  .b-qchips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .b-qchip {
+    border: 1px solid var(--rv-border);
+    background: #fff;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .b-qchip.is-active { background: var(--rv-blue); border-color: var(--rv-blue); color: #fff; }
+
+  /* Feedback Drawer */
+  .rv-drawer {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 40;
+    width: min(460px, calc(100vw - 32px));
+    background: #fff;
+    border: 1px solid var(--rv-green);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(16, 40, 30, 0.18);
+    padding: 14px 16px;
+    display: none;
+  }
+  .rv-drawer.is-open { display: block; }
+  .rv-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .rv-drawer-head strong { font-size: 14px; }
+  .rv-drawer textarea {
+    width: 100%;
+    height: 160px;
+    border: 1px solid var(--rv-border);
+    border-radius: 10px;
+    padding: 10px;
+    font: inherit;
+    font-size: 12.5px;
+    resize: vertical;
+  }
+  .rv-drawer-foot {
+    margin-top: 8px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .rv-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    background: #16211c;
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    z-index: 60;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s;
+  }
+  .rv-toast.is-show { opacity: 1; }
+</style>
+</head>
+<body>
+  <header class="rv-top">
+    <div class="rv-brand">
+      <h1>이론정리2 배당 시각 검토 <span class="badge" id="rv-topic-badge">03-4 · 20문항</span></h1>
+      <p>오른쪽 이론정리2 카드를 클릭하면 왼쪽 문제 사진에 파란 테두리로 해당 근거 위치가 바로 표시됩니다.</p>
+    </div>
+    <div class="rv-topic-sw" role="group" aria-label="검토 단원 선택">
+      <div class="rv-done-wrap">
+        <button type="button" class="rv-topic-btn" id="btn-done-topics" aria-expanded="false" aria-controls="rv-done-pop">✓ 확정 완료 (14) ▾</button>
+        <div class="rv-done-pop" id="rv-done-pop" role="menu"></div>
+      </div>
+      <button type="button" class="rv-topic-btn is-active" id="btn-cur-work-topic" data-rv-topic="03-4">03-4 신라 하대 (20)</button>
+    </div>
+    <nav class="rv-modes" aria-label="보기 방식">
+      <button type="button" class="rv-mode-btn is-active" data-mode="questions" id="btn-mode-q">문항별 보기 (20)</button>
+      <button type="button" class="rv-mode-btn" data-mode="slots">이론 카드별 보기</button>
+      <button type="button" class="rv-mode-btn" data-mode="borderline" id="btn-mode-b">🟡 경계선 O1~O9</button>
+    </nav>
+    <div class="rv-actions">
+      <button type="button" class="rv-ann-toggle" id="btn-toggle-ann" title="문제 사진 위 해설 · 형광펜 표시 켜기/끄기">해설 보기 ON</button>
+      <a class="rv-btn" href="tools/theory2-diff.html" target="_blank" title="이론정리2 본문 수정 전후 비교 보고서">📝 이론 수정 전후 (6)</a>
+      <a class="rv-btn is-primary" id="rv-open-t2" href="index.html#theory2/03-4" target="_blank">이론정리2 열기 ↗</a>
+    </div>
+  </header>
+
+  <div class="rv-jump" id="jump-bar"></div>
+  <main class="rv-main" id="main"></main>
+
+  <div class="rv-toast" id="toast"></div>
+
+  <dialog id="rv-qmodal" class="rv-qmodal" aria-labelledby="rv-qm-title">
+    <div class="rv-qm-wrap">
+      <div class="rv-qm-head">
+        <div class="rv-qm-titles">
+          <strong id="rv-qm-title"></strong>
+          <span id="rv-qm-sub"></span>
+        </div>
+        <div class="rv-qm-strip" id="rv-qm-strip"></div>
+        <div class="rv-qm-controls">
+          <button type="button" class="rv-ann-toggle" id="rv-qm-ann" style="height:28px;padding:0 10px;font-size:11.5px;" title="해설 표시 켜기/끄기">해설 ON</button>
+          <div class="rv-qm-colgrp" role="group" aria-label="한 번에 볼 문제 수">
+            <button type="button" class="rv-qm-colbtn" data-qm-cols="1">1개</button>
+            <button type="button" class="rv-qm-colbtn" data-qm-cols="2">2개</button>
+            <button type="button" class="rv-qm-colbtn is-active" data-qm-cols="3">3개</button>
+          </div>
+          <button type="button" class="rv-btn" id="rv-qm-prev" style="height:28px;padding:0 10px;font-size:12px;">← 이전</button>
+          <button type="button" class="rv-btn" id="rv-qm-next" style="height:28px;padding:0 10px;font-size:12px;">다음 →</button>
+          <button type="button" class="rv-btn is-primary" id="rv-qm-close" style="height:28px;padding:0 11px;font-size:12px;">닫기</button>
+        </div>
+      </div>
+      <div class="rv-qm-body"><div class="rv-qm-grid" id="rv-qm-grid"></div></div>
+    </div>
+  </dialog>
+
+  <script src="data/bundle/units.js"></script>
+  <script src="data/bundle/artifacts.js"></script>
+  <script src="data/bundle/theory2.js?v=20261204-t42"></script>
+  <script src="data/annotations/badge-map2.js?v=20261205-t49"></script>
+  <script src="js/theory2/theory.js?v=20261202-t11"></script>
+  <script src="js/theory2/theory-sitemap.js?v=20261202-t11"></script>
+  <script src="js/theory2/theory-ann.js?v=20261204-t48"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const QIDS_011 = ["81-01", "79-01", "78-01", "76-01", "74-01", "71-01", "69-01", "66-01", "64-01", "63-01", "61-01"];
+      const QIDS_012 = ["80-01", "77-01", "75-01", "73-01", "72-01", "70-01", "68-01", "67-01", "65-01", "62-01"];
+      const QIDS_013 = ["81-02", "78-02", "77-02", "75-02", "74-02", "72-02", "68-02", "65-02"];
+      const QIDS_014 = ["81-03", "80-02", "79-02", "78-03", "77-03", "76-02", "73-04", "71-02", "70-02", "69-03", "68-03", "67-02", "66-02", "64-02", "63-02", "62-02", "61-02"];
+      const QIDS_021 = ["81-05", "80-05", "75-07", "73-06", "72-03", "70-04", "69-05", "68-05", "68-08", "66-04", "65-05", "64-07", "62-04", "61-04", "61-06"];
+      const QIDS_022 = ["81-07", "79-03", "78-04", "77-05", "76-03", "75-09", "73-05", "72-04", "71-05", "70-03", "69-04", "68-04", "67-03", "66-05", "65-03", "64-06"];
+      const QIDS_023 = ["81-04", "80-04", "78-07", "77-06", "74-04", "73-02", "71-06", "71-08", "69-02", "69-07", "67-05", "65-06", "64-05", "63-04", "63-07", "62-06", "61-07"];
+      const QIDS_024 = ["81-06", "79-04", "75-04", "73-03", "71-03", "68-07", "62-03"];
+      const QIDS_025 = ["78-06", "77-08", "75-05", "74-03", "73-09", "64-03", "63-03", "61-03"];
+      const QIDS_026 = ["80-03", "79-06", "78-05", "77-04", "76-04", "75-03", "74-05", "72-05", "71-04", "70-05", "69-06", "68-48", "67-04", "66-03", "65-04", "64-04", "62-05"];
+      const QIDS_031 = ["80-06", "79-08", "76-06", "74-06", "69-48", "67-07", "62-08"];
+      const QIDS_032 = ["80-07", "79-05", "76-05", "76-07", "74-09", "72-06", "71-07", "70-06", "69-08", "67-06", "66-06", "65-08", "63-05", "63-10", "62-09", "61-05"];
+      const QIDS_033 = ["81-10", "80-08", "79-07", "78-09", "77-07", "76-08", "75-08", "74-07", "73-08", "72-07", "71-09", "70-07", "69-09", "68-10", "67-09", "66-08", "65-07", "64-08", "63-08", "62-07", "61-10"];
+      const QIDS_034 = ["81-08", "80-09", "79-10", "78-08", "77-10", "76-09", "75-06", "74-08", "73-07", "72-08", "72-10", "70-08", "70-09", "68-06", "67-08", "66-07", "65-09", "64-09", "63-06", "61-08"];
+      const Q_META = {
+        "81-01": { era: "신석기", ans: "④ 빗살무늬 토기 식량 저장", clue: "통영 연대도·상노대도 조개더미(패총)" },
+        "79-01": { era: "구석기", ans: "② 동굴이나 강가의 막집", clue: "웅기 굴포리 · 공주 석장리 뗀석기" },
+        "78-01": { era: "신석기", ans: "⑤ 가락바퀴와 뼈바늘 옷 제작", clue: "여수 안도 조개더미 · 덧무늬 토기" },
+        "76-01": { era: "구석기", ans: "⑤ 동굴이나 강가의 막집", clue: "연천 전곡리 주먹도끼 · 기존 학설 반박" },
+        "74-01": { era: "신석기", ans: "③ 농경과 목축 식량 생산", clue: "서울 암사동 유적 · 빗살무늬 · 갈돌·갈판" },
+        "71-01": { era: "구석기", ans: "① 동굴이나 바위 그늘", clue: "연천 전곡리 체험 · 주먹도끼 · 불 피우기" },
+        "69-01": { era: "신석기", ans: "③ 가락바퀴와 뼈바늘 옷 제작", clue: "부산 동삼동 패총 · 빗살무늬 토기" },
+        "66-01": { era: "구석기", ans: "② 동굴이나 막집", clue: "공주 석장리 축제 · 주먹도끼 제작" },
+        "64-01": { era: "신석기", ans: "⑤ 가락바퀴와 뼈바늘 옷 제작", clue: "갈돌과 갈판 · 빗살무늬 토기" },
+        "63-01": { era: "구석기", ans: "⑤ 동굴이나 강가의 막집", clue: "연천 전곡리 아슐리안형 주먹도끼 · 모비우스" },
+        "61-01": { era: "신석기", ans: "④ 농경과 목축 식량 생산", clue: "양양 오산리 집터 · 덧무늬 · 이음낚시" },
+        "80-01": { era: "청동기", ans: "① 청동 방울 의례 도구", clue: "화순 고인돌 · 유네스코 세계유산 · 채석장" },
+        "77-01": { era: "청동기", ans: "③ 많은 인력 동원 고인돌 축조", clue: "여주 흔암리 · 민무늬 토기 · 반달 돌칼 · 탄화미" },
+        "75-01": { era: "청동기", ans: "④ 많은 인력 동원 고인돌 축조", clue: "부여 송국리 · 송국리형 토기 · 비파형 동검" },
+        "73-01": { era: "청동기", ans: "② 반달 돌칼로 벼 수확", clue: "부여 송국리 · 비파형 동검 · 민무늬(송국리형) 토기" },
+        "72-01": { era: "청동기", ans: "② 지배층 무덤 고인돌 축조", clue: "여주 흔암리 · 탄화된 쌀(벼농사) · 민무늬 · 반달 돌칼" },
+        "70-01": { era: "청동기", ans: "③ 많은 인력 동원 고인돌 축조", clue: "사유 재산과 계급 · 퀴즈 그림(비파형 동검)" },
+        "68-01": { era: "청동기", ans: "① 반달 돌칼로 벼 수확", clue: "고창 고인돌 · 2000년 유네스코 세계유산 · 계급" },
+        "67-01": { era: "청동기", ans: "④ 비파형 동검과 청동 거울 제작", clue: "울주 검단리 · 환호(방어 시설) · 고인돌 · 민무늬 토기" },
+        "65-01": { era: "청동기", ans: "② 많은 인력 동원 고인돌 축조", clue: "부여 송국리 · 비파형 동검 · 민무늬 토기 · 환호와 목책" },
+        "62-01": { era: "청동기", ans: "① 반달 돌칼로 벼 수확", clue: "사유 재산과 계급 · 민무늬 토기 · 비파형 동검 · 고인돌" },
+        "81-02": { era: "고조선", ans: "⑤ 한과 진국 사이 중계 무역", clue: "준왕 · 위만 망명(박사 · 서쪽 변경 백 리)" },
+        "78-02": { era: "고조선", ans: "② (가) - (다) - (나)", clue: "연 진개 침략 → 위만 진번·임둔 복속 → 우거왕 한 무제 항전" },
+        "77-02": { era: "고조선", ans: "⑤ 범금 8조 제정", clue: "한 사신 섭하(비왕 장 살해) · 한 무제 침략 · 우거왕 항전" },
+        "75-02": { era: "고조선", ans: "① 위만이 왕위를 찬탈하였다", clue: "(가) 준왕 망명 ~ (나) 좌장군·누선장군 왕검성 포위 · 우거왕 항전" },
+        "74-02": { era: "고조선", ans: "⑤ 왕 아래 상·대부·장군 관직", clue: "강화 참성단 · 단군왕검 · 개천절" },
+        "72-02": { era: "고조선", ans: "③ (다) 왕검성 위치", clue: "한 무제 침략 · 상·대부·장군 · 한↔진국 중계 무역 · 범금 8조" },
+        "68-02": { era: "고조선", ans: "④ 진번·임둔 등 주변 지역 복속", clue: "위만 회상(준왕 축출 · 왕검성 도읍 정비)" },
+        "65-02": { era: "고조선", ans: "⑤ 범금 8조를 통해 사회 질서 유지", clue: "니계상 참 · 우거왕 피살 · 왕검성 성기 항전 · 한 4군 설치" },
+        "81-03": { era: "동예", ans: "④ 읍락 간 경계 중시 책화", clue: "읍군·삼로 · 단궁·과하마·반어피 · 무천" },
+        "80-02": { era: "고구려", ans: "② 서옥제 혼인 풍습", clue: "대로·패자 · 고추가 · 연노부·절노부" },
+        "79-02": { era: "부여·동예", ans: "④ (나) 단궁·과하마·반어피", clue: "(가) 영고·흰옷·형사취수제 / (나) 책화·족외혼·호랑이" },
+        "78-03": { era: "삼한·부여", ans: "① (가) 신성 지역 소도", clue: "(가) 5월 제사·천군 / (나) 은력 정월·영고" },
+        "77-03": { era: "동예", ans: "② 책화의 사회적 의미", clue: "단궁·과하마·반어피 · 10월 무천 · 호랑이 숭배" },
+        "76-02": { era: "고구려", ans: "② 10월 제천 행사 동맹", clue: "5부 중 계루부 왕위 · 상가·대로·패자 · 서옥" },
+        "73-04": { era: "옥저·삼한", ans: "③ (나) 신성 지역 소도", clue: "(가) 삼로·소금/해산물·뼈만 추려 / (나) 신지·읍차·벼농사·5월/10월" },
+        "71-02": { era: "부여", ans: "④ 여러 가(加) 사출도 주관", clue: "1책 12법(12배 변상) · 소 발굽 길흉(우제점복)" },
+        "70-02": { era: "동예", ans: "③ 10월 제천 행사 무천", clue: "삼베·명주 · 단궁·과하마·반어피 (부여·삼한 비교표)" },
+        "69-03": { era: "동예·삼한", ans: "③ ㄴ(동예 책화), ㄷ(삼한 신지·읍차)", clue: "(가) 읍군·삼로·무천·호랑이 / (나) 5월·천군" },
+        "68-03": { era: "부여", ans: "③ 여러 가(加) 사출도 주관", clue: "산릉과 넓은 못 · 은력 정월 영고" },
+        "67-02": { era: "제천 비교", ans: "④ ㄴ(고구려 동맹), ㄹ(삼한 5·10월)", clue: "부여·고구려·동예·삼한 4개국 제천 행사 비교" },
+        "66-02": { era: "옥저", ans: "② 혼인 풍습 민며느리제", clue: "대군왕 없음 · 삼로 · 뼈만 추려 큰 목곽(가족 공동묘)" },
+        "64-02": { era: "부여", ans: "① 영고 제천 행사", clue: "오곡 흉년→왕 교체·처형 · 가축 관직명(마가·우가·구가)" },
+        "63-02": { era: "동예", ans: "④ 제천 행사 무천", clue: "읍군·삼로 · 단궁·과하마·반어피 · 책화 변상" },
+        "62-02": { era: "부여", ans: "② 여러 가(加) 사출도 통치", clue: "쑹화강 지도 · 12월 영고 · 명마·적옥·담비 가죽 · 형사취수제" },
+        "61-02": { era: "삼한", ans: "① 신성 지역 소도", clue: "5월·10월 제천 · 신지·읍차 · 목지국·사로국·구야국" },
+        "81-05": { era: "연표 · 미천왕", ans: "③ 미천왕이 낙랑군을 축출하였다", clue: "(가) 관구검 환도성·유유(244) ~ (나) 광개토 영락·5만·신라 구원(400)" },
+        "80-05": { era: "멸망 · 부흥", ans: "② 검모잠이 안승을 추대하여 부흥 운동", clue: "668 이적 평양성 함락 · 남건 · 승려 신성 · 보장왕 항복" },
+        "75-07": { era: "당 항쟁 · 정변", ans: "④ 연개소문이 정변을 일으켜 권력 장악", clue: "631 당 장손사 경관 파괴 · 부여성~바다 천리장성 축조" },
+        "73-06": { era: "광개토 · 유물", ans: "⑤ [그림] 호우명 그릇", clue: "영락 연호 · 광개토 대왕 능비(1,700여 자 · 장수왕 건립)" },
+        "72-03": { era: "연표 · 장수왕", ans: "② 평양으로 도읍을 옮겼다", clue: "(가) 371 백제 평양성·고국원왕 사유 전사 ~ (나) 550 도살성·금현성·신라 이사부" },
+        "70-04": { era: "소수림왕", ans: "① 전진의 승려 순도를 통해 불교 수용", clue: "율령 반포 · 전진 외교 · 태학 설립 (소수림왕 3대 내치)" },
+        "69-05": { era: "연표 · 수·당", ans: "③ 연개소문이 정변을 일으켰다", clue: "(가) 612 을지문덕 여수장우중문시(살수) ~ (나) 645 안시성 전투" },
+        "68-05": { era: "연표 · 안시성", ans: "② 고구려군이 안시성에서 당군을 격퇴", clue: "(가) 642 대야성·품석·김춘추 고구려 청병 ~ (나) 648 김춘추·당 태종 나당 동맹" },
+        "68-08": { era: "소수림왕", ans: "① 태학을 설립하여 인재를 양성", clue: "구부(고국원왕 아들) · 전진 부견 · 순도 · 불상과 경문" },
+        "66-04": { era: "광개토 대왕", ans: "④ '영락'이라는 연호를 사용하였다", clue: "기해·경자년 · 5만 파병 · 남거성 · 신라 구원 · 왜적 퇴각" },
+        "65-05": { era: "고국원·소수림", ans: "③ 소수림왕이 불교 수용·율령 반포", clue: "371 백제 3만 평양성 공격 · 고국원왕 전사 이후 체제 정비" },
+        "64-07": { era: "연표 · 멸망기", ans: "④ 김춘추가 당과 연합하여 나당 동맹", clue: "(가) 645 안시성 전투 ~ (나) 666 연남건·연남생 내분·당 투항" },
+        "62-04": { era: "소수림왕", ans: "⑤ 율령을 반포하여 국가 체제를 정비", clue: "평양성 고국원왕 전사 뒤 즉위 · 전진 불교 수용 · 태학 설립" },
+        "61-04": { era: "광개토 대왕", ans: "① '영락'이라는 연호를 사용하였다", clue: "관미성 함락 · 신라 침입 왜 격퇴 · 후연 공격 · 태자 거련" },
+        "61-06": { era: "장수왕 남진", ans: "⑤ 장수왕이 평양으로 천도하고 남진", clue: "472 백제 여경[개로왕] 북위 국서 · 고국원왕 전사·근구수왕 원한" },
+        "81-07": { era: "멸망 · 순서", ans: "② (가) - (다) - (나)", clue: "(가) 642 윤충 대야성 → (다) 660 계백 황산벌 → (나) 660~663 흑치상지·복신 부흥" },
+        "79-03": { era: "웅진 · 무령왕", ans: "② 지방 22담로에 왕족 파견", clue: "공주 왕릉원 2호분 · 삼근왕(개로왕 손자 · 477~479) 이후 백제" },
+        "78-04": { era: "성왕", ans: "⑤ 달기를 보내 고구려 도살성 점령", clue: "554 관산성 전투 · 신라 김무력 · 구천 전사" },
+        "77-05": { era: "무령왕", ans: "③ 지방 22담로에 왕족 파견", clue: "백가의 난 평정 · 남조 양 국서 · 무령왕릉 지석·석수" },
+        "76-03": { era: "연표 · 순서", ans: "③ (나) - (가) - (다)", clue: "(나) 371 평양성 사유 → (가) 475 거련 한성 함락·문주 → (다) 554 명농 관산성" },
+        "75-09": { era: "사비 · 부여", ans: "③ 성왕이 새로운 도읍지로 정한 곳", clue: "백제역사유적지구 · 부소산성·정림사지·능산리·나성 (공주·익산 비교)" },
+        "73-05": { era: "근초고왕", ans: "④ 평양성 공격 · 고국원왕 전사", clue: "박사 고흥 『서기』 편찬 · 패하에서 고구려군 격퇴" },
+        "72-04": { era: "도읍지 유적", ans: "④ (다) 왕궁리 오층 석탑 (익산 ✗)", clue: "(가) 서울 풍납토성·석촌동 · (나) 공주 공산성·무령왕릉 · (다) 부여 부소산성·능산리" },
+        "71-05": { era: "연표 · 순서", ans: "⑤ (다) - (나) - (가)", clue: "(다) 371 평양성 → (나) 384 동진 마라난타 → (가) 538 사비 천도·남부여" },
+        "70-03": { era: "웅진 · 동성왕", ans: "② 동성왕이 나제 동맹을 강화", clue: "475 고구려 승려 도림 · 아차성 개로왕 피살 · 문주 웅진 천도 이후" },
+        "69-04": { era: "무령왕", ans: "⑤ 사신 보내 중국 남조 양과 외교", clue: "웅진기 · 동성왕 시해 백가 처단 · 22담로 왕족 · 공주 왕릉원" },
+        "68-04": { era: "유적지 구분", ans: "③ (다) 성왕 전사 (관산성 ✗)", clue: "(가) 공산성 · (나) 무령왕릉 · (다) 부소산 · (라) 능산리 · (마) 왕궁리" },
+        "67-03": { era: "성왕", ans: "① 국호를 남부여로 개칭", clue: "백제 26대 왕 명농 · 웅진→사비 천도 · 구천(관산성) 전사" },
+        "66-05": { era: "무왕 · 동시대", ans: "① 고구려 을지문덕 살수 대첩(612)", clue: "무왕(600~641) · 선화 공주 · 좌평 사택적덕 · 익산 미륵사 금제 사리봉영기" },
+        "65-03": { era: "웅진 · 공주", ans: "② 무령왕과 왕비 무덤 발굴지 답사", clue: "475 장수왕 한성 함락 · 개로왕 전사 · 문주왕 웅진(공주) 천도" },
+        "64-06": { era: "성왕", ans: "② 수도를 웅진에서 사비로 옮겼다", clue: "중앙 관청 22부 · 한강 유역 일시 회복 · 관산성 전투 전사" },
+        "81-04": { era: "진흥왕", ans: "② 거칠부가 국사를 편찬하였다", clue: "북한산 순수비 · 연호 '개국' · 황룡사 · 화랑도 · 한강 유역" },
+        "80-04": { era: "지증왕", ans: "① 이사부가 우산국을 복속시켰다", clue: "신라 22대 왕 · 국호 '신라' 확정 · 우경 장려" },
+        "78-07": { era: "통일기 · 대야성", ans: "④ 계백 군대가 황산벌에서 항전", clue: "642 백제 대야성 함락·품석 · 김춘추 고구려 청병 이후" },
+        "77-06": { era: "연표 · 나당전쟁", ans: "② 복신·도침이 부여풍 왕 추대", clue: "(가) 660 덕물도 김법민·소정방 ~ (나) 676 사찬 시득 기벌포·설인귀" },
+        "74-04": { era: "연표 · 진흥왕", ans: "② 진흥왕이 대가야를 공격·복속", clue: "(가) 554 명농 관산성 전투 ~ (나) 642 윤충 대야성 함락·품석" },
+        "73-02": { era: "연표 · 나당동맹", ans: "④ 김춘추가 당과 군사 동맹 체결", clue: "(가) 642 연개소문 막리지 정변 ~ (나) 670 검모잠·안승 부흥 운동" },
+        "71-06": { era: "지증왕", ans: "③ 이사부를 보내 우산국 복속", clue: "국호 '신라' 확정 · 신라 국왕 호칭 · 순장 금지" },
+        "71-08": { era: "통일기 · 부흥", ans: "① 안승이 보덕국왕으로 임명", clue: "668 승려 신성 · 천남생·천남건 · 평양 안동도호부 설치 이후" },
+        "69-02": { era: "진흥왕 · 순수비", ans: "⑤ 대아찬 거칠부 『국사』 편찬", clue: "조선 후기 김정희 『금석과안록』 · 북한산 진흥왕 순수비 고증" },
+        "69-07": { era: "통일기 · 순서", ans: "④ (나) - (다) - (가)", clue: "(나) 백제 흑치상지·복신 → (다) 670 검모잠·안승 → (가) 676 사찬 시득 기벌포" },
+        "67-05": { era: "통일기 · 보덕국", ans: "② 문무왕이 안승 보덕국왕 책봉", clue: "#1 김춘추 동맹(648) → #2 황산벌(660) → #3 연개소문 내분(666) → (가) → #5 기벌포(676)" },
+        "65-06": { era: "연표 · 통일기", ans: "⑤ 검모잠이 안승 왕 추대 부흥 운동", clue: "(가) 663 백강·주류성·김법민 ~ (나) 675 매소성·이근행" },
+        "64-05": { era: "김유신", ans: "③ 비담과 염종의 난을 진압하였다", clue: "충북 진천 탄생 · 금관가야 왕족 후손 · 사후 흥무대왕 추봉" },
+        "63-04": { era: "통일기 · 황산벌", ans: "② (나) 대야성~사비성 함락 사이", clue: "660 소정방 백제 공격 · 계백 황산의 벌판 항전" },
+        "63-07": { era: "진흥왕", ans: "④ 국가적 조직으로 화랑도 개편", clue: "황룡사 건립(월성 동쪽 황룡) · 거칠부 『국사』 편찬" },
+        "62-06": { era: "연표 · 통일기", ans: "⑤ 복신·도침이 부여풍 왕 추대", clue: "(가) 660 계백 황산·탄현·백강 ~ (나) 670 검모잠·안승 부흥 운동" },
+        "61-07": { era: "연표 · 매소성", ans: "② 문무왕이 안승 보덕왕 책봉", clue: "(가) 666 연정토 투항 ~ (나) 675 이근행 20만 매소성·말 3만여 필" },
+        "81-06": { era: "대가야 · 유물", ans: "① [그림] 가야 철제 갑옷과 투구", clue: "남원 유곡리와 두락리 · 긴목항아리·그릇받침 · 고령 지산동 · 낙랑·왜" },
+        "79-04": { era: "금관가야 · 경제", ans: "① 낙랑과 왜에 철을 수출하였다", clue: "김해 대성동 고분군(29·39호분) · 김수로왕" },
+        "75-04": { era: "대가야 · 고령", ans: "① 신라 진흥왕에 의해 복속되었다", clue: "경북 고령군 다섯 번째 고도 · 궁성지·지산동 고분군·주산성" },
+        "73-03": { era: "대가야 · 시조", ans: "① 진흥왕 때 신라에 복속되었다", clue: "이진아시왕 표준 영정 · 『신증동국여지승람』 · 고령" },
+        "71-03": { era: "금관가야 · 교류", ans: "① 법흥왕 때 신라에 복속되었다", clue: "수로왕 · 금동허리띠(중국) · 바람개비모양 동기(왜) · 청동솥(북방)" },
+        "68-07": { era: "금관가야 · 유적", ans: "④ 철이 많이 생산되어 낙랑·왜 수출", clue: "봉황대·회현리 패총 → 김해 봉황동 유적 · 김수로왕" },
+        "62-03": { era: "금관가야 · 답사", ans: "① 덩이쇠를 화폐처럼 사용하였다", clue: "봉황동 유적 · 수로왕릉 · 대성동 고분군 · 파사석탑 · 구지봉" },
+        "78-06": { era: "백제 · 사비", ans: "④ 6좌평 아래 달솔 등의 관등", clue: "부여 쌍북리 유적 출토 『좌관대식기』 목간" },
+        "77-08": { era: "고구려 · 경제", ans: "③ 집집마다 부경이라는 창고", clue: "국내성 천추총 · 계단식 돌무지무덤 · ‘영락’ 명문 기와" },
+        "75-05": { era: "고구려 · 통치", ans: "② 집집마다 부경이라는 창고", clue: "『한원』 토졸·대대로(3년 교대) · 녹살(욕살) · 처려근지(도사)" },
+        "74-03": { era: "고구려 · 교육", ans: "② 경당에서 수련하는 청년", clue: "장군총 · 계단식 돌무지무덤(높이 13m)" },
+        "73-09": { era: "신라 · 사회", ans: "⑤ 골품에 따라 관등 승진·생활 제한", clue: "풍월주·원화·풍월도 → 화랑(국선) · 초대 설원랑" },
+        "64-03": { era: "고구려 · 사회", ans: "③ 빈민 구제 진대법 실시", clue: "안악 3호분 벽화 · 경당(독서·활쏘기) · 제가 회의" },
+        "63-03": { era: "백제·고구려", ans: "③ (나) 태학과 경당 인재 양성", clue: "(가) 부여씨·어라하·건길지·5방·방령·달솔·덕솔 / (나) 녹살·처려근지·도사" },
+        "61-03": { era: "백제 · 통치", ans: "⑤ 왕족 부여씨와 8성 귀족", clue: "『주서』 16품계(좌평·달솔·은솔·덕솔 · 은으로 만든 꽃) · 5방" },
+        "80-03": { era: "백제 · 석탑", ans: "④ 익산 미륵사지 석탑", clue: "공주 무령왕릉 석수(진묘수) · 무령왕" },
+        "79-06": { era: "백제 · 석탑", ans: "① 부여 정림사지 오층 석탑", clue: "당 소정방 · 평제탑 글귀" },
+        "78-05": { era: "고구려 · 교육", ans: "② 태학과 경당", clue: "쌍영총 고분 벽화 · 전진 승려 순도" },
+        "77-04": { era: "신라 · 고분", ans: "④ 천마총 금제 관식", clue: "천마총 · 장니 천마도 · 금령총" },
+        "76-04": { era: "백제 · 도교", ans: "① 백제 산수무늬 벽돌", clue: "부여 능산리 백제 금동 대향로 · 도교" },
+        "75-03": { era: "신라 · 고분", ans: "⑤ 경주 천마총 천마도", clue: "금관총 · 황남대총(돌무지덧널무덤)" },
+        "74-05": { era: "백제 · 고분", ans: "⑤ 왕족 부여씨와 8성 귀족", clue: "부여 능산리 동하총 사신도 · 공주 송산리" },
+        "72-05": { era: "고구려 · 고분", ans: "① 태학과 경당", clue: "쌍영총 개마 무사 · 안악 3호분 벽화" },
+        "71-04": { era: "신라 · 승려", ans: "④ 원광 세속 5계", clue: "진평왕 때 수에 군사 요청 「걸사표」" },
+        "70-05": { era: "삼국 · 도교", ans: "② 연개소문 당에 도사 파견 요청", clue: "강서대묘 사신도 · 백제 산수무늬 벽돌 · 신선 사상 · 불로장생" },
+        "69-06": { era: "고구려 · 불상", ans: "② 금동 연가 7년명 여래 입상", clue: "경남 의령 출토 · 천불(千佛) · 연가 7년" },
+        "68-48": { era: "삼국 · 학습", ans: "③ 고구려 경당(활쏘기·독서)", clue: "부여 쌍북리 유적 출토 구구단 목간" },
+        "67-04": { era: "신라 · 석탑", ans: "④ 경주 분황사 모전 석탑", clue: "선덕여왕 · 돌을 벽돌 모양으로 다듬어 쌓음" },
+        "66-03": { era: "신라 · 고분", ans: "③ 경주 천마총 금관", clue: "천마총 · 돌무지덧널무덤 · 천마도" },
+        "65-04": { era: "고구려·신라", ans: "① 경주 호우총 청동 그릇(호우명 그릇)", clue: "경주 호우총 · 을묘년 국강상 광개토지호태왕" },
+        "64-04": { era: "백제 · 도교", ans: "⑤ 백제 금동 대향로", clue: "부여 능산리 절터 출토 · 도교 이상 세계" },
+        "62-05": { era: "백제 · 석탑", ans: "③ 익산 미륵사지 석탑", clue: "금제 사리봉영기 · 백제 좌평 사택적덕 딸 · 선화 공주" },
+        "80-06": { era: "통일 신라 · 신문왕", ans: "② 국학 설립(유학 진흥)", clue: "병부령 김군관 처단 · 김흠돌의 난 진압 교서(681)" },
+        "79-08": { era: "통일 신라 · 국학", ans: "② 박사와 조교 유학 교육", clue: "예부 소속 · 신문왕 2년 설치 · 상품·중품·하품(독서삼품과)" },
+        "76-06": { era: "통일 신라 · 신문왕", ans: "② 관료전 지급 · 녹읍 폐지", clue: "국학 설치 · 9주 정비 · 고구려·백제·말갈인 편성 군대(9서당)" },
+        "74-06": { era: "통일 신라 · 문무왕", ans: "⑤ 지방관 감찰 외사정 파견", clue: "감은사지 착공(신문왕 완공) · 수중릉 대왕암" },
+        "69-48": { era: "통일 신라 · 신문왕", ans: "① 김흠돌의 난 진압", clue: "적금서당 · 보덕국(고구려 유민) 9서당 편입" },
+        "67-07": { era: "통일 신라 · 신문왕", ans: "② 관료전 지급 · 녹읍 폐지", clue: "대왕암 · 경주 이견대 · 감은사 완공 · 만파식적" },
+        "62-08": { era: "통일 신라 · 신문왕", ans: "① 관료전 지급 · 녹읍 폐지", clue: "김흠돌 반란 진압 · 국학 설치 · 9주 정비" },
+        "80-07": { era: "통일 신라 · 경제", ans: "① 백성에게 정전 지급", clue: "장보고 · 청해진 설치 · 해상 무역 장악" },
+        "79-05": { era: "통일 신라 · 강수", ans: "② 청방인문표 등 외교 문서 작성", clue: "중원경 출신 · 태종 무열왕 때 당 국서 해석" },
+        "76-05": { era: "통일 신라 · 경제", ans: "④ 청해진 중심 해상 무역 번성", clue: "신라 촌락 문서 · 일본 도다이사 쇼소인 · 서원경" },
+        "76-07": { era: "통일 신라 · 의상", ans: "④ 화엄일승법계도 작성", clue: "영주 부석사 · 양양 낙산사 · 백화도량발원문" },
+        "74-09": { era: "통일 신라 · 장보고", ans: "② 산둥반도 적산 법화원 창건", clue: "당 무령군 소장 · 완도 청해진 설치" },
+        "72-06": { era: "통일 신라 · 경제", ans: "⑤ 울산항 · 아라비아 상인 교류", clue: "촌락 문서 수취 체제 · 서시와 남시 설치" },
+        "71-07": { era: "통일 신라 · 석탑", ans: "⑤ 경주 불국사 삼층 석탑(석가탑)", clue: "무영탑 · 불국사 대웅전 앞뜰 서쪽 · 무구정광대다라니경" },
+        "70-06": { era: "통일 신라 · 원효", ans: "③ 무애가 · 불교 대중화 기여", clue: "일체유심조 · 금강삼매경론 · 대승기신론소 · 일심·화쟁 사상" },
+        "69-08": { era: "통일 신라 · 경제", ans: "② 서시와 남시 새로 설치", clue: "도다이사 쇼소인 · 서원경 부근 4개 촌락 문서" },
+        "67-06": { era: "통일 신라 · 의상", ans: "⑤ 관음 신앙 강조", clue: "영주 부석사 창건 · 선묘 낭자 설화 · 무량수전 배흘림기둥" },
+        "66-06": { era: "통일 신라 · 경제", ans: "⑤ 촌락 문서 작성(조세·노동력)", clue: "완도 청해진 · 산둥반도 법화원" },
+        "65-08": { era: "통일 신라 · 설총", ans: "⑤ 화왕계 지어 국왕 조언", clue: "이두 정리 · 원효의 아들" },
+        "63-05": { era: "통일 신라 · 경제", ans: "⑤ 울산항 · 당항성 무역항 번성", clue: "촌락 문서 · 도다이사 쇼소인 · 서원경 4개 촌락" },
+        "63-10": { era: "통일 신라 · 석탑", ans: "① 경주 불국사 삼층 석탑(석가탑)", clue: "경주 불국사 · 사리함 무구정광대다라니경 발견" },
+        "62-09": { era: "통일 신라 · 장보고", ans: "③ 청해진 설치 · 해적 소탕", clue: "산둥 적산 법화원 · 당 무령군 소장 · 흥덕왕" },
+        "61-05": { era: "통일 신라 · 원효", ans: "① 일심 사상과 화쟁 사상 주장", clue: "금강삼매경론 · 대승기신론소 · 무애가 · 정토 신앙" },
+        "81-10": { era: "발해 · 통치(옳지 않은 것)", ans: "③ 광평성 (태봉 궁예 ✗)", clue: "등주자사 위준 묘지명 · 732년 무왕 장문휴 등주 공격" },
+        "80-08": { era: "발해 · 외교 경쟁", ans: "① 전성기 해동성국", clue: "재상 오소도 빈공과 석차(최언위) · 왕자 대봉예 쟁장 사건" },
+        "79-07": { era: "발해 · 5경", ans: "③ 인안·대흥 독자 연호", clue: "『신당서』 발해 5경 · 상경 용천부 · 중경 현덕부" },
+        "78-09": { era: "발해 · 불상(그림)", ans: "③ 발해 이불병좌상", clue: "효의·순목황후 묘지 · 보력·건흥 연호 · 황후 칭호" },
+        "77-07": { era: "발해 · 사방 외교", ans: "② 주자감 설립(인재 양성)", clue: "『해동역사』 사방 5천 리 · 5경과 15부 · 거란·3백 년 존속" },
+        "76-08": { era: "발해 · 외교 경쟁", ans: "③ 5경 15부 62주 지방 제도", clue: "최치원 「사불허북국거상표」 · 발해 왕자 대봉예 쟁장 사건" },
+        "75-08": { era: "발해 · 독자 연호", ans: "② 주자감 설립(인재 양성)", clue: "무왕 인안 · 문왕 대흥 · 선왕 건흥 연호" },
+        "74-07": { era: "발해 · 대외 교역", ans: "⑤ 서적·문서 관리 문적원", clue: "5대 교통로(거란도·영주도) · 소그드 은화 · 청동 낙타상" },
+        "73-08": { era: "발해 · 문화(옳지 않은 것)", ans: "⑤ 6좌평 관제 (백제 ✗)", clue: "상경 용천부 · 영광탑 · 정효 공주 묘 · 동경 용원부 이불병좌상" },
+        "72-07": { era: "발해 · 정혜 공주 묘", ans: "② 정당성 대내상 국정 총괄", clue: "정혜 공주 무덤(모줄임 천장 굴식 돌방무덤) · 묘지석 ‘황상’" },
+        "71-09": { era: "발해 · 무왕 연표", ans: "② (나) 무왕 즉위 ~ 문왕 상경 천도", clue: "개원 20년(732) 등주 습격 · 자사 위준 살해 · 김사란" },
+        "70-07": { era: "발해 · 건국", ans: "④ 5경 15부 62주 지방 행정", clue: "대조영 · 태백산 남쪽(동모산) 건국" },
+        "69-09": { era: "발해 · 건국·북국", ans: "④ 서적·문서 관리 문적원", clue: "걸사비우·대조영 영주 반란 · 진국 · 최치원 「사불허북국거상표」 북국" },
+        "68-10": { era: "발해 · 불상(그림)", ans: "① 발해 이불병좌상", clue: "발해 유일 5층 벽돌 전탑 영광탑" },
+        "67-09": { era: "발해 · 문화·외교", ans: "① 교육 기관 주자감 설립", clue: "문왕 대 일본 사신 양태사 한시 · 정효 공주 묘" },
+        "66-08": { era: "발해 · 고구려 계승", ans: "⑤ 발해와 고구려의 문화적 연관성", clue: "연해주 크라스키노 성 연꽃무늬 수막새 · 콕샤로프카 평지성 온돌" },
+        "65-07": { era: "발해 · 발전", ans: "④ 인안·대흥 독자 연호", clue: "고왕 조영 · 해동성국 전성기" },
+        "64-08": { era: "발해 · 경제·교역", ans: "⑤ 거란도·영주도 주변국 교역", clue: "솔빈부 말 수출 · 산둥 이정기 세력 교역" },
+        "63-08": { era: "발해 · 문왕", ans: "④ 상경 용천부 천도·체제 정비", clue: "대흥 연호 · 정효 공주 묘지석 ‘황상’ 칭호" },
+        "62-07": { era: "발해 · 다원적 문화", ans: "② 주자감 설립(인재 양성)", clue: "상경성(당 장안성 영향) · 말갈계 문화 요소" },
+        "61-10": { era: "발해 · 무왕", ans: "① 장문휴 파견 등주 공격(732)", clue: "흑수 말갈 정벌 갈등 · 동생 대문예 반대·망명" },
+        "81-08": { era: "신라 하대 · 원성왕", ans: "⑤ 최치원 시무책 10여 조(894)", clue: "김주원 알천 범람 → 김경신(원성왕) 즉위(785) 이후 사실" },
+        "80-09": { era: "신라 하대 · 선종", ans: "⑤ 진골 귀족 반란 진압 국왕", clue: "장흥 보림사 보조선사탑 · 체징 · 9산 선문 가지산문" },
+        "79-10": { era: "신라 하대 · 연표", ans: "③ 김헌창 웅천주 반란(822)", clue: "(가) 780 김지정·혜공왕 피살 ~ (나) 846 청해진 궁복 반란" },
+        "78-08": { era: "신라 하대 · 왕위 다툼", ans: "③ 김헌창 웅천주 반란(822)", clue: "경주 흥덕왕릉 · 혜공왕 피살 이후 진골 왕위 쟁탈전" },
+        "77-10": { era: "신라 하대 · 청해진", ans: "④ 진전사 참선 선종 승려", clue: "851년 청해진 폐지 · 주민 벽골군 이주 · 장보고" },
+        "76-09": { era: "신라 하대 · 연표", ans: "② 김헌창 웅천주 반란(822)", clue: "780 김지정·혜공왕 시해 ~ 889 사벌주 원종 농민 봉기" },
+        "75-06": { era: "신라 하대 · 호족", ans: "④ 김헌창 웅천주 반란(822)", clue: "혜공왕 피살 무열왕계 단절 · 양길 성주·장군 호족 성장" },
+        "74-08": { era: "신라 하대 · 선종", ans: "② 참선과 수행을 통한 깨달음", clue: "가지산문 보림사 철조비로자나불좌상 · 9세기 철불·승탑" },
+        "73-07": { era: "신라 하대 · 9산선문", ans: "② 김헌창 웅천주 반란(822)", clue: "보령 성주사지 대낭혜화상탑비 · 진성여왕·최치원·성주산문" },
+        "72-08": { era: "신라 하대 · 진성여왕", ans: "③ 원종과 애노 사벌주 봉기(889)", clue: "진성여왕 풍자 글 ‘찰니나제’ · 위홍 등 간신 비판" },
+        "72-10": { era: "신라 · 석탑·승탑 비교", ans: "⑤ (다) 철감선사탑 — 선종 영향", clue: "(가) 분황사 모전 석탑 · (나) 감은사지 · (다) 화순 쌍봉사 철감선사탑" },
+        "70-08": { era: "신라 하대 · 6두품", ans: "③ 격황소서 작성(최치원)", clue: "도당 유학생 6두품 · 최치원(시무책) · 최승우(견훤) · 최언위(고려)" },
+        "70-09": { era: "신라 하대 · 연표", ans: "④ (라) 780 혜공왕 ~ 828 청해진", clue: "김경신 해몽 · 김주원 북천 범람 → 원성왕 즉위(785)" },
+        "68-06": { era: "신라 하대 · 진성여왕", ans: "③ 원종과 애노 사벌주 봉기(889)", clue: "최치원 「해인사 묘길상탑기」 · 진성여왕 시기 전란과 흉년" },
+        "67-08": { era: "신라 하대 · 혜공왕", ans: "④ 장보고 왕위 쟁탈전 가담", clue: "780 김지정의 난 · 상대등 김양상·경신 · 혜공왕 피살 이후" },
+        "66-07": { era: "신라 하대 · 연표", ans: "⑤ 김헌창의 난 진압 군인(822)", clue: "(가) 785 김주원 알천 범람·김경신 ~ (나) 889 사벌주 원종·애노" },
+        "65-09": { era: "신라 하대 · 민애왕", ans: "⑤ 청해진 거점 해적 소탕 병사", clue: "민애왕 추모 납석사리호 · 혜공왕 피살 후 희강왕 축출" },
+        "64-09": { era: "신라 하대 · 장보고", ans: "② 최치원 시무책 10여 조(894)", clue: "846 청해진 궁복 반란 · 무주 염장 암살 이후 사실" },
+        "63-06": { era: "신라 하대 · 최치원", ans: "③ 진성여왕 시무책 10여 조", clue: "6두품 · 당 빈공과 급제 · 격황소서 · 해인사 은거" },
+        "61-08": { era: "신라 하대 · 김헌창", ans: "④ 원종과 애노 사벌주 봉기(889)", clue: "822 웅천주 도독 김헌창 반란 · 국호 장안 · 연호 경운 이후" },
+      };
+
+      const BORDERLINE_011 = [
+        {
+          id: "B1",
+          applied: true,
+          title: "71-01 ③ '따비와 괭이 농사' → [01-1] 농경·목축 정착 생활 개념카드",
+          topic: "01-1",
+          slotKey: "01-1|def|농경목축정착생활움집과신석기대표유적",
+          qids: ["71-01"],
+          rels: { "71-01": ["c3"] },
+          pro: "'땅을 갈아 농사를 지었다'가 신석기 농경 시작 개념과 직결됨.",
+          con: "따비·괭이 자체는 이미 '간석기·빗살무늬' 카드와 '05 사료단서'에 들어가 있어 중복 완화 가능.",
+        },
+        {
+          id: "B2",
+          applied: false,
+          confirmed: true,
+          rule: "‘공주 석장리 · 웅기 굴포리 · 단양 수양개’ 유적지명이 문제 안에 실제로 포함된 경우(79-01, 66-01)만 연결하고, 지명 없이 찍개·뗀석기만 나온 문항은 제외.",
+          title: "석장리·굴포리 지명 없는 찍개·뗀석기 문항 → [01-1] 석장리·굴포리 사료단서",
+          topic: "01-1",
+          slotKey: "01-1|clue|공주석장리웅기굴포리단양수양개찍개뗀석기",
+          qids: ["76-01", "71-01", "78-01", "69-01"],
+          rels: { "76-01": ["s:찍개"], "71-01": ["s:뗀석기"], "78-01": ["c2"], "69-01": ["c5"] },
+          pro: "사료단서 제목 끝에 '찍개·뗀석기'가 포함되어 있음.",
+          con: "카드 본문 핵심은 '남북한 최초 구석기 유적지(석장리·굴포리)'이고, 일반 뗀석기는 개념카드에 이미 모두 배당됨.",
+        },
+        {
+          id: "B3",
+          applied: false,
+          confirmed: true,
+          rule: "‘서울 암사동 유적’이 문제 안에 실제로 포함된 경우(74-01)만 연결하고, 암사동 없이 빗살무늬·갈돌만 나온 문항(64-01 포함 9건)은 제외.",
+          title: "'서울 암사동 유적' 없이 빗살무늬·갈돌만 나온 문항(64-01 포함 9건) → [01-1] 암사동 사료단서",
+          topic: "01-1",
+          slotKey: "01-1|clue|서울암사동유적빗살무늬토기갈돌과갈판",
+          qids: ["64-01", "81-01", "69-01", "78-01", "61-01", "79-01", "71-01", "66-01", "63-01"],
+          rels: {
+            "64-01": ["s:빗살무늬", "s:갈돌과 갈판"], "81-01": ["c4"], "69-01": ["s:빗살무늬 토기"], "78-01": ["s:빗살무늬 토기"],
+            "61-01": ["s:빗살무늬 토기"], "79-01": ["c5"], "71-01": ["c5"], "66-01": ["c4"], "63-01": ["c2"]
+          },
+          pro: "01-1 사료단서 8개 중 '빗살무늬 토기'가 들어간 유일한 카드임.",
+          con: "'서울 암사동 유적'이 실제 등장한 74-01만 유지하고, 암사동이 없는 9문항은 제외.",
+        },
+        {
+          id: "B4",
+          applied: false,
+          title: "78-01 지문 '덧무늬 토기' → [01-1] 강원 양양 오산리 · 덧무늬 토기 사료단서",
+          topic: "01-1",
+          slotKey: "01-1|clue|강원양양오산리덧무늬토기이음낚시그물추",
+          qids: ["78-01"],
+          rels: { "78-01": ["s:덧무늬"] },
+          pro: "지문에 '덧무늬 토기'가 직접 출제되었고 카드 제목에 '덧무늬 토기'가 있음.",
+          con: "이 카드는 양양 오산리 유적 중심이며, 여수 안도+덧무늬 토기는 바로 위 조개더미 단서 카드에 이미 배당됨.",
+        },
+        {
+          id: "B5",
+          applied: true,
+          confirmed: true,
+          rule: "정답이 구석기여도 틀린 선지들 안에 신석기와 청동기 내용이 함께 나왔다면 모두 포함(79·76·71·66·63)하고, 신석기·청동기 핵심 키워드 둘 다 파란 네모 표시.",
+          title: "구석기 문제 속 신석기+청동기 오답 5건 → [01-1]·[01-2] 신석기 vs 청동기 오답함정",
+          topic: "01-1",
+          slotKey: "01-1|trap|신석기조피수수밭농사평등vs청동기벼농사반달돌칼고인돌계급",
+          qids: ["79-01", "76-01", "71-01", "66-01", "63-01"],
+          rels: { "79-01": ["c1", "c3", "c4", "c5"], "76-01": ["c1", "c2"], "71-01": ["c2", "c3", "c5"], "66-01": ["c1", "c4", "c5"], "63-01": ["c2", "c3"] },
+          pro: "신석기·청동기 선지가 한 문제에 함께 나왔다면 정답 시대와 무관하게 비교 훈련 가치가 높음.",
+          con: "함정 제목이 '신석기 vs 청동기'인데 구석기 문제가 섞임.",
+        },
+        {
+          id: "B6",
+          applied: true,
+          confirmed: true,
+          rule: "정답이 구석기여도 ‘반달 돌칼’ 선지와 신석기 선지가 함께 나왔다면 그 함정 자체를 사용한 것이므로 포함(66-01)하고, 파란 네모는 핵심 키워드 ‘반달 돌칼’에만 표시.",
+          title: "66-01 ① '반달 돌칼' + 신석기 선지(구석기 문제) → [01-1] 반달 돌칼을 신석기로 착각하는 함정",
+          topic: "01-1",
+          slotKey: "01-1|trap|반달돌칼청동기간석기을신석기로착각하는함정",
+          qids: ["66-01"],
+          rels: { "66-01": ["c1"] },
+          pro: "반달 돌칼 선지 + 신석기 선지 함정 구도가 그대로 출제되어 학습 가치가 높음.",
+          con: "66-01은 구석기(공주 석장리) 문제임.",
+        },
+        {
+          id: "B7",
+          applied: true,
+          title: "일반 고인돌(6건)·목책과 환호(1건) 선지 → [01-2] 고인돌·환호와 목책 사료단서",
+          topic: "01-2",
+          slotKey: "01-2|clue|고인돌강화화순채석장고창유네스코세계유산돌널무덤",
+          qids: ["81-01", "79-01", "74-01", "69-01", "63-01", "61-01"],
+          rels: { "81-01": ["c5"], "79-01": ["c4"], "74-01": ["c1", "c4"], "69-01": ["c4"], "63-01": ["c3"], "61-01": ["c2"] },
+          pro: "01-2 사료단서 중 고인돌·환호를 담당하는 유일한 카드이며 설명('많은 인력 동원')이 선지와 100% 일치.",
+          con: "강화·화순·고창 / 검단리·송국리 지명이 직접 나온 사료만 모으고 싶다면 제외 가능.",
+        },
+        {
+          id: "B8",
+          applied: true,
+          title: "신석기 지문 + 청동기 오답 6문항 → [01-2] 신석기 vs 청동기 오답함정",
+          topic: "01-2",
+          slotKey: "01-2|trap|신석기농경시작가락바퀴빗살무늬vs청동기계급발생고인돌민무늬",
+          qids: ["81-01", "78-01", "74-01", "69-01", "64-01", "61-01"],
+          rels: { "81-01": ["c4", "c5"], "78-01": ["c1", "c5"], "74-01": ["c1", "c3", "c4"], "69-01": ["c1", "c3", "c4"], "64-01": ["c3", "c5"], "61-01": ["c2", "c4", "c5"] },
+          pro: "01-2 청동기 공부할 때도 '신석기 문제에 청동기 선지가 이렇게 함정으로 나온다'를 바로 볼 수 있어 학습 효과 높음.",
+          con: "01-2 함정은 청동기 문제에 신석기 오답이 나온 경우만 모으고 싶다면 제외.",
+        },
+        {
+          id: "B9",
+          applied: true,
+          title: "소 깊이갈이 오답 3문항 → [01-2] 철기 쟁기 보급 vs 삼국(우경 시작) · 고려(깊이갈이 일반화) 함정",
+          topic: "01-2",
+          slotKey: "01-2|trap|철기시대쟁기보급vs삼국우경시작고려깊이갈이일반화",
+          qids: ["74-01", "64-01", "63-01"],
+          rels: { "74-01": ["c2"], "64-01": ["c1"], "63-01": ["c1"] },
+          pro: "농경 기술 변천(청동기 반달 돌칼 → 철기 쟁기 → 삼국 우경 시작 → 고려 깊이갈이 일반화) 초빈출 함정.",
+          con: "선사 문제 속 오답 선지임.",
+        },
+        {
+          id: "B10",
+          applied: true,
+          confirmed: true,
+          rule: "확정 기준: 깊이갈이 3문항(74-01·64-01·63-01)은 모두 [04-7 고려 경제]로 통일 배당하고 [02-5 삼국 경제]에서는 제외. 삼국 우경 카드에는 추후 지증왕 ‘우경 장려’ 기출만 연결.",
+          title: "소 깊이갈이 3문항 → [04-7 고려 경제]로 통일 ([02-5 삼국] 제외)",
+          topic: "04-7",
+          slotKey: "04-7|def|농업기술의발달과새작물보급",
+          qids: ["74-01", "64-01", "63-01"],
+          rels: { "74-01": ["c2"], "64-01": ["c1"], "63-01": ["c1"] },
+          pro: "문제 해설(고려 시대) 및 한능검 공식 기준(고려 깊이갈이 일반화)과 100% 일치.",
+          con: "삼국 시대(신라 지증왕) 우경은 ‘우경 장려’가 직접 나오는 삼국 기출에만 연결하는 것이 혼동 없음.",
+        },
+        {
+          id: "B11",
+          applied: true,
+          confirmed: true,
+          rule: "‘공주’·‘부산’ 등 해당 지역이 등장했다면 그 지역 자체에 익숙해지기 위해 [10-1 지역사]·[10-2 통사]에도 포함해 함께 풀도록 연결.",
+          title: "공주 석장리(79·66)·동삼동(69)·명도전(5건) → [10-1 지역사] & [10-2 통사]",
+          topic: "10-1",
+          slotKey: "10-1|def|공주충주충남내포",
+          qids: ["79-01", "66-01", "69-01", "81-01"],
+          rels: { "79-01": ["s:공주 석장리"], "66-01": ["s:공주 석장리"], "69-01": ["s:동삼동"], "81-01": ["c1"] },
+          pro: "공주 등 해당 지역과 화폐에 익숙해지기 위해 관련 선사 기출도 함께 풀면 학습 효과 높음.",
+          con: "10단원은 지역사/통사 통합 문제 위주 단원임.",
+        },
+        {
+          id: "B12",
+          applied: false,
+          title: "고인돌(6건)·비파형 동검(61-01) → [01-3 고조선] 세력 범위 지표 유물",
+          topic: "01-3",
+          slotKey: "01-3|def|단군왕검의건국과세력범위지표유물",
+          qids: ["81-01", "61-01"],
+          rels: { "81-01": ["c5"], "61-01": ["c2", "c5"] },
+          pro: "고인돌·비파형 동검이 고조선 문화권 지표 유물이기도 함.",
+          con: "해당 선지들은 '탁자식 고인돌(고조선 세력 범위)'이 아니라 청동기 시대 일반 생활상 선지임(01-2에 이미 배당됨).",
+        },
+      ];
+
+      const BORDERLINE_012 = [
+        {
+          id: "C1",
+          applied: true,
+          title: "73-01 지문 ‘사유 재산과 계급’만 등장(고인돌·환호 없음) → [01-2] 계급 사회의 증거 개념카드",
+          topic: "01-2",
+          slotKey: "01-2|def|계급사회의증거고인돌환호와목책",
+          qids: ["73-01"],
+          rels: { "73-01": ["s:계급"] },
+          pro: "지문에 ‘사유 재산과 계급이 발생한 (가) 시대’라는 계급 사회 핵심 단서가 직접 제시됨.",
+          con: "고인돌·환호·목책 유물이 직접 등장하지 않고, 비파형 동검·민무늬 토기·반달 돌칼이 주된 유물임.",
+        },
+        {
+          id: "C2",
+          applied: true,
+          title: "68-01·62-01 유적지명(흔암리·송국리) 없이 정답 ‘반달 돌칼’만 등장 → [01-2] 반달 돌칼·흔암리·송국리 사료단서",
+          topic: "01-2",
+          slotKey: "01-2|clue|반달돌칼여주흔암리부여송국리탄화미송국리형토기",
+          qids: ["68-01", "62-01"],
+          rels: { "68-01": ["c1"], "62-01": ["c1"] },
+          pro: "사료단서 제목 첫 핵심어가 ‘반달 돌칼’이고, 두 문항 모두 ① 정답이 ‘반달 돌칼로 벼를 수확하였다’임.",
+          con: "지문에 여주 흔암리·부여 송국리 지명은 나오지 않음.",
+        },
+        {
+          id: "C3",
+          applied: true,
+          confirmed: true,
+          rule: "확정 기준: ‘부여 송국리’ 유적지가 문제에 직접 등장하면 유적지 우선 원칙으로 포함(75-01·73-01 추가 반영).",
+          title: "75-01·73-01 ‘부여 송국리’ 유적지 등장 → [01-2] 울주 검단리·부여 송국리 환호와 목책 사료단서",
+          topic: "01-2",
+          slotKey: "01-2|clue|울주검단리부여송국리환호와목책",
+          qids: ["75-01", "73-01"],
+          rels: { "75-01": ["s:송국리"], "73-01": ["s:부여 송국리", "s:송국리"] },
+          pro: "지문에 부여 송국리 유적이 직접 등장하므로 유적지 중심으로 함께 학습하는 것이 효과적임.",
+          con: "환호·목책 단어 자체는 안 나오지만 부여 송국리 유적 자체가 카드 핵심 키워드임.",
+        },
+        {
+          id: "C4",
+          applied: true,
+          title: "지명(강화·화순·고창) 없는 일반 ‘고인돌’ 7문항 → [01-2] 고인돌(강화·화순·고창) 사료단서",
+          topic: "01-2",
+          slotKey: "01-2|clue|고인돌강화화순채석장고창유네스코세계유산돌널무덤",
+          qids: ["77-01", "75-01", "72-01", "70-01", "67-01", "65-01", "62-01"],
+          rels: { "77-01": ["c3"], "75-01": ["c4"], "72-01": ["c2"], "70-01": ["c3"], "67-01": ["s:고인돌"], "65-01": ["c2"], "62-01": ["s:고인돌"] },
+          pro: "사료단서 대표 키워드가 ‘고인돌’ 자체이며, 01-1에서도 일반 고인돌 선지 7건을 모두 포함해 기준이 일관됨.",
+          con: "유네스코 세계유산 지명(화순·고창)이 직접 나오는 80-01·68-01만 추려 볼 수도 있음.",
+        },
+        {
+          id: "C5",
+          applied: true,
+          title: "68-01 정답 ‘반달 돌칼’ 단독(철제 농기구·청동 무기 선지 없음) → [01-2] 청동기 농기구는 간석기(반달 돌칼) 함정",
+          topic: "01-2",
+          slotKey: "01-2|trap|청동기시대에도농기구는청동이아니라간석기반달돌칼",
+          qids: ["68-01"],
+          rels: { "68-01": ["c1"] },
+          pro: "청동기 시대의 대표 간석기 농기구 ‘반달 돌칼로 벼를 수확하였다’가 ① 정답으로 직접 출제됨.",
+          con: "다른 선지에 철제 농기구나 청동 무기가 함께 대조되지는 않음(오수전·화천, 깊이갈이 등).",
+        },
+        {
+          id: "C6",
+          applied: true,
+          confirmed: true,
+          rule: "확정 기준: 이론정리2 [10-2] 본문과 사료단서에 ‘명도전·반량전·오수전·화천’을 모두 보강하고, 화폐 변천사 통합본에 3문항 모두 포함 반영.",
+          title: "80-01·70-01·68-01 ‘오수전, 화천’ 3문항 → [10-2 통사] 철기 중국 화폐 변천 사료단서",
+          topic: "10-2",
+          slotKey: "10-2|clue|명도전반량전오수전화천철기중국교류→해동통보의천은병→상평통보법화→당백전대원군→백동화전환국",
+          qids: ["80-01", "70-01", "68-01"],
+          rels: { "80-01": ["c3"], "70-01": ["c2"], "68-01": ["c4"] },
+          pro: "오수전·화천도 철기 시대 중국 화폐이므로 화폐 변천사 통합본(개념카드 + 사료단서)에 모두 포함하고 이론 본문도 보강함.",
+          con: "기존 이론정리2 사료단서에 ‘명도전’만 적혀 있던 누락을 함께 보완 완료.",
+        },
+        {
+          id: "C7",
+          applied: true,
+          confirmed: true,
+          rule: "확정 기준: ‘화순’ 지역이 드러나므로 지역과 친해지기 위해 [10-1 지역사]에 포함(화순 설명에도 고인돌 유네스코 유산 내용 보강).",
+          title: "80-01 ‘화순 고인돌’ → [10-1 지역사] 전주·김제·부안·화순 함정",
+          topic: "10-1",
+          slotKey: "10-1|trap|전주경기전전주화약vs김제금산사vs부안유형원반계수록vs화순조광조사사",
+          qids: ["80-01"],
+          rels: { "80-01": ["s:화순 고인돌"] },
+          pro: "‘화순’ 지명이 직접 등장해 지역사 학습 시 화순(고인돌 + 능주 조광조)을 함께 익히는 긍정 효과.",
+          con: "기존 카드는 조광조 유배지 중심이었으나 화순 항목에 고인돌까지 보강해 자연스럽게 연결됨.",
+        },
+        {
+          id: "C8",
+          applied: true,
+          confirmed: true,
+          rule: "확정 기준: 고조선 역시 청동기 기반이므로 비파형 동검·고인돌이 등장한 청동기 6문항을 [01-3 고조선] 세력 범위 지표 유물(개념+사료단서)에 포함 반영.",
+          title: "비파형 동검 + 고인돌 6문항 → [01-3 고조선] 세력 범위 지표 유물",
+          topic: "01-3",
+          slotKey: "01-3|def|단군왕검의건국과세력범위지표유물",
+          qids: ["75-01", "73-01", "70-01", "67-01", "65-01", "62-01"],
+          rels: { "75-01": ["s:비파형 동검", "c4"], "73-01": ["s:비파형 동검"], "70-01": ["s:비파형 동검", "c3"], "67-01": ["s:고인돌", "c4"], "65-01": ["s:비파형 동검", "c2"], "62-01": ["s:비파형 동검", "s:고인돌"] },
+          pro: "고조선 문화권의 지표 유물인 비파형 동검·고인돌에 익숙해질 수 있어 고조선 단원 학습에도 유익함.",
+          con: "청동기 단독 문제이나 고조선의 문화 기반과 직결되어 관련 기출로 연결함.",
+        },
+      ];
+
+      const BORDERLINE_013 = [
+        {
+          id: "D1",
+          applied: true,
+          title: "75-02 (나) 왕검성 포위(BC 108) + ⑤ 미천왕 서안평(311) → [01-3] 고조선 멸망(BC 108) vs 낙랑군 축출(313) 함정",
+          topic: "01-3",
+          slotKey: "01-3|trap|고조선멸망기원전108한무제vs낙랑군축출313고구려미천왕",
+          qids: ["75-02"],
+          rels: { "75-02": ["s:좌장군", "s:누선장군", "s:왕검성", "s:우거왕", "c5"] },
+          pro: "(나) 한 무제의 왕검성 포위(기원전 108)와 ⑤ 미천왕의 서안평 공격(311, 낙랑군 축출 직전)이 한 문제에 연표 함정으로 대조 출제됨.",
+          con: "⑤ 선지가 ‘낙랑군 축출(313)’이 아니라 바로 앞 사건인 ‘서안평 공격(311)’으로 표현됨.",
+        },
+        {
+          id: "D2",
+          applied: false,
+          title: "81-02·72-02 고조선 중계 무역 단독(가야 선지 없음) → [01-3] 고조선 중계 무역 vs 가야 중계 무역 함정",
+          topic: "01-3",
+          slotKey: "01-3|trap|고조선중계무역한↔진국vs가야중계무역낙랑↔왜",
+          qids: ["81-02", "72-02"],
+          rels: { "81-02": ["c5"], "72-02": ["s:중계 무역", "s:진국"] },
+          pro: "두 문항 모두 고조선의 ‘한↔진국 중계 무역’이 핵심 근거로 직접 등장함.",
+          con: "대조 상대인 ‘가야(낙랑↔왜) 중계 무역’ 선지가 두 문항 모두 전혀 없어 양쪽 비교 함정 구도가 성립하지 않음.",
+        },
+        {
+          id: "D3",
+          applied: true,
+          title: "65-02 고조선 + ② 삼한 소도 → [01-4] 제정 일치(고조선) vs 제정 분리(삼한) 함정 (74-02는 소도 없어 제외)",
+          topic: "01-4",
+          slotKey: "01-4|trap|제정일치고조선vs제정분리삼한",
+          qids: ["65-02"],
+          rels: { "65-02": ["s:우거왕", "c2", "c5"] },
+          pro: "고조선 문제(우거왕·범금 8조)에 삼한 제정 분리 핵심어인 ② ‘소도’가 직접 오답 선지로 대조됨.",
+          con: "65-02 지문에 ‘단군왕검(제정 일치)’ 단어 자체는 없고 고조선 멸망·범금 8조만 나옴.",
+        },
+        {
+          id: "D4",
+          applied: true,
+          title: "81-02(① 발해 + ⑤ 남부 진국)·72-02(지문 진국) → [03-3 발해] ‘진국’ 혼동 주의 함정",
+          topic: "03-3",
+          slotKey: "03-3|trap|진국혼동주의",
+          qids: ["81-02", "72-02"],
+          rels: { "81-02": ["c1", "c5"], "72-02": ["s:진국", "s:중계 무역"] },
+          pro: "81-02는 ① 발해(솔빈부 말)와 ⑤ 한반도 남부 ‘진국’이 한 문제에 공존하며, 72-02도 위만 조선의 ‘진국’ 중계 무역이 직접 출제되어 발해 건국 국호 ‘진국(震國)’과 구분 훈련에 최적임.",
+          con: "72-02에는 발해 선지가 직접 등장하지 않고 고조선 남부 진국만 단독으로 나옴.",
+        },
+        {
+          id: "D5",
+          applied: false,
+          title: "68-02 ① ‘율령을 반포하여 체제를 정비’ → 특정 삼국 왕(소수림왕·고이왕·법흥왕) 카드 제외",
+          topic: "02-1",
+          slotKey: "02-1|def|고국원왕의전사와소수림왕의체제정비",
+          qids: ["68-02"],
+          rels: { "68-02": ["c1"] },
+          pro: "율령 반포가 소수림왕·고이왕·법흥왕의 대표 업적이므로 관련 단원에서 복습할 여지는 있음.",
+          con: "고구려 소수림왕 · 백제 고이왕 · 신라 법흥왕 세 나라에 모두 해당하는 공통 표현이라 어느 한 왕의 카드에 억지로 연결하면 오히려 혼동을 유발함.",
+        },
+        {
+          id: "D6",
+          applied: true,
+          title: "74-02 ‘강화 참성단’ → [10-1 지역사] 강화(외규장각 · 광성보 · 참성단) 포함 함정",
+          topic: "10-1",
+          slotKey: "10-1|trap|제주김만덕항파두리43vs강화외규장각광성보vs거문도영국군점령vs흑산도자산어보",
+          qids: ["74-02"],
+          rels: { "74-02": ["s:강화 참성단"] },
+          pro: "카드 본문에 이미 ‘강화(외규장각·광성보·참성단)’이 명시되어 있고, ‘강화’ 지명이 직접 드러나 지역사 친숙화 원칙(공주·화순과 동일)에 딱 맞음.",
+          con: "74-02는 강화 지역사 통합 문제가 아니라 고조선 단독 문제임.",
+        },
+        {
+          id: "D7",
+          applied: false,
+          title: "72-02·75-02·68-02·65-02 ‘왕검성’ → [10-1 지역사] 개성 vs 평양 개념카드",
+          topic: "10-1",
+          slotKey: "10-1|def|개성송악개주vs평양",
+          qids: ["72-02", "75-02", "68-02", "65-02"],
+          rels: { "72-02": ["c3"], "75-02": ["s:왕검성"], "68-02": ["s:왕검성"], "65-02": ["s:왕검성"] },
+          pro: "72-02 지도 정답 ③ (다) 위치가 평양 일대(왕검성)라 평양 지역과 연결해 익힐 수도 있음.",
+          con: "해당 지역사 카드는 ‘평양(서경·묘청·조위총·동녕부·을밀대)’ 중심이며, 문제 지문에 ‘평양’ 지명이 직접 나오지 않음(고조선 도읍 ‘왕검성’ 표기).",
+        },
+      ];
+
+      const BORDERLINE_014 = [
+        {
+          id: "E1",
+          applied: false,
+          title: "70-02 지문 비교표 속 ‘삼한 벼농사 · 낙랑·왜 철 수출’(정답은 동예) → [01-4] 삼한의 경제 개념카드",
+          topic: "01-4",
+          slotKey: "01-4|def|삼한의경제",
+          qids: ["70-02"],
+          rels: { "70-02": ["c1"] },
+          pro: "70-02 비교표 3번째 줄에 ‘삼한: 벼농사 발달, 철이 많아 낙랑·왜에 수출’ 내용이 그대로 적혀 있음.",
+          con: "문제가 묻는 (가)는 동예이고 시험지 해설 마크도 (가) 동예에만 찍혀 있어, 삼한은 ① 신지·읍차 선지로만 연결하고 삼한 경제 카드에서는 제외함.",
+        },
+        {
+          id: "E2",
+          applied: true,
+          title: "81-03 ③ · 79-02 ⑤ · 73-04 ⑤ ‘12배 배상(1책 12법)’ → [01-4] 부여뿐 아니라 고구려 사회 개념카드에도 함께 연결",
+          topic: "01-4",
+          slotKey: "01-4|def|고구려의경제사회제천행사",
+          qids: ["81-03", "79-02", "73-04"],
+          rels: { "81-03": ["c3"], "79-02": ["c5"], "73-04": ["c5"] },
+          pro: "이론정리2 본문과 기출 해설 모두 ‘1책 12법’을 부여·고구려 공통 법률로 명시하므로 양쪽 개념카드에 함께 연결하는 것이 정확함.",
+          con: "고구려 사회 사료단서에는 ‘서옥제·동맹’만 있고 1책 12법은 부여 사료단서에 있어, 사료단서는 부여에만 연결함.",
+        },
+        {
+          id: "E3",
+          applied: true,
+          title: "80-02·76-02 (고구려 지문 + ⑤ 신라 화백) → [01-4]·[02-5] 고대 귀족 회의 구분 함정 (정사암·제가 단독 6건은 제외)",
+          topic: "01-4",
+          slotKey: "01-4|trap|고대귀족회의구분",
+          qids: ["80-02", "76-02"],
+          rels: { "80-02": ["s:고추가", "s:대로", "s:패자", "c5"], "76-02": ["s:계루부", "s:상가, 대로, 패자", "c5"] },
+          pro: "고구려 5부 연맹 정치 지문에 신라 ⑤ 화백 회의가 대조 선지로 나와 양쪽 비교 구도가 성립함.",
+          con: "지문에 ‘제가 회의’ 단어 자체는 안 나오고 ‘고추가·대로·패자’ 관직이 나오며, 반대로 ‘정사암’만 단독 오답인 66-02·64-02·62-02 등은 양쪽 대조가 없어 제외함.",
+        },
+        {
+          id: "E4",
+          applied: true,
+          title: "73-04·61-02 (삼한 직접 출제 + 고조선 오답)만 → [01-4] 제정 일치(고조선) vs 제정 분리(삼한) 함정 (나머지 7건 제외)",
+          topic: "01-4",
+          slotKey: "01-4|trap|제정일치고조선vs제정분리삼한",
+          qids: ["73-04", "61-02"],
+          rels: { "73-04": ["s:신지, 읍차", "c2", "c3"], "61-02": ["s:신지, 읍차", "s:목지국", "c1", "c2"] },
+          pro: "두 문항은 삼한이 직접 주인공(정답 소도)이면서 고조선 오답(범금 8조·진개)이 함께 대조되어 함정 취지에 맞음.",
+          con: "부여·고구려·옥저 문제에 소도와 범금 8조가 단순 오답으로 함께 깔린 7문항(80-02 등)은 ‘제정 일치 vs 분리’보다 일반 나라 구분이라 제외(01-3 고조선 vs 여러 나라 함정에는 9문항 전부 포함).",
+        },
+        {
+          id: "E5",
+          applied: true,
+          title: "77-03 ① ‘진대법’ → [02-1 고국천왕] · [02-5 고구려 사회] + [10-2 빈민 구휼 통사 통합본] 모두 포함",
+          topic: "10-2",
+          slotKey: "10-2|clue|진대법고국천왕→의창성종제위보광종→환곡사창제대원군→국민기초생활보장법1999",
+          qids: ["77-03"],
+          rels: { "77-03": ["c1"] },
+          pro: "01-2 화폐 변천사(명도전·오수전) 확정 기준과 동일하게, 진대법은 빈민 구휼 변천사 통합본의 첫 핵심 항목이므로 통사에도 연결함.",
+          con: "77-03은 동예 단독 문제 속 오답 선지 1건임.",
+        },
+        {
+          id: "E6",
+          applied: true,
+          title: "77-03 ⑤ · 63-02 ② ‘포상 8국의 난’ → [02-4 가야] 전기 가야 연맹 + 가야 vs 초기 국가 함정",
+          topic: "02-4",
+          slotKey: "02-4|trap|가야연맹왕국덩이쇠vs초기국가부여고구려옥저오답구분",
+          qids: ["77-03", "63-02"],
+          rels: { "77-03": ["s:단궁, 과하마, 반어피", "s:무천", "c2", "c5"], "63-02": ["s:단궁, 과하마", "s:반어피", "s:책화", "c2", "c4", "c5"] },
+          pro: "초기 국가(동예) 문제에 전기 가야 핵심 사건 ‘포상 8국의 난’이 오답 함정으로 대조되어 가야 단원 복습에 유익함.",
+          con: "함정 제목 괄호에 예시로 적힌 초기 국가는 ‘부여·고구려·옥저’이고 동예는 생략돼 있으나 취지는 초기 국가 전체 대조임.",
+        },
+        {
+          id: "E7",
+          applied: true,
+          confirmed: true,
+          rule: "확정 기준: 생소하거나 드물게 나오는 키워드(‘삼국유사’ · ‘김알지 신화’)는 오답 선지라도 자주 접해 익숙해지는 학습 가치가 크므로 [04-8 삼국유사 사료단서] · [10-3 역사서 통사]에 포함하고, ‘삼국유사’와 ‘김알지’ 양쪽 모두 파란 네모 표시.",
+          title: "63-02 ③ ‘삼국유사에 실린 김알지 신화’ → [04-8 일연 삼국유사] · [10-3 역사서 통사] 포함 (‘삼국유사’ 파란 네모 추가)",
+          topic: "04-8",
+          slotKey: "04-8|clue|일연삼국유사왕력편기이편단군신화향가",
+          qids: ["63-02"],
+          rels: { "63-02": ["c3"] },
+          pro: "선지에 ‘삼국유사’와 신라 김씨 시조 ‘김알지’가 직접 언급되어 생소한 개념을 자연스럽게 익히는 효과가 큼.",
+          con: "동예 문제의 오답 선지이나, 희귀·생소 키워드 친숙화 원칙에 따라 포함 반영 완료.",
+        },
+        {
+          id: "E8",
+          applied: true,
+          title: "80-02·76-02(서옥제)·66-02(민며느리제)·62-02(형사취수제) → [01-4] 혼인 풍습 구분 함정에 포함",
+          topic: "01-4",
+          slotKey: "01-4|trap|혼인풍습구분",
+          qids: ["80-02", "79-02", "76-02", "66-02", "62-02"],
+          rels: { "80-02": ["s:고추가", "s:대로", "c2"], "79-02": ["s:형수", "s:씨족"], "76-02": ["s:계루부", "s:서옥"], "66-02": ["s:삼로", "s:뼈만 추려", "c2"], "62-02": ["s:쑹화강", "s:형수"] },
+          pro: "79-02(형사취수제↔족외혼)만 넣으면 정작 초빈출인 서옥제·민며느리제가 빠지므로, 혼인 풍습이 정답·지문 핵심인 4문항까지 함께 묶어 4대 풍습 전체를 한눈에 비교하도록 구성함.",
+          con: "79-02를 제외한 4문항은 한 문제 안에 혼인 풍습 2종이 동시에 나오지는 않고 1종만 직접 출제됨.",
+        },
+      ];
+
+      const BORDERLINE_021 = [
+        {
+          id: "F1",
+          applied: true,
+          title: "81-05 · 75-07 · 69-05 · 66-04 · 61-04 광개토 대왕 신라 구원 5문항 → [02-3 신라] 내물 마립간 포함 ([02-4 가야] 제외)",
+          topic: "02-3",
+          slotKey: "02-3|clue|김씨왕위세습마립간칭호광개토대왕구원",
+          qids: ["81-05", "75-07", "69-05", "66-04", "61-04"],
+          rels: {
+            "81-05": ["s:영락", "s:5만", "s:신라를 구원", "s:왜적이 퇴각"],
+            "75-07": ["c2"],
+            "69-05": ["c4"],
+            "66-04": ["s:5만", "s:신라를 구원", "s:왜적이 퇴각"],
+            "61-04": ["s:왜를 격퇴"]
+          },
+          pro: "신라 내물 마립간 카드(개념·사료단서)에 ‘광개토 대왕의 신라 구원’이 직접 핵심어로 들어 있어 신라 복습 시 자연스럽게 연결됨.",
+          con: "금관가야 쇠퇴의 배경 사건이긴 하나 5문항 어디에도 ‘금관가야’·‘전기 가야’ 단어가 직접 나오지 않아 [02-4 가야]에서는 제외함.",
+        },
+        {
+          id: "F2",
+          applied: true,
+          confirmed: true,
+          rule: "확정 기준 (동명·타시대 개념 함정 원칙): ‘고구려 천리장성 vs 고려 천리장성’처럼 이름은 같은데 시대가 달라 한 문제에 둘 다 나오기 어려운 비교 함정은, 한쪽만 단독 출제되어도 포함([02-1] · [04-3] 양쪽 연결)해 두 시대를 구분하며 공부하도록 구성.",
+          title: "75-07 · 61-04 고구려 천리장성 단독 → [02-1] · [04-3] 고구려 vs 고려 천리장성 오답함정 포함",
+          topic: "02-1",
+          slotKey: "02-1|trap|고구려천리장성7세기당대비vs고려천리장성11세기거란여진대비",
+          qids: ["75-07", "61-04"],
+          rels: { "75-07": ["s:부여성", "s:장성"], "61-04": ["c5"] },
+          pro: "고구려·고려 천리장성이 한 문제에 같이 나오는 경우는 드물지만, ‘천리장성이 2개’라는 생소한 개념을 구분하며 익히도록 두 문항 모두 포함([02-1] 및 [04-3] 동시 연결).",
+          con: "대조 상대인 ‘고려 천리장성’ 선지는 두 문항에 없으나, 동명·타시대 개념 구분 원칙에 따라 포함 확정.",
+        },
+        {
+          id: "F3",
+          applied: true,
+          title: "70-04 · 68-08 · 65-05 · 62-04 소수림왕 불교 수용 4문항 → [02-1] 삼국 불교 수용 왕과 전래 국가 비교 함정",
+          topic: "02-1",
+          slotKey: "02-1|trap|삼국불교수용왕과전래국가비교",
+          qids: ["70-04", "68-08", "65-05", "62-04"],
+          rels: {
+            "70-04": ["s:전진", "c1"],
+            "68-08": ["s:부견", "s:순도", "s:불상과 경문"],
+            "65-05": ["c3"],
+            "62-04": ["s:전진", "s:불교"]
+          },
+          pro: "01-4 E8(혼인 풍습 비교 함정) 확정 원칙과 동일하게, 한 문제 안에 삼국 불교 수용 2종이 동시에 나오는 경우가 드물어 고구려 소수림왕(전진·순도) 직접 출제 4문항을 먼저 채워 두고 이후 백제·신라 단원 작업 시 누적 비교하도록 구성함.",
+          con: "각 문항 안에 백제 침류왕(동진·마라난타)이나 신라 법흥왕(이차돈) 선지가 함께 대조되지는 않음.",
+        },
+        {
+          id: "F4",
+          applied: true,
+          title: "68-08 ⑤ · 65-05 ④ · 61-04 ④ ‘을파소 진대법’ 3문항 → [10-2 통사] 빈민 구휼 변천사 통합본 포함",
+          topic: "10-2",
+          slotKey: "10-2|clue|진대법고국천왕→의창성종제위보광종→환곡사창제대원군→국민기초생활보장법1999",
+          qids: ["68-08", "65-05", "61-04"],
+          rels: { "68-08": ["c5"], "65-05": ["c4"], "61-04": ["c4"] },
+          pro: "01-4 E5(77-03 ① 진대법) 확정 기준과 동일하게, 빈민 구휼 제도 변천사(진대법→의창→환곡→사창제)의 첫 핵심 항목이므로 통사 통합본에도 연결함.",
+          con: "세 문항 모두 소수림왕·광개토 대왕 문제의 오답 선지 1개씩임.",
+        },
+        {
+          id: "F5",
+          applied: true,
+          title: "73-06 [그림] ① 단양 적성비 · ② 무령왕릉 석수 · ③ 가야 종장판갑 · ④ 농경문 청동기 · ⑤ 호우명 그릇 → [02-6]·[02-4] 유물 구분 함정 연결 (확정된 01-2 미수정)",
+          topic: "02-6",
+          slotKey: "02-6|trap|이미지선지금속공예유물구분삼국vs선사고려",
+          qids: ["73-06"],
+          rels: { "73-06": ["c1", "c2", "c3", "c4", "c5"] },
+          pro: "선사(④ 농경문 청동기)와 삼국·가야 유물(①~③, ⑤)을 한 사진으로 비교하는 대표 이미지 함정 문제이므로 [02-6]·[02-4] 시각 비교 함정에 연결함.",
+          con: "④ 농경문 청동기가 있으나 이미 확정 완료된 [01-2 청동기] 단원의 배당 숫자를 임의로 건드리지 않고, 필요시 별도 추가할 수 있도록 경계선으로 안내함.",
+        },
+        {
+          id: "F6",
+          applied: true,
+          confirmed: true,
+          rule: "확정 기준 (이론정리2 본문 보강 원칙): 기출에 실제 출제되었는데 이론정리2 본문에 빠진 내용(‘유리왕의 국내성 천도’)은 제외하지 않고 이론정리2 본문 자체를 보강한 뒤 연결하며, 모든 본문 수정 내역은 ‘이론 수정 전후 비교 보고서(tools/theory2-diff.html)’로 전·후 기록.",
+          title: "65-05 ① ‘유리왕 국내성 천도(AD 3)’ → [02-1] 유리왕 · 태조왕 · 고국천왕 개념카드 보강 후 포함 (‘유리왕’ 파란 네모 추가)",
+          topic: "02-1",
+          slotKey: "02-1|def|유리왕태조왕고국천왕국내성천도와왕위세습진대법",
+          qids: ["65-05"],
+          rels: { "65-05": ["c1", "c4"] },
+          pro: "02-1 첫 번째 개념 카드와 요약·연표에 ‘유리왕의 국내성 천도(3년)’를 정식으로 신설해 427년 장수왕 평양 천도와 자연스럽게 구분되며, 65-05 ①(‘유리왕’·‘국내성’)과 ④(진대법)를 함께 연결 완료.",
+          con: "기존 이론정리2 본문에 유리왕 항목이 없던 누락을 본문 수정(theory2-diff.html #3)으로 보완함.",
+        },
+        {
+          id: "F7",
+          applied: true,
+          title: "70-04 (태학 + ⑤ 영양왕 이문진 신집) · 62-04 (태학 + ④ 근초고왕 고흥 서기) → [02-6] 삼국 교육 기관 · 역사서 혼동 주의 함정",
+          topic: "02-6",
+          slotKey: "02-6|trap|삼국의교육기관과역사서연결혼동주의",
+          qids: ["70-04", "62-04"],
+          rels: { "70-04": ["s:태학", "c5"], "62-04": ["s:태학", "c4"] },
+          pro: "두 문항 모두 지문에 고구려 ‘태학’이 나오고 오답 선지에 삼국 역사서(『신집』 · 『서기』)가 직접 대조되어 교육 기관·역사서 혼동 함정의 핵심 구도와 딱 맞음.",
+          con: "소수림왕 중심 문제 속 오답 선지 1개씩임.",
+        },
+        {
+          id: "F8",
+          applied: true,
+          confirmed: true,
+          rule: "확정 기준 (타시대 인과·연결 함정 원칙): 고조선 멸망(기원전 108 · 한 4군 설치)과 고구려 미천왕의 낙랑군 축출(313)처럼 시대가 멀어 한 문제에 둘 다 나오기 드물어도, 두 사건의 역사적 연결고리를 익히는 학습 가치가 크므로 미천왕 낙랑군 축출 단독 6문항도 [01-3] 함정 카드에 포함.",
+          title: "81-05 · 70-04 · 69-05 · 66-04 · 65-05 · 61-04 미천왕 낙랑군 축출 6문항 → [01-3] 고조선 멸망 vs 낙랑군 축출 함정 포함",
+          topic: "01-3",
+          slotKey: "01-3|trap|고조선멸망기원전108한무제vs낙랑군축출313고구려미천왕",
+          qids: ["81-05", "70-04", "69-05", "66-04", "65-05", "61-04"],
+          rels: { "81-05": ["c3"], "70-04": ["c2"], "69-05": ["c5"], "66-04": ["c5"], "65-05": ["c2"], "61-04": ["c3"] },
+          pro: "6문항 모두 미천왕의 낙랑군 축출(313)이 직접 등장해, 고조선 멸망으로 설치된 한 4군(낙랑군)과의 역사적 연결고리를 자연스럽게 익힐 수 있음.",
+          con: "대조 상대인 ‘고조선 멸망’ 선지는 없으나, 타시대 인과·연결 함정 원칙에 따라 포함 확정.",
+        },
+        {
+          id: "F9",
+          applied: true,
+          title: "72-03 ② · 61-06 ⑤ · 81-05 ⑤ · 68-08 ② · 66-04 ② · 62-04 ① ‘장수왕 평양 천도’ 6문항 → [10-1 지역사] 개성 vs 평양 개념카드 포함",
+          topic: "10-1",
+          slotKey: "10-1|def|개성송악개주vs평양",
+          qids: ["72-03", "61-06", "81-05", "68-08", "66-04", "62-04"],
+          rels: { "72-03": ["c2"], "61-06": ["c5"], "81-05": ["c5"], "68-08": ["c2"], "66-04": ["c2"], "62-04": ["c1"] },
+          pro: "지역사 친숙화 원칙(공주·화순·강화와 동일)에 맞고, [10-1] 평양 카드 본문에도 ‘427년 고구려 장수왕이 천도한 도읍’이 첫 문장으로 명시되어 있음.",
+          con: "10-1 카드는 개성(송악) vs 평양(고려 서경·을밀대) 통합 지역사 카드이므로 고구려 단독 문제 6건을 넣지 않고 핵심 대표 2건(72-03·61-06)만 남기거나 제외할 수도 있음.",
+        },
+      ];
+
+      const BORDERLINE_022 = [
+        {
+          id: "G1",
+          applied: true,
+          title: "79-03 ④ · 77-05 ④ · 73-05 ⑤ · 71-05 (나) · 67-03 ⑤ 침류왕 불교 수용 5문항 → [02-1] 삼국 불교 수용 왕과 전래 국가 비교 함정 포함",
+          topic: "02-1",
+          slotKey: "02-1|trap|삼국불교수용왕과전래국가비교",
+          qids: ["79-03", "77-05", "73-05", "71-05", "67-03"],
+          rels: { "79-03": ["c4"], "77-05": ["c4"], "73-05": ["c5"], "71-05": ["s:동진", "s:마라난타"], "67-03": ["c5"] },
+          pro: "02-1 F3(소수림왕 불교 수용 4문항)에서 확정한 시대별 비교 함정 원칙과 동일하게, 이번에 백제 침류왕(동진·마라난타) 5문항을 누적 연결해 고구려(전진·순도)와 나란히 비교할 수 있도록 구성함.",
+          con: "각 문항 안에 고구려 소수림왕·신라 법흥왕 불교 수용 선지가 함께 대조되지는 않음.",
+        },
+        {
+          id: "G2",
+          applied: true,
+          title: "72-04 ③ · 68-04 ② 무령왕릉(남조 벽돌 무덤) · 68-04 ④ 능산리 동하총 사신도 → [02-6] 삼국 고분 양식 & 벽돌 무덤 vs 모전 석탑 함정 포함",
+          topic: "02-6",
+          slotKey: "02-6|trap|벽돌무덤vs모전석탑재료혼동주의",
+          qids: ["72-04", "68-04"],
+          rels: { "72-04": ["s:무령왕릉", "c3"], "68-04": ["s:무령왕릉", "c2"] },
+          pro: "F2·F8(동명·타시대 개념 함정 단독 포함) 원칙에 따라, 무령왕릉 ‘벽돌 무덤’이 직접 출제된 2문항을 [02-6] 벽돌 무덤 vs 모전 석탑 함정과 삼국 고분 양식 비교 함정에 함께 연결함.",
+          con: "두 문항에 분황사 모전 석탑 선지가 같이 나오지는 않음.",
+        },
+        {
+          id: "G3",
+          applied: true,
+          title: "79-03 · 75-09 · 72-04 · 69-04 · 68-04 · 65-03 공주(웅진·공산성·무령왕릉) · 충주 탄금대 · 흑산도 → [10-1 지역사] 연결",
+          topic: "10-1",
+          slotKey: "10-1|def|공주충주충남내포",
+          qids: ["79-03", "75-09", "72-04", "69-04", "68-04", "65-03"],
+          rels: {
+            "79-03": ["s:공주"],
+            "75-09": ["s:공주", "s:공산성", "s:송산리", "c5"],
+            "72-04": ["s:공산성", "s:무령왕릉", "c2", "c3"],
+            "69-04": ["s:웅진", "s:공주"],
+            "68-04": ["s:공산성", "s:무령왕릉", "c1", "c2"],
+            "65-03": ["s:문주왕", "c2"]
+          },
+          pro: "지역사 친숙화 원칙(공주 석장리·화순·강화·평양과 동일)에 따라, 공주(공산성·무령왕릉)와 충주(탄금대)·흑산도(자산어보)가 직접 등장하는 6문항을 [10-1 지역사]에 연결함.",
+          con: "10-1은 지역사 통합 단원이므로 백제 단독 기출을 일부(공주 중심 65-03 등)만 추려 넣을 수도 있음.",
+        },
+        {
+          id: "G4",
+          applied: true,
+          title: "75-09 ① 정약전 『자산어보』 · ⑤ 신립 충주 탄금대 ‘배수의 진’ → [06-7 실학] · [05-6 임진왜란] 교차 연결",
+          topic: "06-7",
+          slotKey: "06-7|clue|서유구임원경제지정약전자산어보최한기지구전요김정호대동여지도",
+          qids: ["75-09"],
+          rels: { "75-09": ["c1"] },
+          pro: "부여(사비) 지역사 문제 속 타 시대 대표 지역 키워드(흑산도 자산어보 · 충주 탄금대 신립 배수의 진)가 명확해 해당 단원 선지 복습에 유익함.",
+          con: "75-09는 백제 부여(사비) 문제 속 오답 선지 1개씩임.",
+        },
+        {
+          id: "G5",
+          applied: true,
+          title: "73-05 지문 · 79-03 ① · 78-04 ④ · 77-05 ② · 67-03 ③ · 66-05 ② · 64-06 ④ 근초고왕 고흥 『서기』 7문항 → [02-6] 삼국 역사서 사료단서 & 함정 포함",
+          topic: "02-6",
+          slotKey: "02-6|trap|삼국의교육기관과역사서연결혼동주의",
+          qids: ["73-05", "79-03", "78-04", "77-05", "67-03", "66-05", "64-06"],
+          rels: {
+            "73-05": ["s:고흥", "s:서기"],
+            "79-03": ["c1"],
+            "78-04": ["c4"],
+            "77-05": ["c2"],
+            "67-03": ["c3"],
+            "66-05": ["c2"],
+            "64-06": ["c4"]
+          },
+          pro: "02-1(이문진 『신집』 · 고흥 『서기』)에 이어 백제 『서기』 7문항을 모두 연결해 삼국 역사서(서기·국사·신집)와 왕 연결을 반복 숙달하도록 구성함.",
+          con: "교육 기관 선지 없이 역사서 『서기』만 단독으로 등장한 문항들임.",
+        },
+        {
+          id: "G6",
+          applied: true,
+          title: "79-03 ⑤ ‘광개토 대왕에게 58성 700촌 빼앗김(아신왕)’ → [02-1] 광개토 대왕 개념 · 사료단서 연결",
+          topic: "02-1",
+          slotKey: "02-1|def|광개토대왕391412만주개척과신라왜구격퇴",
+          qids: ["79-03"],
+          rels: { "79-03": ["c5"] },
+          pro: "‘58성 700촌’은 [02-1] 광개토 대왕 개념카드 본문에 직접 명시된 핵심 업적이고, 02-1 자체 기출에는 나오지 않았던 희귀 표현이라 연결 가치가 매우 높음(생소 키워드 친숙화 원칙).",
+          con: "이미 확정된 [02-1] 단원에 선지 등장 1건이 추가됨.",
+        },
+        {
+          id: "G7",
+          applied: true,
+          title: "78-04 · 76-03 · 69-04 · 67-03 · 65-03 · 64-06 성왕 관산성 전투 · 한강 수복 6문항 → [02-3 신라] 진흥왕 개념카드 연결",
+          topic: "02-3",
+          slotKey: "02-3|def|진흥왕540576화랑도국사한강장악대가야병합",
+          qids: ["78-04", "76-03", "69-04", "67-03", "65-03", "64-06"],
+          rels: {
+            "78-04": ["s:관산성", "s:김무력"],
+            "76-03": ["s:관산성"],
+            "69-04": ["c4"],
+            "67-03": ["s:관산성"],
+            "65-03": ["c3"],
+            "64-06": ["s:관산성", "s:한강 유역"]
+          },
+          pro: "관산성 전투(554 · 신라 장수 김무력)와 한강 하류 쟁탈전은 백제 성왕과 신라 진흥왕의 핵심 접점이므로 [02-3] 진흥왕 복습에도 함께 연결함.",
+          con: "76-03 · 67-03 · 65-03 · 64-06에는 ‘진흥왕’·‘김무력’ 이름이 직접 적혀 있지는 않고 ‘관산성’만 나옴.",
+        },
+        {
+          id: "G8",
+          applied: false,
+          title: "75-09 지문 지도 속 ‘공주(공산성·송산리)’ · ‘익산(왕궁리·미륵사지)’ → [02-2] 무령왕 · 무왕 개념카드 제외 (도읍지 유적 함정에만 연결)",
+          topic: "02-2",
+          slotKey: "02-2|def|무령왕50152322담로파견과중국남조교류",
+          qids: ["75-09"],
+          rels: { "75-09": ["s:공주", "s:공산성", "s:송산리"] },
+          pro: "75-09 백제역사유적지구 지도에 공주(공산성·송산리)와 익산(왕궁리·미륵사지)이 함께 표시되어 있음.",
+          con: "문제가 묻는 (가)는 ‘부여(사비)’이고 공주·익산은 지도 비교 배경이므로, 01-4 E1(비교표 배경 제외)과 동일하게 무령왕·무왕 개별 개념카드는 제외하고 ‘백제 도읍지별 대표 유적 구분 함정’과 ‘왕궁리 유적 구분 함정’에만 연결함.",
+        },
+      ];
+
+      const BORDERLINE_023 = [
+        {
+          id: "H1",
+          applied: true,
+          title: "81-04 ④ · 69-02 ③ · 63-07 ⑤ 법흥왕 ‘이차돈의 순교(불교 공인)’ 3문항 → [02-1] 삼국 불교 수용 비교 함정 포함 (삼국 완성!)",
+          topic: "02-1",
+          slotKey: "02-1|trap|삼국불교수용왕과전래국가비교",
+          qids: ["81-04", "69-02", "63-07"],
+          rels: { "81-04": ["c4"], "69-02": ["c3"], "63-07": ["c5"] },
+          pro: "F3(고구려 소수림왕 4문항) · G1(백제 침류왕 5문항)에 이어 이번에 신라 법흥왕(이차돈 불교 공인) 3문항이 합류해, 삼국 전체 불교 수용 기출 12문항을 한 카드에서 완벽히 비교할 수 있게 됨.",
+          con: "진흥왕 문제 속 오답 선지 3건임.",
+        },
+        {
+          id: "H2",
+          applied: true,
+          title: "80-04 지문 ‘지증왕 우경 장려’ → [02-5] 삼국 우경 보급 + [01-2] 농경 기술 변천(철기 쟁기 vs 삼국 우경 vs 고려 깊이갈이) 함정 포함",
+          topic: "02-5",
+          slotKey: "02-5|def|우경보급저수지축조와삼국의수취제도",
+          qids: ["80-04"],
+          rels: { "80-04": ["s:우경"] },
+          pro: "01-1 B10에서 ‘고려 깊이갈이 3문항은 04-7로 통일하고, 삼국 우경 카드에는 추후 지증왕 우경 장려 기출만 연결’하기로 확정한 기준을 정확히 이행함.",
+          con: "이미 확정된 [01-2] 농경 변천 함정에 삼국 우경 시작 대표 문항 1건이 추가됨.",
+        },
+        {
+          id: "H3",
+          applied: true,
+          title: "69-02 지문 ‘김정희 · 금석과안록 · 북한산 순수비 고증’ → [06-7 실학] 금석학의 확립 (김정희) 개념 · 사료단서 연결",
+          topic: "06-7",
+          slotKey: "06-7|clue|김정희세한도불이선란도추사체금석과안록북한산비진흥왕순수비고증",
+          qids: ["69-02"],
+          rels: { "69-02": ["s:김정희", "s:순수비", "s:금석과안록"] },
+          pro: "정답은 신라 진흥왕이지만 지문 자체가 조선 후기 김정희의 『금석과안록』 북한산비 고증 스토리이므로 [06-7] 김정희 금석학 복습에 직결됨.",
+          con: "69-02의 출제 단원은 삼국 시대(진흥왕)임.",
+        },
+        {
+          id: "H4",
+          applied: true,
+          title: "81-04 ② · 69-02 ⑤ · 63-07 지문 진흥왕 ‘거칠부 『국사』’ 3문항 → [02-6] 삼국 역사서 사료단서 & 교육 기관·역사서 함정 포함 (삼국 완성!)",
+          topic: "02-6",
+          slotKey: "02-6|trap|삼국의교육기관과역사서연결혼동주의",
+          qids: ["81-04", "69-02", "63-07"],
+          rels: { "81-04": ["c2"], "69-02": ["c5"], "63-07": ["s:거칠부", "s:국사를 편찬"] },
+          pro: "고구려 이문진 『신집』(02-1) · 백제 고흥 『서기』(02-2)에 이어 신라 거칠부 『국사』(02-3)까지 모두 모여 삼국 역사서 3종 비교가 완성됨.",
+          con: "교육 기관 선지 없이 역사서 『국사』만 단독으로 등장함.",
+        },
+        {
+          id: "H5",
+          applied: true,
+          title: "81-04 ⑤ · 69-02 ①②④ · 63-07 ③ 통일 신라(신문왕 관료전 · 원성왕 독서삼품과 · 문무왕 외사정) 오답 → [03-1] 비교 함정들 연결",
+          topic: "03-1",
+          slotKey: "03-1|trap|통일전법흥왕진흥왕vs통일후신문왕업적구분",
+          qids: ["69-02", "63-07"],
+          rels: { "69-02": ["s:순수비", "c1", "c3", "c5"], "63-07": ["s:황룡", "s:거칠부", "c3", "c4", "c5"] },
+          pro: "69-02와 63-07은 통일 전 법흥왕·진흥왕 업적과 통일 후 신문왕(관료전·녹읍 폐지)·원성왕(독서삼품과)·문무왕(외사정)이 한 문제에 직접 대조 출제되어 [03-1] 비교 함정에 딱 맞음.",
+          con: "진흥왕 문제 속 오답 선지들임.",
+        },
+        {
+          id: "H6",
+          applied: true,
+          title: "80-04 ② 불국사 삼층 석탑 + ④ 원종과 애노의 난(사벌주) → [03-4 신라 하대] 신라 중대 vs 하대 비교 함정 포함",
+          topic: "03-4",
+          slotKey: "03-4|trap|신라중대신문왕김흠돌불국사vs신라하대혜공왕피살김헌창원종과애노",
+          qids: ["80-04"],
+          rels: { "80-04": ["c2", "c4"] },
+          pro: "한 문제 안에 신라 중대 대표(② 불국사 삼층 석탑)와 신라 하대 대표(④ 사벌주 원종과 애노의 난)가 나란히 대조 출제되어 [03-4] 중대 vs 하대 구분 훈련에 유익함.",
+          con: "80-04는 지증왕 문제 속 오답 선지 2개임.",
+        },
+        {
+          id: "H7",
+          applied: true,
+          title: "64-05 김유신 지문 ‘금관가야 왕족 후손’ · ‘충북 진천’ + ③ 비담과 염종 · ④ 기벌포 → [02-4 금관가야] & [02-3 김유신 vs 사찬 시득] 연결",
+          topic: "02-4",
+          slotKey: "02-4|def|전기가야연맹김해금관가야와철중계무역",
+          qids: ["64-05"],
+          rels: { "64-05": ["s:금관가야"] },
+          pro: "김유신 가문이 김해 금관가야 왕족의 후손임을 직접 제시한 사료이므로 [02-4] 금관가야 배경 복습에도 연결하고, ④ 기벌포(사찬 시득)와 대조되는 [02-3] 김유신 vs 사찬 시득 함정에도 연결함.",
+          con: "64-05는 가야 자체가 아니라 신라 김유신 인물 문제임.",
+        },
+        {
+          id: "H8",
+          applied: true,
+          title: "71-08 지문 ‘평양에 안동도호부 설치’ → [10-1 지역사] 개성 vs 평양 개념카드 포함 (사용자 확정 · 본문 보강)",
+          topic: "10-1",
+          slotKey: "10-1|def|개성송악개주vs평양",
+          qids: ["71-08"],
+          rels: { "71-08": ["s:평양", "s:안동도호부"] },
+          pro: "지문에 ‘평양에 안동도호부를 두어’가 직접 등장하며, 평양의 통사적 이력에 고구려 멸망 직후 당의 안동도호부 설치(668)도 함께 기억할 수 있도록 [10-1] 평양 본문을 보강해 연결함.",
+          con: "당초 10-1 평양 카드가 장수왕 천도·고려 서경·근현대 중심이어서 제외 후보였으나, 사용자 확정으로 본문 보강과 함께 포함함.",
+        },
+      ];
+
+      const BORDERLINE_024 = [
+        {
+          id: "I1",
+          applied: true,
+          title: "81-06 · 79-04 · 68-07 ‘낙랑·왜 철 수출(가야 중계 무역)’ 3문항 → [01-3] 고조선 vs 가야 중계 무역 함정 포함",
+          topic: "01-3",
+          slotKey: "01-3|trap|고조선중계무역한↔진국vs가야중계무역낙랑↔왜",
+          qids: ["81-06", "79-04", "68-07"],
+          rels: { "81-06": ["s:낙랑, 왜"], "79-04": ["c1"], "68-07": ["c4"] },
+          pro: "고조선(한↔진국)과 가야(낙랑↔왜) 중계 무역이 한 문항에 동시 출제되는 경우는 드물므로, F2(천리장성)·F8(낙랑군)과 동일한 대비 학습 원칙에 따라 가야 3문항을 연결해 두 중계 무역을 구분해 익히도록 함.",
+          con: "한 문항 안에 ‘한↔진국’ 고조선 중계 무역 선지가 함께 나오지는 않음.",
+        },
+        {
+          id: "I2",
+          applied: false,
+          title: "81-06 · 79-04 · 68-07 · 62-03 ‘철·덩이쇠·낙랑·왜’ 4문항 → [01-4 여러 나라] 삼한의 경제(변한) 카드 제외",
+          topic: "01-4",
+          slotKey: "01-4|clue|변한의철덩이쇠낙랑왜5월10월",
+          qids: ["81-06", "79-04", "68-07", "62-03"],
+          rels: { "81-06": ["s:낙랑, 왜"], "79-04": ["c1"], "68-07": ["c4"], "62-03": ["c1"] },
+          pro: "가야의 철 생산·덩이쇠 화폐·낙랑/왜 교역은 변한에서 이어진 전통임.",
+          con: "4문항 모두 ‘변한(초기 여러 나라)’이 아닌 ‘금관가야·대가야’ 문제이므로 이미 확정된 [01-4] 단원의 경계를 흐리지 않도록 [02-4] 가야 카드에만 집중 연결함.",
+        },
+        {
+          id: "I3",
+          applied: false,
+          title: "81-06 ⑤ [그림] ‘금동 연가 7년명 여래 입상’ → [02-6] 이미지 선지 불상 구분 함정 제외 (02-6 불상 사료단서에는 연결)",
+          topic: "02-6",
+          slotKey: "02-6|trap|이미지선지불상구분삼국불상vs타시대불상",
+          qids: ["81-06"],
+          rels: { "81-06": ["c5"] },
+          pro: "⑤ 선지가 고구려 대표 불상인 금동 연가 7년명 여래 입상 사진임.",
+          con: "81-06은 ①~④가 금속 공예·무구 유물이고 ⑤만 불상이라 여러 불상을 상호 비교하는 문항이 아니므로, [02-6] 연가 7년명 사료단서와 [02-4]·[02-6] 금속 공예 시각 비교 함정에만 연결함.",
+        },
+        {
+          id: "I4",
+          applied: true,
+          title: "79-04 ③ ‘활구(은병)’ · ⑤ ‘동시전’ → [10-2] 은병 vs 당백전 · [02-5] 동시전 vs 경시서 비교 함정 포함",
+          topic: "10-2",
+          slotKey: "10-2|trap|은병고려숙종활구vs당백전조선고종흥선대원군경복궁중건",
+          qids: ["79-04"],
+          rels: { "79-04": ["c3"] },
+          pro: "③ ‘활구라고 불리는 은병’(은병 파란 네모 추가)과 ⑤ ‘동시전’을 각각 시대별 화폐·시장 감독 기구 비교 함정([10-2] 은병 vs 당백전, [02-5] 동시전 vs 서시·남시 vs 경시서, [04-7] 시장·화폐·무역항 함정)에 연결해 타시대 오답을 확실히 대비함.",
+          con: "당백전·경시서가 같은 문항에 함께 나오지는 않음.",
+        },
+        {
+          id: "I5",
+          applied: false,
+          title: "73-03 지문 ‘신증동국여지승람’ → [05-2] 조선 성종 『동국여지승람』 개념카드 제외",
+          topic: "05-2",
+          slotKey: "05-2|def|지리서동국여지승람1481과문학선집동문선",
+          qids: ["73-03"],
+          rels: { "73-03": ["s:신증동국여지승람"] },
+          pro: "지문에 『신증동국여지승람』 서명이 직접 등장함.",
+          con: "대가야 시조 이진아시왕 기록의 출처로만 인용된 것이고 조선 성종·중종 지리지 편찬 업적을 묻지 않으므로 [02-4] 대가야 개념카드에만 연결함.",
+        },
+        {
+          id: "I6",
+          applied: true,
+          title: "75-04 ① · 73-03 ① 대가야(진흥왕) + 71-03 ① 금관가야(법흥왕) 3문항 → [02-3 신라] 금관가야 vs 대가야 병합 함정 포함",
+          topic: "02-3",
+          slotKey: "02-3|trap|금관가야병합법흥왕532vs대가야병합진흥왕562",
+          qids: ["75-04", "73-03", "71-03"],
+          rels: { "75-04": ["c1"], "73-03": ["c1"], "71-03": ["c1"] },
+          pro: "[02-3] 신라 단원에서 2문항(74-04·78-07)만 있던 병합 왕 비교 함정에 이번 02-4 핵심 3문항이 합류해 법흥왕(532 금관가야) vs 진흥왕(562 대가야) 양쪽 비교가 완벽히 갖춰짐.",
+          con: "가야 단원([02-4])의 동일 비교 함정과 양쪽 단원에 나란히 연결됨.",
+        },
+        {
+          id: "I7",
+          applied: false,
+          title: "81-06 지문 ‘전북 남원’ → [10-1 지역사] 공주·단양·천안·정읍·남원(만인의총) 함정 제외",
+          topic: "10-1",
+          slotKey: "10-1|trap|공주석장리송산리우금치vs단양수양개vs천안유관순아우내vs정읍만석보",
+          qids: ["81-06"],
+          rels: { "81-06": ["s:전북 남원 유곡리와 두락리 고분군"] },
+          pro: "지문에 ‘전북 남원’ 지명이 등장함.",
+          con: "[10-1] 해당 함정의 남원은 ‘정유재란 만인의총’ 1줄 참고 항목일 뿐이고, 81-06은 대가야의 소백산맥 서쪽 진출(유곡리와 두락리 고분군)을 묻는 문항이라 [02-4]에만 연결함.",
+        },
+      ];
+
+      const BORDERLINE_025 = [
+        {
+          id: "J1",
+          applied: true,
+          title: "77-08 지문 ‘영락’ 명문 기와 → [02-1] 광개토 대왕 개념·사료단서 포함 (지문 ‘국내성’은 위치 설명이라 유리왕 천도 제외)",
+          topic: "02-1",
+          slotKey: "02-1|clue|영락연호신라왜구격퇴5만파병호우명그릇광개토대왕릉비",
+          qids: ["77-08"],
+          rels: { "77-08": ["s:영락"] },
+          pro: "천추총 주변 출토 ‘영락’ 명문 기와는 광개토 대왕 연호의 직접 유물 단서이므로 [02-1] 광개토 대왕에 연결하고, ‘국내성’은 천추총 위치 설명일 뿐이라 유리왕 천도 카드에는 넣지 않음.",
+          con: "77-08은 광개토 대왕 업적이 아니라 고구려 경제(③ 부경)를 묻는 문항임.",
+        },
+        {
+          id: "J2",
+          applied: false,
+          title: "78-06 지문 ‘부여의 쌍북리 유적’ → [02-2 백제] 도읍지별 대표 유적 구분 함정 제외",
+          topic: "02-2",
+          slotKey: "02-2|trap|백제도읍지별대표유적구분한성공주부여익산",
+          qids: ["78-06"],
+          rels: { "78-06": ["s:부여", "s:쌍북리"] },
+          pro: "지문에 마지막 수도 ‘부여’와 ‘쌍북리 유적’이 등장함.",
+          con: "한성·공주·부여·익산 도읍지 유적 비교 문항이 아니라 백제 사비기 목간(좌관대식기)과 6좌평·달솔 관등 문항이므로 이미 확정된 [02-2] 함정은 유지하고 [02-5]에 집중 연결함.",
+        },
+        {
+          id: "J3",
+          applied: true,
+          title: "74-03 지문 ‘장군총’ · 64-03 지문 ‘안악 3호분’ → [02-6] 삼국 고분 양식 핵심 대조 함정 포함",
+          topic: "02-6",
+          slotKey: "02-6|trap|삼국고분양식핵심대조벽화도굴여부",
+          qids: ["74-03", "64-03"],
+          rels: { "74-03": ["s:장군총"], "64-03": ["s:안악 3호분"] },
+          pro: "74-03은 고구려 계단식 돌무지무덤(장군총), 64-03은 굴식 돌방무덤 벽화(안악 3호분)를 정면으로 제시해 고구려 고분 양식의 변화를 대조 복습할 수 있음.",
+          con: "고분 양식 자체를 선지로 묻지는 않고 고구려 사회(경당·진대법)를 묻는 문항임.",
+        },
+        {
+          id: "J4",
+          applied: true,
+          title: "77-08 ⑤ ‘풍흉에 따라 9등급(연분 9등법)’ → [06-5] 세종 공법 vs 인조 영정법 비교 함정 포함",
+          topic: "06-5",
+          slotKey: "06-5|trap|전세제도비교세종공법vs인조영정법",
+          qids: ["77-08"],
+          rels: { "77-08": ["c5"] },
+          pro: "F2·F8·I4와 동일한 타시대 대비 함정 원칙에 따라, ⑤ ‘풍흉 9등급(세종 연분 9등법)’을 [05-1]·[05-5] 개념/사료와 함께 [06-5] 세종 공법 vs 인조 영정법 비교 함정에도 연결함.",
+          con: "인조 영정법 선지가 같은 문항에 함께 나오지는 않음.",
+        },
+        {
+          id: "J5",
+          applied: true,
+          title: "74-03 ② · 73-09 ① · 64-03 지문 · 63-03 ③ ‘경당 / 태학과 경당’ 4문항 → [02-5]·[02-6]·[10-2] 교육 기관 비교 연결",
+          topic: "02-5",
+          slotKey: "02-5|trap|고구려태학경당vs통일신라국학vs고려국자감vs조선성균관",
+          qids: ["74-03", "73-09", "64-03", "63-03"],
+          rels: { "74-03": ["c2"], "73-09": ["c1"], "64-03": ["s:경당"], "63-03": ["c3"] },
+          pro: "02-5의 핵심 비교 함정인 ‘고구려 태학·경당 vs 국학·국자감·성균관’에 4문항을 연결해 활성화하고, [02-6]·[10-2] 교육 기관 변천 통사와도 입체적으로 연결함.",
+          con: "한 문항 안에 국학·국자감·성균관 선지가 동시에 출제되지는 않음.",
+        },
+        {
+          id: "J6",
+          applied: true,
+          title: "78-06 지문 · 75-05 ⑤ ‘부여 쌍북리 좌관대식기 목간’ → [02-6] 백제의 유학과 실용 학습 카드 포함 (사용자 확정)",
+          topic: "02-6",
+          slotKey: "02-6|def|백제의유학과실용학습",
+          qids: ["78-06", "75-05"],
+          rels: { "78-06": ["s:부여", "s:쌍북리", "s:좌관대식기", "s:목간"], "75-05": ["c5"] },
+          pro: "[02-6] 백제의 유학과 실용 학습 카드 본문에 ‘관청의 곡식 대여 기록인 좌관대식기 목간’이 직접 명시되어 있으므로, 지문(78-06)과 ⑤ 선지(75-05) 모두 정확히 연결함.",
+          con: "당초 구구단 목간 중심 카드로 오인해 제외 후보였으나, 카드 본문에 좌관대식기 목간이 직접 서술되어 있어 사용자 지적으로 포함 확정함.",
+        },
+        {
+          id: "J7",
+          applied: true,
+          title: "78-06 ⑤ · 64-03 ③ ‘진대법’ + 73-09 ② ‘활인서’ 3문항 → [04-7] 시대별 빈민 구제 기관 구분 함정 포함",
+          topic: "04-7",
+          slotKey: "04-7|trap|빈민구제기관구분",
+          qids: ["78-06", "73-09", "64-03"],
+          rels: { "78-06": ["c5"], "73-09": ["c2"], "64-03": ["c3"] },
+          pro: "고구려 진대법과 조선 활인서를 고려 의창·상평창·제위보·동서대비원·혜민국과 구분해 익힐 수 있도록 시대별 빈민 구제 기관 비교 함정에 연결함.",
+          con: "고려 구휼 기관 선지가 같은 문항에 함께 나오지는 않음.",
+        },
+      ];
+
+      const BORDERLINE_026 = [
+        {
+          id: "K1",
+          applied: true,
+          title: "80-03 ③ ‘개성 경천사지 십층 석탑’ → [10-1] 개성 지역사 · [05-2]·[05-7] 원각사지 vs 경천사지 함정 포함",
+          topic: "10-1",
+          slotKey: "10-1|def|개성송악개주vs평양",
+          qids: ["80-03"],
+          rels: { "80-03": ["c3"] },
+          pro: "[10-1] 개성(송악·개주) 본문에 ‘원의 영향을 받은 경천사지 십층 석탑이 남았습니다’가 직접 명시되어 있고, [05-2]·[05-7] 대리석 십층 석탑 계승 함정과 함께 입체 학습 가능함.",
+          con: "80-03은 백제 석탑을 고르는 문항이라 고려 개성 경천사지 십층 석탑은 오답 선지 1건임.",
+        },
+        {
+          id: "K2",
+          applied: true,
+          title: "79-06 지문 ‘당 소정방 · 평제탑’ → [02-2] 의자왕 백제 멸망 · [02-3] 백제 멸망(660) 개념·사료 포함",
+          topic: "02-3",
+          slotKey: "02-3|def|백제멸망660고구려멸망668과양국부흥운동",
+          qids: ["79-06"],
+          rels: { "79-06": ["s:소정방", "s:평제탑"] },
+          pro: "지문에 ‘당 장수 소정방이 백제를 멸망시키고 정림사지 오층 석탑에 평제탑 글귀를 새겼다’는 역사적 맥락이 직접 제시되어 있어, 660년 백제 멸망사와 정림사지 석탑을 함께 연결함.",
+          con: "79-06의 직접 정답은 부여 정림사지 오층 석탑(문화유산)으로, 정치사 전쟁 문항은 아님.",
+        },
+        {
+          id: "K3",
+          applied: true,
+          title: "78-05 ⑤ ‘누각 · 누각박사’ → [03-2] 통일 신라 과학 기술 개념·사료 포함 (누각박사 파란 네모 추가)",
+          topic: "03-2",
+          slotKey: "03-2|def|유학문학과학기술강수설총김대문김생",
+          qids: ["78-05"],
+          rels: { "78-05": ["c5"] },
+          pro: "[03-2] 본문에 ‘성덕왕 17년(718) 물시계인 누각을 만들고 전문 관리인 누각박사를 두어…’가 직접 서술되어 있어, 기존 ‘누각’ 외에 ‘누각박사’ 파란 네모까지 보강해 연결함.",
+          con: "고구려 문제 속 통일 신라 오답 선지 1건임.",
+        },
+        {
+          id: "K4",
+          applied: true,
+          title: "68-48 ① ‘반구대’ · ④ ‘사개치부법’ → [01-2] 청동기 바위그림 · [06-5] 송상 사개송도치부법 개념 포함",
+          topic: "06-5",
+          slotKey: "06-5|def|사상의성장과도고활동",
+          qids: ["68-48"],
+          rels: { "68-48": ["c4"] },
+          pro: "[01-2] 본문에 ‘울주 반구대 바위그림(암각화)’, [06-5] 본문에 ‘개성의 송상은 독자적인 복식 부기법인 사개송도치부법을 사용했습니다’가 직접 명시되어 있어 타 시대 오답 선지까지 정확히 연결함.",
+          con: "삼국 시대 학습 자료(부여 쌍북리 구구단 목간 · 경당) 문항 속 선사/조선 후기 오답 선지임.",
+        },
+        {
+          id: "K5",
+          applied: true,
+          title: "65-04 ① · 76-04 ③ ‘호우명 그릇’ → [02-3] 신라 내물 마립간 개념카드 포함",
+          topic: "02-3",
+          slotKey: "02-3|def|내물마립간4세기후반김씨세습과마립간칭호",
+          qids: ["65-04", "76-04"],
+          rels: { "65-04": ["s:호우총", "c1"], "76-04": ["c3"] },
+          pro: "[02-3] 내물 마립간 본문에 ‘고구려의 강한 정치적 간섭을 받았고(호우명 그릇)’가 직접 서술되어 있어 [02-1] 광개토 대왕 카드와 양쪽에서 입체 학습 가능함.",
+          con: "호우명 그릇 자체는 광개토 대왕 명문 유물이라 [02-1]·[02-6]만으로도 핵심 확인은 가능함.",
+        },
+        {
+          id: "K6",
+          applied: true,
+          title: "66-03 ①③⑤ 등 이미지 선지 다중 교차 → [04-9] 공예·회화 비교 함정 등 실제 해당 시대 유물이 있는 문항만 선별 연동",
+          topic: "04-9",
+          slotKey: "04-9|trap|이미지선지공예회화구분고려공예불화vs타시대유물",
+          qids: ["66-03"],
+          rels: { "66-03": ["c1", "c3", "c5"] },
+          pro: "66-03에는 고려 ‘청동 은입사 포류수금문 정병’(①)과 ‘천마총 금관’(③)·‘백제 금동 대향로’(⑤)가 함께 출제되어 [04-9] 비교 함정과 정확히 일치함. 반대로 고려·가야 유물이 전혀 없는 문항(77-04, 65-04 등)에는 타 시대 전용 시각 함정을 무분별하게 붙이지 않았음.",
+          con: "그림 선지 문항 특성상 여러 시대의 시각 비교 함정이 연동되어 카드 수가 다소 늘어날 수 있음.",
+        },
+        {
+          id: "K7",
+          applied: true,
+          confirmed: true,
+          rule: "확정 기준: 연개소문 집권 직후(643) 불교 세력 견제를 위한 당 도사 파견 요청·도교 장려 사실을 [02-1] 연개소문 개념 카드 본문에 보강(수정 #5)하고, 70-05 ② 선지를 [02-1]·[02-6] 양쪽에 모두 연결함.",
+          title: "70-05 ② ‘연개소문이 당에 도사 파견 요청’ → [02-1] 연개소문 정변·안시성 카드 포함 + 본문 보강(#5)",
+          topic: "02-1",
+          slotKey: "02-1|def|천리장성축조연개소문정변642과안시성전투",
+          qids: ["70-05"],
+          rels: { "70-05": ["c2"] },
+          pro: "연개소문 정변(642) 직후 보장왕 대에 불교계 귀족 세력을 견제하려 당에 도사 파견을 요청하고 도교를 장려한(643) 핵심 통치 행보를 [02-1] 본문에도 1문장 보강(#5)해 정치사와 문화사를 함께 연결함.",
+          con: "당초 [02-1] 카드에 도교 서술이 없어 제외 후보였으나, 이론정리2 본문을 보강해 연개소문의 전체 행보를 한눈에 정리하도록 포함 확정함.",
+        },
+        {
+          id: "K8",
+          applied: true,
+          confirmed: true,
+          rule: "확정 기준: 같은 부여 쌍북리 유적 출토 백제 사비기 목간(좌관대식기 목간·구구단 목간)은 한능검에서 세부 구분 요소가 아니므로, [02-5] 부여 쌍북리 목간 사료단서에도 68-48을 함께 연결함.",
+          title: "68-48 지문 ‘부여 쌍북리 구구단 목간’ → [02-5] 부여 쌍북리 목간 사료단서 포함",
+          topic: "02-5",
+          slotKey: "02-5|clue|부여쌍북리유적출토좌관대식기목간",
+          qids: ["68-48"],
+          rels: { "68-48": ["s:부여", "s:쌍북리", "s:구구단", "s:목간"] },
+          pro: "출토지가 같은 ‘부여 쌍북리 유적’의 백제 사비기 목간이며, 한능검 실전에서는 두 목간을 엄격히 갈라 출제하지 않으므로 [02-5]·[02-6]에서 함께 묶어 학습하는 편이 효율적임.",
+          con: "당초 좌관대식기·구구단 목간을 분리해 제외 후보였으나, 사용자 판단에 따라 부여 쌍북리 목간으로 통합 포함 확정함.",
+        },
+        {
+          id: "K9",
+          applied: false,
+          title: "62-05 지문 ‘백제 좌평 사택적덕의 딸’ → [02-5] 백제 6좌평·16관등 통치 체제 카드 제외",
+          topic: "02-5",
+          slotKey: "02-5|def|백제부여씨8성귀족6좌평16관등정사암회의5방",
+          qids: ["62-05"],
+          rels: { "62-05": ["s:좌평"] },
+          pro: "미륵사지 금제 사리봉영기 지문에 백제 최고 관등 명칭 ‘좌평’이 직접 등장함.",
+          con: "62-05는 미륵사지 석탑 창건 주체(무왕 왕후 = 좌평 사택적덕의 딸)를 판별하는 석탑 문화유산 문항으로, 6좌평·16관등 정치 제도를 묻는 문항이 아니므로 [02-6]·[02-2] 미륵사 카드에만 집중 연결함.",
+        },
+      ];
+
+      const BORDERLINE_031 = [
+        {
+          id: "L1",
+          applied: true,
+          confirmed: true,
+          rule: "확정 기준: 공민왕의 명 대통력 도입(1370) 사실을 [04-5] 공민왕 반원 자주 개혁 개념 카드 본문에 보강(수정 #6)하고, 80-06 ①을 [04-5] 공민왕과 [05-7] 칠정산(명 대통력 참고) 양쪽에 모두 연결함.",
+          title: "80-06 ① ‘새로운 역법으로 대통력 도입’ → [04-5] 공민왕 본문 보강(#6)·연결 + [05-7] 칠정산 연결 유지",
+          topic: "04-5",
+          slotKey: "04-5|def|친원세력숙청과원간섭기구철폐",
+          qids: ["80-06"],
+          rels: { "80-06": ["c1"] },
+          pro: "[04-5] 공민왕 반원 자주 개혁 본문에 ‘명의 새 역법인 대통력을 도입했습니다(1370)’를 보강(#6)해 기출 근거를 정확히 연결하고, [05-7] 칠정산(명 대통력 참고) 연결도 함께 유지해 고려 말~조선 초 역법 계보를 입체 학습할 수 있음.",
+          con: "당초 [04-5]에 대통력 서술이 없어 [05-7]에만 연결했으나, 사용자 결정에 따라 [04-5] 본문 보강 및 양쪽 연결로 확정함.",
+        },
+        {
+          id: "L2",
+          applied: true,
+          title: "79-08 ① ‘부·목·군·현(향교)’ · ⑤ ‘생원시(성균관)’ → [05-3] 조선 관학 체계 · [04-2]·[04-8] 고려 예종 7재·양현고 포함",
+          topic: "05-3",
+          slotKey: "05-3|def|관학체계성균관4부학당향교",
+          qids: ["79-08"],
+          rels: { "79-08": ["c1", "c5"] },
+          pro: "79-08은 통일 신라 국학(②)을 고려 국자감(③ 7재 · ④ 양현고) 및 조선 향교(① 부·목·군·현)·성균관(⑤ 생원시)과 정면 비교하는 대표 문항이므로, ① ‘부·목·군·현’ 전체 파란 네모를 보강해 [05-3]·[04-2]·[04-8]·[10-2]에 입체 연결함.",
+          con: "통일 신라 국학 문항 속 고려·조선 오답 선지 4건임.",
+        },
+        {
+          id: "L3",
+          applied: true,
+          title: "69-48 지문 ‘보덕국’ → [02-3] 안승 보덕국왕 책봉(670) · [02-1] 고구려 vs 백제 부흥운동 함정 포함",
+          topic: "02-3",
+          slotKey: "02-3|def|백제멸망660고구려멸망668과양국부흥운동",
+          qids: ["69-48"],
+          rels: { "69-48": ["s:보덕국"] },
+          pro: "고구려 유민 안승의 익산 보덕국이 신문왕 때 반란 진압 후 9서당(보덕성민 서당)으로 편입되는 역사적 연결고리를 [02-3]·[03-1] 양쪽에서 함께 학습할 수 있음.",
+          con: "69-48의 직접 정답은 신문왕 김흠돌의 난 진압이며, 문무왕의 보덕국왕 책봉(670)과는 왕대가 다름.",
+        },
+        {
+          id: "L4",
+          applied: true,
+          title: "74-06 사진·지문 ‘감은사지’ → [03-4] 신라 3대 석탑·승탑 비교(분황사 vs 감은사지 vs 철감선사탑) 함정 포함",
+          topic: "03-4",
+          slotKey: "03-4|trap|신라3대석탑승탑비교분황사vs감은사지vs철감선사탑",
+          qids: ["74-06"],
+          rels: { "74-06": ["s:감은사"] },
+          pro: "74-06 지문 사진이 실제 ‘경주 감은사지 동·서 삼층 석탑’이며, 문무왕 착공·신문왕 완공 스토리를 석탑 시각 비교 함정과 직접 이어 줄 수 있음.",
+          con: "74-06은 석탑 양식을 묻는 문화유산 문제가 아니라 문무왕 업적(외사정 파견) 문항임.",
+        },
+        {
+          id: "L5",
+          applied: true,
+          title: "67-07 ③ ‘인사를 담당하는 위화부 창설’ → [03-1] 집사부·14부 체제 + [02-5] 신라 중앙 관청 양쪽 포함",
+          topic: "03-1",
+          slotKey: "03-1|def|중앙정치조직집사부시중강화와사정부감찰",
+          qids: ["67-07"],
+          rels: { "67-07": ["c3"] },
+          pro: "[03-1] 집사부·14부 개념카드 본문에 ‘병부·예부·위화부(인사) 등 14개 관청(14부)이 정비되었습니다’가 직접 서술되어 있어 [02-5]와 함께 연결함.",
+          con: "위화부 최초 창설 시점은 통일 전 진평왕 때이므로 [02-5]에만 두는 선택지도 가능함.",
+        },
+        {
+          id: "L6",
+          applied: false,
+          title: "79-08 지문 ‘예부에 속하였는데’ → [03-1] 집사부·14부 중앙 정치 조직 개념카드 제외",
+          topic: "03-1",
+          slotKey: "03-1|def|중앙정치조직집사부시중강화와사정부감찰",
+          qids: ["79-08"],
+          rels: { "79-08": ["s:예부"] },
+          pro: "79-08 사료 첫 문장에 14부 중 하나인 ‘예부’가 직접 등장함.",
+          con: "79-08은 국학(박사·조교)과 독서삼품과를 묻는 교육 기관 문항이며, ‘예부 소속’은 국학의 소속 부처 설명일 뿐 집사부·14부 통치 조직 자체를 묻지 않으므로 국학 카드에만 집중 연결함.",
+        },
+        {
+          id: "L7",
+          applied: true,
+          confirmed: true,
+          rule: "확정 기준: 통일 신라 ‘국학’이 직접 출제된 문항(80-06·79-08·76-06·62-08)은 다른 시대 교육 기관 선지가 없더라도 학습용 비교 가치가 높으므로 [03-3] 발해 주자감 · [04-2] 고려 국자감 시대별 최고 교육 기관 비교 함정에도 모두 포함함.",
+          title: "80-06 · 79-08 · 76-06 · 62-08 ‘국학’ → [03-3] · [04-2] 시대별 교육기관 비교 함정 포함",
+          topic: "04-2",
+          slotKey: "04-2|trap|시대별최고교육기관비교",
+          qids: ["80-06", "79-08", "76-06", "62-08"],
+          rels: { "80-06": ["c2"], "79-08": ["s:신문왕 2년", "c2", "c3", "c4", "c5"], "76-06": ["s:국학"], "62-08": ["s:국학"] },
+          pro: "[03-3]·[04-2] 교육 기관 비교 함정 본문에 ‘국학(통일 신라)’이 핵심 비교 항목으로 들어 있어, 다른 시대 교육 기관이 같은 문항에 없더라도 통사적 학습·복습 용도로 포함함.",
+          con: "당초 타 시대 전용 함정 중복 방지로 제외 후보였으나, 사용자 판단에 따라 학습용 포함 확정함.",
+        },
+      ];
+
+      const BORDERLINE_032 = [
+        {
+          id: "M1",
+          applied: true,
+          title: "80-07 ① ‘백성에게 정전이 지급되었다’ → [03-1] 토지 제도 + [03-2] 촌락 문서·정전 양쪽 포함",
+          topic: "03-1",
+          slotKey: "03-1|clue|백성에게정전지급",
+          qids: ["80-07"],
+          rels: { "80-07": ["c1"] },
+          pro: "[03-1] 관료전·녹읍 폐지 개념카드와 ‘백성에게 정전 지급’ 사료단서, [03-2] 신라 촌락 문서 개념카드와 ‘서시·남시 · 정전 지급’ 사료단서 양쪽 본문에 모두 성덕왕(722)의 정전 지급이 핵심 서술로 들어 있어 양쪽 단원에서 함께 복습 가능.",
+          con: "80-07의 주 단원은 [03-2] 통일 신라 경제이므로 [03-1]은 생략할 수도 있으나, [03-1] 정전 단서의 유일한 기출 근거라 양쪽 연결이 학습상 매우 유리함.",
+        },
+        {
+          id: "M2",
+          applied: true,
+          title: "76-05 · 69-08 · 63-05 ‘서원경’ & 79-05 ‘중원경’ → [03-1] 9주 5소경 지방 행정 개념카드 포함",
+          topic: "03-1",
+          slotKey: "03-1|def|지방행정9주5소경과상수리제도",
+          qids: ["76-05", "69-08", "63-05", "79-05"],
+          rels: { "76-05": ["s:서원경"], "69-08": ["s:서원경"], "63-05": ["s:서원경"], "79-05": ["s:중원경"] },
+          pro: "[03-1] 9주 5소경 개념카드 본문에 ‘북원경(원주)·중원경(충주)·서원경(청주)·남원경(남원)·금관경(김해)’이 직접 나열되어 있어, 촌락 문서(서원경)와 강수 출신지(중원경)를 5소경 체제와 연결해 복습하기 좋음.",
+          con: "5소경 제도 자체를 직접 묻는 문항은 아니므로 03-2 카드에만 두길 원하면 제외 가능.",
+        },
+        {
+          id: "M3",
+          applied: true,
+          title: "67-06 지문 ‘영주 부석사 · 무량수전 · 배흘림기둥’ → [04-9]·[05-7]·[10-3] 고려 목조 건축 카드 포함",
+          topic: "04-9",
+          slotKey: "04-9|trap|이미지선지목조건축구분고려주심포vs조선후기다포목탑",
+          qids: ["67-06"],
+          rels: { "67-06": ["s:부석사", "s:무량수전", "s:배흘림기둥"] },
+          pro: "67-06의 정답 주제는 통일 신라 의상이지만, 지문 엽서에 ‘무량수전 배흘림기둥’이라는 고려 후기 주심포 건축 핵심 단서가 직접 명시되어 있어 고려 건축 카드와 교차 학습 가치가 높음 (단, 소조 여래 좌상 불상 함정은 제외).",
+          con: "의상(통일 신라) 인물 문항이므로 고려 후기 건축 카드에서는 제외하길 원하면 뺄 수 있음.",
+        },
+        {
+          id: "M4",
+          applied: true,
+          confirmed: true,
+          rule: "확정 기준: 장보고·청해진이 직접 출제된 5문항(80-07·76-05·74-09·66-06·62-09)은 [03-2] 청해진·해상무역 카드뿐 아니라 [03-4] 김헌창의 난(822)과 장보고의 난(846) 개념카드에도 함께 연결해 장보고 관련 기출을 양쪽에서 복습할 수 있게 함.",
+          title: "80-07 · 76-05 · 74-09 · 66-06 · 62-09 ‘장보고 · 청해진’ → [03-4] 김헌창의 난·장보고의 난 개념카드 포함",
+          topic: "03-4",
+          slotKey: "03-4|def|김헌창의난822과장보고의난",
+          qids: ["80-07", "76-05", "74-09", "66-06", "62-09"],
+          rels: { "80-07": ["s:청해진", "s:장보고"], "76-05": ["c4"], "74-09": ["s:청해진"], "66-06": ["s:청해진"], "62-09": ["c3"] },
+          pro: "[03-4] 김헌창의 난·장보고의 난 본문에 ‘완도 청해진을 거점으로 해상 무역을 장악했던 장보고’가 직접 서술되어 있어, 장보고 관련 기출을 [03-2]·[03-4] 양쪽에서 함께 학습할 수 있음.",
+          con: "당초 반란·암살 전용 카드로 분리 제외 후보였으나, 사용자 판단에 따라 [03-4] 개념카드 포함 확정함.",
+        },
+        {
+          id: "M5",
+          applied: true,
+          title: "80-07 · 76-05 · 74-09 · 72-06 · 66-06 · 63-05 · 62-09 ‘울산항 · 당항성 · 청해진 · 초량 왜관’ → [04-3]·[04-7]·[06-5] 무역항 시대 비교 함정 포함",
+          topic: "04-7",
+          slotKey: "04-7|trap|국제무역항시대구분",
+          qids: ["80-07", "76-05", "74-09", "72-06", "66-06", "63-05", "62-09"],
+          rels: { "80-07": ["s:청해진", "c4"], "76-05": ["c4"], "74-09": ["s:청해진"], "72-06": ["c5"], "66-06": ["s:청해진"], "63-05": ["c5"], "62-09": ["c3"] },
+          pro: "L7 확정 기준과 동일하게 [04-3]·[04-7]·[06-5] 시대별 국제 무역항 비교 함정 본문에 ‘울산항·당항성·청해진(통일 신라)’과 ‘초량 왜관(조선 후기)’이 직접 비교 항목으로 들어 있어 통사적 복습용으로 포함함.",
+          con: "고려 벽란도가 같은 문항에 등장하지 않는 통일 신라 문항은 [03-2]에만 두고 싶다면 제외 가능.",
+        },
+        {
+          id: "M6",
+          applied: false,
+          title: "79-05 지문 ‘태종 무열왕’ → [02-3] 나당 동맹 · [03-1] 무열왕계 왕위 세습 개념카드 제외",
+          topic: "03-1",
+          slotKey: "03-1|def|무열왕계왕위세습과문무왕의기틀마련",
+          qids: ["79-05"],
+          rels: { "79-05": ["s:태종 무열왕"] },
+          pro: "79-05 지문에 ‘태종 무열왕이 당의 사신이 전한 국서를 보고’라는 시점 단서가 등장함.",
+          con: "79-05는 강수의 외교 문서(청방인문표)를 묻는 문항이며, 태종 무열왕의 진골 최초 즉위·나당 동맹·직계 왕위 세습 등 [02-3]·[03-1] 핵심 내용은 전혀 다루지 않으므로 제외함.",
+        },
+        {
+          id: "M7",
+          applied: false,
+          title: "71-07 · 63-10 지문 ‘불국사’ → [03-4] 신라 중대(불국사) vs 하대 · 원성왕(785) 전후 사건 함정 제외",
+          topic: "03-4",
+          slotKey: "03-4|trap|신라중대신문왕김흠돌불국사vs신라하대혜공왕피살김헌창원종과애노",
+          qids: ["71-07", "63-10"],
+          rels: { "71-07": ["s:불국사"], "63-10": ["s:불국사"] },
+          pro: "[03-4] 신라 중대 vs 하대 구분 함정 본문에 중대 대표 항목으로 ‘불국사’가 함께 나열됨.",
+          con: "71-07과 63-10은 불국사 삼층 석탑(석가탑) 사진과 무구정광대다라니경을 묻는 문화유산 시각 비교 문항이며, 신라 중대 vs 하대 정치사·연표 구분이 아니므로 [03-2]·[02-6]·[03-3]·[04-9]·[10-3] 석탑·사찰 카드에만 집중 연결함.",
+        },
+        {
+          id: "M8",
+          applied: false,
+          title: "70-06 ④ · 65-08 ③ ‘화랑도 · 세속 5계’ → [02-3] 진흥왕 화랑도 개편 카드 제외",
+          topic: "02-3",
+          slotKey: "02-3|def|진흥왕540576화랑도국사한강장악대가야병합",
+          qids: ["70-06", "65-08"],
+          rels: { "70-06": ["c4"], "65-08": ["c3"] },
+          pro: "선지에 ‘화랑도’ 단어가 직접 등장함.",
+          con: "70-06 ④ ‘화랑도의 규범으로 세속 5계를 제시하였다’와 65-08 ③ ‘화랑도가 지켜야 할 세속 5계를 지었다’는 모두 진흥왕(화랑도 국가 조직 개편)이 아니라 진평왕 대 승려 원광의 업적 선지이므로 [02-5] 화랑도·세속 5계 및 [02-6] 원광 카드에만 정확히 연결함.",
+        },
+        {
+          id: "M9",
+          applied: false,
+          title: "63-05 ⑤ ‘울산항, 당항성이 무역항으로 번성’ → [02-3] 진흥왕 한강 장악(당항성 확보) 카드 제외",
+          topic: "02-3",
+          slotKey: "02-3|def|진흥왕540576화랑도국사한강장악대가야병합",
+          qids: ["63-05"],
+          rels: { "63-05": ["c5"] },
+          pro: "[02-3] 진흥왕 개념카드 본문에 한강 유역 점령으로 서해 관문(당항성)을 확보했다는 서술이 있음.",
+          con: "63-05 ⑤는 6세기 진흥왕의 영토 확장이 아니라 통일 신라 시기 국제 무역항(울산항·당항성) 번성을 묻는 정답 선지이므로 [03-2] 국제 무역항 및 무역항 시대 비교 함정에만 연결함.",
+        },
+        {
+          id: "M10",
+          applied: true,
+          title: "76-07 · 70-06 · 67-06 · 61-05 원효·의상 → [03-4] 중대 교종(원효·의상) vs 하대 선종 비교 함정 포함",
+          topic: "03-4",
+          slotKey: "03-4|trap|신라하대선종승려유물vs통일중대교종승려",
+          qids: ["76-07", "70-06", "67-06", "61-05"],
+          rels: { "76-07": ["s:부석사", "c4"], "70-06": ["s:화쟁 사상", "c5"], "67-06": ["s:부석사"], "61-05": ["c1"] },
+          pro: "L7 확정 기준과 동일하게 [03-4] 교종 vs 선종 비교 함정 본문에 ‘교종(중대) = 원효(화쟁) · 의상(화엄일승법계도 · 부석사)’이 핵심 비교 축으로 직접 제시되어 있어 교종 승려 복습·비교용으로 포함함.",
+          con: "선종 선지가 직접 함께 출제된 62-09(④ 9산 선문·가지산문)만 연결하고 위 4문항은 제외하길 원하면 뺄 수 있음.",
+        },
+      ];
+
+      const BORDERLINE_033 = [
+        {
+          id: "N1",
+          applied: true,
+          title: "80-08 ‘최언위’ & 76-08 · 69-09 ‘최치원’ → [03-4] 6두품의 개혁 좌절과 최치원·최승우·최언위 개념카드 포함",
+          topic: "03-4",
+          slotKey: "03-4|def|6두품의개혁좌절과최치원최승우최언위",
+          qids: ["80-08", "76-08", "69-09"],
+          rels: { "80-08": ["s:최언위"], "76-08": ["s:최치원"], "69-09": ["s:최치원"] },
+          pro: "[03-4] 도당 유학생 6두품 개념카드 본문에 최치원·최언위의 당 유학 및 활약이 직접 서술되어 있어, 발해와의 빈공과 석차 갈등(최언위)·쟁장 사건(최치원)과 연계 복습하기 좋음 (단, 격황소서·시무 10여 조 전용 단서/연표 함정은 제외).",
+          con: "3문항 모두 발해의 외교 경쟁 사료이므로 [03-3] 외교 경쟁 카드에만 두고 싶다면 [03-4]에서 제외 가능.",
+        },
+        {
+          id: "N2",
+          applied: true,
+          title: "77-07 지문 ‘『해동역사』’ → [06-7] 조선 후기 역사서 편찬과 발해사 재인식 개념카드 포함",
+          topic: "06-7",
+          slotKey: "06-7|def|역사서편찬과발해사재인식",
+          qids: ["77-07"],
+          rels: { "77-07": ["s:해동역사"] },
+          pro: "[06-7] 본문에 한치윤 『해동역사』가 직접 서술되어 있어, 발해 5경·사방 외교 사료의 출전인 『해동역사』를 조선 후기 실학 역사서 단원과 연결해 익히기에 유용함.",
+          con: "77-07은 발해(주자감)를 묻는 문항이고 한치윤을 직접 묻는 문제는 아니므로 [03-3]에만 두고 싶다면 제외 가능.",
+        },
+        {
+          id: "N3",
+          applied: true,
+          title: "72-07 ① ‘서경을 북진 정책의 기지로 삼았다’ → [04-1] 북진 정책·[04-2] 3경·[10-1] 평양 포함 (묘청·서경권 제외)",
+          topic: "04-1",
+          slotKey: "04-1|def|북진정책과거란적대",
+          qids: ["72-07"],
+          rels: { "72-07": ["c1"] },
+          pro: "72-07 ① 선지는 고려 태조의 ‘서경 북진 정책’을 정확히 서술하므로 [04-1] 북진 정책·[04-2] 경기와 3경·[10-1] 평양(서경)에만 연결하고, 대간 서경권·묘청의 난·조위총의 난과는 엄격히 분리함.",
+          con: "고려 태조 북진 정책이 오답 선지로 등장한 발해 문항임.",
+        },
+        {
+          id: "N4",
+          applied: true,
+          title: "66-08 ③ ‘가야 문화의 일본 전파’ · ④ ‘고려 몽골풍’ → [02-4]·[04-5] 포함 (② ‘신라와 서역 교류’ → [03-3] 발해 서역 제외)",
+          topic: "04-5",
+          slotKey: "04-5|def|몽골풍과고려양의문화교류",
+          qids: ["66-08"],
+          rels: { "66-08": ["c4"] },
+          pro: "③ 가야 문화의 일본 전파와 ④ 고려 몽골풍은 타 시대 역사 사실과 정확히 일치하는 오답 선지라 해당 단원 카드에 연결했고, ② ‘신라와 서역의 교류’는 발해가 아닌 신라로 제시되어 [03-3] 발해 서역 교류 카드에서는 제외함.",
+          con: "탐구 주제 고르기 오답 선지이므로 66-08은 [03-3] 고구려 문화 계승 단서에만 단독 배당할 수도 있음.",
+        },
+        {
+          id: "N5",
+          applied: false,
+          title: "79-07 지문 ‘『신당서』’ → [02-5] 고구려 대대로·욕살(『한원』·『신당서』) 카드 제외",
+          topic: "02-5",
+          slotKey: "02-5|def|고구려대대로제가회의와욕살처려근지",
+          qids: ["79-07"],
+          rels: { "79-07": ["s:신당서"] },
+          pro: "79-07 사료 출전이 ‘『신당서』’이고 [02-5] 고구려 관제 본문에도 ‘『신당서』’가 언급됨.",
+          con: "79-07의 『신당서』는 발해의 5경(상경 용천부·중경 현덕부) 지리지 기록이며 고구려 관제(대대로·욕살)와는 전혀 무관하므로 [03-3]에만 연결함.",
+        },
+        {
+          id: "N6",
+          applied: false,
+          title: "77-07 지문 ‘북쪽으로는 거란에 맞서고’ → [03-3] 만부교 사건 · [04-3] 고려 거란 침입 카드 제외",
+          topic: "03-3",
+          slotKey: "03-3|clue|거란낙타50필만부교",
+          qids: ["77-07"],
+          rels: { "77-07": ["s:거란"] },
+          pro: "77-07 지문에 ‘거란’이 직접 등장함.",
+          con: "77-07은 발해 전성기 사방 외교의 일환으로 거란에 맞섰다는 『해동역사』 서술이며, 발해 멸망 후 고려 태조의 만부교 사건(942)이나 고려-거란 1~3차 항쟁과는 시기·주체가 다르므로 [03-3] 사방 외교 카드에만 연결함.",
+        },
+        {
+          id: "N7",
+          applied: false,
+          title: "69-09 지문 ‘북국’ → [03-3]·[06-7] 유득공 『발해고』 · 남북국 카드 제외",
+          topic: "03-3",
+          slotKey: "03-3|clue|유득공발해고남북국",
+          qids: ["69-09"],
+          rels: { "69-09": ["s:북국"] },
+          pro: "69-09 지문에 발해를 가리키는 ‘북국’이 직접 등장함.",
+          con: "69-09의 ‘북국’은 신라 말 최치원의 「사불허북국거상표」(897)에 나오는 표현이며, 조선 후기 실학자 유득공의 『발해고』(1784, ‘남북국’)와는 시기와 출전이 다르므로 [03-3·단서] ‘북국’ 카드에만 정확히 분리 연결함.",
+        },
+        {
+          id: "N8",
+          applied: false,
+          title: "62-07 지문 ‘말갈’ → [03-3] 대문예·흑수 말갈 & [03-1] 9서당 말갈인 카드 제외",
+          topic: "03-3",
+          slotKey: "03-3|clue|대문예흑수말갈",
+          qids: ["62-07"],
+          rels: { "62-07": ["s:말갈"] },
+          pro: "62-07 지문에 발해 문화의 ‘말갈’ 요소가 등장함.",
+          con: "62-07 지문의 말갈은 상경성·말갈계 토기 등 다원적 문화 성격을 보여 주는 단서이며, 무왕 대 흑수 말갈 정벌 갈등(대문예 망명)이나 통일 신라 9서당의 말갈인 편성과는 별개임 (단, 62-07 ③ 선지 ‘9서당’은 [03-1] 9서당에 정확히 연결).",
+        },
+        {
+          id: "N9",
+          applied: false,
+          title: "61-10 ③ ‘사비로 천도하고 국호를 남부여로 고쳤다’ → [02-2] 백제 멸망(사비성 함락)·사비기 유적 카드 제외",
+          topic: "02-2",
+          slotKey: "02-2|def|의자왕의대야성함락과백제멸망",
+          qids: ["61-10"],
+          rels: { "61-10": ["c3"] },
+          pro: "선지에 ‘사비’가 등장해 사비기 백제 관련 카드 다수와 단어가 겹침.",
+          con: "61-10 ③은 538년 백제 성왕의 사비 천도와 남부여 개칭 업적을 묻는 선지이므로 [02-2] 성왕 사비 천도·남부여 카드 및 [10-2] 천도 계보에만 집중 연결하고, 660년 의자왕 사비성 함락·백제 부흥·사비기 석탑 카드는 제외함.",
+        },
+      ];
+
+      const BORDERLINE_034 = [
+        {
+          id: "O1",
+          applied: true,
+          title: "81-08 ③ · 79-10 ⑤ ‘김춘추가 진골 최초로 왕위에 올랐다’ → [03-1] 무열왕계 세습 및 [02-3] 대야성·나당동맹 카드 포함",
+          topic: "02-3",
+          slotKey: "02-3|def|대야성함락642과나당동맹체결",
+          qids: ["81-08", "79-10"],
+          rels: { "81-08": ["c3"], "79-10": ["c5"] },
+          pro: "[03-1] 무열왕계 왕위 세습 카드뿐 아니라 [02-3] 대야성 함락·나당 동맹 카드 본문 끝에도 ‘이후 김춘추는 최초의 진골 출신 왕인 태종 무열왕(654)으로 즉위해’가 직접 서술되어 있어 양쪽 단원에서 함께 복습 가능.",
+          con: "[02-3] 카드의 중심 주제는 642~648년 대야성·나당 동맹이므로 654년 진골 최초 즉위 선지는 [03-1]에만 두고 싶다면 [02-3]에서 제외 가능.",
+        },
+        {
+          id: "O2",
+          applied: true,
+          title: "79-10 · 77-10 · 67-08 · 65-09 · 64-09 · 63-06 ‘장보고 · 청해진’ → [03-2] 청해진·장보고 및 [03-4] 장보고의 난 상호 연결",
+          topic: "03-2",
+          slotKey: "03-2|def|장보고의청해진설치흥덕왕828와적산법화원",
+          qids: ["79-10", "77-10", "67-08", "65-09", "64-09", "63-06"],
+          rels: { "79-10": ["s:청해진"], "77-10": ["s:청해진", "s:장보고"], "67-08": ["c4"], "65-09": ["c5"], "64-09": ["s:청해진", "s:염장"], "63-06": ["c4"] },
+          pro: "M4 확정 기준과 일관되게 [03-2] 장보고 카드 본문에도 ‘왕위 쟁탈전 개입 → 염장 암살 → 청해진 폐지’가 직접 서술되어 있어 [03-2]·[03-4] 양쪽에서 장보고 기출을 빠짐없이 복습 가능 (단, 해상 무역·경제 함정은 77-10·65-09·63-06에만 정밀 연결).",
+          con: "79-10·64-09·67-08은 반란·암살·왕위 다툼만 다루므로 [03-4]에만 두고 싶다면 [03-2]에서 제외 가능.",
+        },
+        {
+          id: "O3",
+          applied: false,
+          title: "78-08 지문 ‘경주 흥덕왕릉 · 흥덕왕’ → [03-2] 장보고 청해진 설치(흥덕왕 828) 카드 제외",
+          topic: "03-2",
+          slotKey: "03-2|def|장보고의청해진설치흥덕왕828와적산법화원",
+          qids: ["78-08"],
+          rels: { "78-08": ["s:흥덕왕"] },
+          pro: "78-08 지문에 ‘흥덕왕’이 직접 등장하며 [03-2] 청해진 설치 연도가 ‘흥덕왕 828’임.",
+          con: "78-08은 경주 흥덕왕릉을 배경으로 혜공왕 피살 이후 진골 왕위 쟁탈전 시기를 묻는 문항이며, 장보고·청해진·해상 무역 내용은 전혀 없으므로 제외함.",
+        },
+        {
+          id: "O4",
+          applied: false,
+          title: "75-06 지문 ‘양길 등 성주·장군 호족’ → [03-5] 궁예 후고구려(양길 휘하 독립) 카드 제외",
+          topic: "03-5",
+          slotKey: "03-5|def|궁예의후고구려→마진→태봉건국",
+          qids: ["75-06"],
+          rels: { "75-06": ["s:양길"] },
+          pro: "75-06 지문에 북원 호족 ‘양길’이 등장하며 [03-5] 궁예 카드 본문에도 양길 휘하에서 독립한 내용이 나옴.",
+          con: "75-06은 신라 하대 지방 호족 세력의 대두(성주·장군 자칭) 예시로 양길만 언급하며 궁예·후고구려·태봉 내용은 전혀 없으므로 [03-4] 지방 호족 카드에만 집중 연결함.",
+        },
+        {
+          id: "O5",
+          applied: true,
+          confirmed: true,
+          rule: "확정 기준: 선종·참선이 직접 출제된 4문항(80-09·77-10 ④·74-08 ②·72-10 ⑤)은 [03-4] 신라 하대 선종 카드뿐 아니라 [04-8] 고려 불교(의천·지눌 선종 통합 및 교관겸수 vs 정혜쌍수 함정) 카드에도 연계 복습용으로 포함함.",
+          title: "80-09 · 77-10 ④ · 74-08 ② · 72-10 ⑤ ‘선종 · 참선’ → [04-8] 고려 불교(의천·지눌 선종 통합) 카드 포함",
+          topic: "04-8",
+          slotKey: "04-8|def|보조국사지눌",
+          qids: ["80-09", "77-10", "74-08", "72-10"],
+          rels: { "80-09": ["s:선종"], "77-10": ["c4"], "74-08": ["c2"], "72-10": ["c5"] },
+          pro: "‘선종’·‘참선’ 키워드가 [04-8] 고려 불교(의천·지눌 선종 통합·정혜쌍수) 본문에도 핵심 축으로 서술되어 있어 신라 하대~고려 선종 흐름을 이어서 복습 가능.",
+          con: "당초 신라 하대 전용 제외 후보였으나, 사용자 판단에 따라 [04-8] 의천·지눌·교관겸수 vs 정혜쌍수 카드 포함 확정함.",
+        },
+        {
+          id: "O6",
+          applied: false,
+          title: "70-08 지문 ‘최언위, 고려 투항 문한관’ → [03-3] 발해·신라 빈공과 석차 갈등(906) 카드 제외",
+          topic: "03-3",
+          slotKey: "03-3|def|당에서의신라vs발해외교경쟁",
+          qids: ["70-08"],
+          rels: { "70-08": ["s:최언위"] },
+          pro: "70-08 지문에 ‘최언위’가 등장하며 [03-3] 외교 경쟁 카드에도 906년 발해 오소도와의 빈공과 석차 갈등 인물로 최언위가 나옴.",
+          con: "70-08은 도당 유학생 6두품의 귀국 후 행보(고려 투항·문한관)만 제시하며 발해와의 외교·빈공과 석차 갈등은 전혀 다루지 않으므로 [03-4] 6두품 카드에만 연결함.",
+        },
+        {
+          id: "O7",
+          applied: false,
+          title: "68-06 · 63-06 지문 ‘해인사 (최치원 은거 · 묘길상탑기)’ → [04-5]·[04-9]·[05-7]·[10-3] 팔만대장경·장경판전 카드 제외",
+          topic: "05-7",
+          slotKey: "05-7|clue|합천해인사장경판전",
+          qids: ["68-06", "63-06"],
+          rels: { "68-06": ["s:해인사"], "63-06": ["s:해인사"] },
+          pro: "두 문항 지문에 ‘합천 해인사’가 직접 등장함.",
+          con: "68-06·63-06의 해인사는 신라 말 최치원의 은거지와 「해인사 묘길상탑기」 배경일 뿐, 고려 팔만대장경 보관이나 조선 전기 장경판전 건축과는 시대·주제가 완전히 다르므로 제외함.",
+        },
+        {
+          id: "O8",
+          applied: false,
+          title: "80-09 ① ‘농상집요를 소개하는 관리’ → [04-5]·[04-7] 포함 / [05-5] 세종 『농사직설』 카드 제외",
+          topic: "05-5",
+          slotKey: "05-5|def|농업기술의발달과농사직설",
+          qids: ["80-09"],
+          rels: { "80-09": ["c1"] },
+          pro: "[05-5] 조선 전기 농업 카드에 『농사직설』 편찬 배경으로 ‘중국 농서 『농상집요』가 우리 기후와 맞지 않자’가 언급됨.",
+          con: "80-09 ① 선지는 고려 말 이암의 『농상집요』 소개를 직접 묻는 오답 선지이므로 [04-5]·[04-7] 고려 말 농서 카드에만 정확히 연결하고 조선 세종 『농사직설』 카드는 제외함.",
+        },
+        {
+          id: "O9",
+          applied: true,
+          confirmed: true,
+          rule: "확정 기준: 66-07 ③ ‘성균관에서 공부하는 학생’(1308 충선왕 개칭 이후)은 [04-2]·[05-3]·[10-2]·비교 함정뿐 아니라 [04-1] 고려 중후기 관학 진흥 및 [04-5]·[04-6]·[04-8] 공민왕 성균관 정비 카드에도 함께 포함함 (영조 탕평비 제외).",
+          title: "66-07 ③ ‘성균관에서 공부하는 학생’ → [04-5]·[04-6]·[04-8] 공민왕 성균관 정비 카드 포함",
+          topic: "04-5",
+          slotKey: "04-5|def|성균관정비와신진사대부육성",
+          qids: ["66-07"],
+          rels: { "66-07": ["c3"] },
+          pro: "66-07 ③ 선지 해설이 ‘1308년 충선왕’ 성균관 개칭을 가리키며, [04-5]·[04-6]·[04-8] 공민왕 성균관 정비 카드에서도 고려 후기 성균관 변천을 함께 복습할 수 있음.",
+          con: "당초 일반 성균관 학생 선지로 제외 후보였으나, 사용자 판단에 따라 고려 후기 성균관 정비 카드 포함 확정함.",
+        },
+      ];
+
+      const REVIEW_SETS = {
+        "01-1": { id: "01-1", era: "01 선사 · 고조선 · 여러 나라", short: "01-1 구석기·신석기 (11)", confirmed: true, label: "01-1 · 11문항", bLabel: "🟡 경계선 B1~B12", qids: QIDS_011, borderline: BORDERLINE_011 },
+        "01-2": { id: "01-2", era: "01 선사 · 고조선 · 여러 나라", short: "01-2 청동기·철기 (10)", confirmed: true, label: "01-2 · 10문항", bLabel: "🟡 경계선 C1~C8", qids: QIDS_012, borderline: BORDERLINE_012 },
+        "01-3": { id: "01-3", era: "01 선사 · 고조선 · 여러 나라", short: "01-3 고조선 (8)", confirmed: true, label: "01-3 · 8문항", bLabel: "🟡 경계선 D1~D7", qids: QIDS_013, borderline: BORDERLINE_013 },
+        "01-4": { id: "01-4", era: "01 선사 · 고조선 · 여러 나라", short: "01-4 여러 나라 (17)", confirmed: true, label: "01-4 · 17문항", bLabel: "🟡 경계선 E1~E8", qids: QIDS_014, borderline: BORDERLINE_014 },
+        "02-1": { id: "02-1", era: "02 삼국 시대 · 가야", short: "02-1 고구려 (15)", confirmed: true, label: "02-1 · 15문항", bLabel: "🟡 경계선 F1~F9", qids: QIDS_021, borderline: BORDERLINE_021 },
+        "02-2": { id: "02-2", era: "02 삼국 시대 · 가야", short: "02-2 백제 (16)", confirmed: true, label: "02-2 · 16문항", bLabel: "🟡 경계선 G1~G8", qids: QIDS_022, borderline: BORDERLINE_022 },
+        "02-3": { id: "02-3", era: "02 삼국 시대 · 가야", short: "02-3 신라 (17)", confirmed: true, label: "02-3 · 17문항", bLabel: "🟡 경계선 H1~H8", qids: QIDS_023, borderline: BORDERLINE_023 },
+        "02-4": { id: "02-4", era: "02 삼국 시대 · 가야", short: "02-4 가야 (7)", confirmed: true, label: "02-4 · 7문항", bLabel: "🟡 경계선 I1~I7", qids: QIDS_024, borderline: BORDERLINE_024 },
+        "02-5": { id: "02-5", era: "02 삼국 시대 · 가야", short: "02-5 통치·사회·경제 (8)", confirmed: true, label: "02-5 · 8문항", bLabel: "🟡 경계선 J1~J7", qids: QIDS_025, borderline: BORDERLINE_025 },
+        "02-6": { id: "02-6", era: "02 삼국 시대 · 가야", short: "02-6 문화유산 (17)", confirmed: true, label: "02-6 · 17문항", bLabel: "🟡 경계선 K1~K9", qids: QIDS_026, borderline: BORDERLINE_026 },
+        "03-1": { id: "03-1", era: "03 남북국 시대 · 후삼국", short: "03-1 통일 신라 통치 (7)", confirmed: true, label: "03-1 · 7문항", bLabel: "🟡 경계선 L1~L7", qids: QIDS_031, borderline: BORDERLINE_031 },
+        "03-2": { id: "03-2", era: "03 남북국 시대 · 후삼국", short: "03-2 통일 신라 문화 (16)", confirmed: true, label: "03-2 · 16문항", bLabel: "🟡 경계선 M1~M10", qids: QIDS_032, borderline: BORDERLINE_032 },
+        "03-3": { id: "03-3", era: "03 남북국 시대 · 후삼국", short: "03-3 발해 (21)", confirmed: true, label: "03-3 · 21문항", bLabel: "🟡 경계선 N1~N9", qids: QIDS_033, borderline: BORDERLINE_033 },
+        "03-4": { id: "03-4", era: "03 남북국 시대 · 후삼국", short: "03-4 신라 하대 (20)", confirmed: true, label: "03-4 · 20문항", bLabel: "🟡 경계선 O1~O9", qids: QIDS_034, borderline: BORDERLINE_034 },
+      };
+      const ACTIVE_WORK_TOPIC = "03-4";
+      const urlTopic = new URLSearchParams(location.search).get("topic");
+      let curTopic = REVIEW_SETS[urlTopic] ? urlTopic : "03-4";
+      let QIDS = REVIEW_SETS[curTopic].qids;
+      let BORDERLINE = REVIEW_SETS[curTopic].borderline;
+      let curQSet = new Set(QIDS);
+
+      const mapNorm = (s) => String(s || "").replace(/[\s·•ㆍ\-—(),.\[\]「」『』'"‘’“”?!~…:]+/g, "");
+      const splitParen = (text) => {
+        const m = String(text).match(/^(.+?)\s*\(([^()]+)\)\s*$/);
+        return m ? { main: m[1].trim(), sub: m[2].trim() } : { main: String(text), sub: "" };
+      };
+      const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+      // Build lookup dictionary of ALL slots from window.__KHPT_THEORY2__ + full sitemap data
+      const SLOT_META = new Map();
+      const SM_META = {
+        "01-1|sm|연천전곡리": { topic: "01-1", kind: "sm", title: "연천 전곡리", secTitle: "구석기 주요 유적 (뗀석기 · 이동 생활)", detail: "아슐리안형 주먹도끼 · 동아시아 학설 반박", siblings: ["연천 전곡리", "공주 석장리", "웅기 굴포리", "단양 수양개"] },
+        "01-1|sm|공주석장리": { topic: "01-1", kind: "sm", title: "공주 석장리", secTitle: "구석기 주요 유적 (뗀석기 · 이동 생활)", detail: "1964년 남한 최초 구석기 발굴", siblings: ["연천 전곡리", "공주 석장리", "웅기 굴포리", "단양 수양개"] },
+        "01-1|sm|웅기굴포리": { topic: "01-1", kind: "sm", title: "웅기 굴포리", secTitle: "구석기 주요 유적 (뗀석기 · 이동 생활)", detail: "1963년 한반도 최초 구석기 확인", siblings: ["연천 전곡리", "공주 석장리", "웅기 굴포리", "단양 수양개"] },
+        "01-1|sm|서울암사동": { topic: "01-1", kind: "sm", title: "서울 암사동", secTitle: "신석기 주요 유적 (빗살무늬 토기 · 정착 생활)", detail: "움집 터 · 빗살무늬 토기 · 갈돌과 갈판", siblings: ["서울 암사동", "양양 오산리", "부산 동삼동", "통영 상노대도", "여수 안도"] },
+        "01-1|sm|양양오산리": { topic: "01-1", kind: "sm", title: "양양 오산리", secTitle: "신석기 주요 유적 (빗살무늬 토기 · 정착 생활)", detail: "덧무늬 토기 · 이음낚시", siblings: ["서울 암사동", "양양 오산리", "부산 동삼동", "통영 상노대도", "여수 안도"] },
+        "01-1|sm|부산동삼동": { topic: "01-1", kind: "sm", title: "부산 동삼동", secTitle: "신석기 주요 유적 (빗살무늬 토기 · 정착 생활)", detail: "조개더미(패총)", siblings: ["서울 암사동", "양양 오산리", "부산 동삼동", "통영 상노대도", "여수 안도"] },
+        "01-1|sm|통영상노대도": { topic: "01-1", kind: "sm", title: "통영 상노대도", secTitle: "신석기 주요 유적 (빗살무늬 토기 · 정착 생활)", detail: "조개더미 · 바다를 터전으로 한 생활", siblings: ["서울 암사동", "양양 오산리", "부산 동삼동", "통영 상노대도", "여수 안도"] },
+        "01-1|sm|여수안도": { topic: "01-1", kind: "sm", title: "여수 안도", secTitle: "신석기 주요 유적 (빗살무늬 토기 · 정착 생활)", detail: "조개더미 · 인골 · 조개팔찌", siblings: ["서울 암사동", "양양 오산리", "부산 동삼동", "통영 상노대도", "여수 안도"] },
+        "01-2|sm|부여송국리": { topic: "01-2", kind: "sm", title: "부여 송국리", secTitle: "청동기 주요 유적 (민무늬 토기 · 벼농사 · 고인돌)", detail: "탄화미 · 송국리형 토기 · 환호", siblings: ["부여 송국리", "여주 흔암리", "울주 검단리", "고창 고인돌", "화순 고인돌", "강화 고인돌"] },
+        "01-2|sm|여주흔암리": { topic: "01-2", kind: "sm", title: "여주 흔암리", secTitle: "청동기 주요 유적 (민무늬 토기 · 벼농사 · 고인돌)", detail: "탄화미 (벼농사)", siblings: ["부여 송국리", "여주 흔암리", "울주 검단리", "고창 고인돌", "화순 고인돌", "강화 고인돌"] },
+        "01-2|sm|울주검단리": { topic: "01-2", kind: "sm", title: "울주 검단리", secTitle: "청동기 주요 유적 (민무늬 토기 · 벼농사 · 고인돌)", detail: "환호 · 목책 마을", siblings: ["부여 송국리", "여주 흔암리", "울주 검단리", "고창 고인돌", "화순 고인돌", "강화 고인돌"] },
+        "01-2|sm|고창고인돌": { topic: "01-2", kind: "sm", title: "고창 고인돌", secTitle: "청동기 주요 유적 (민무늬 토기 · 벼농사 · 고인돌)", detail: "유네스코 세계 유산", siblings: ["부여 송국리", "여주 흔암리", "울주 검단리", "고창 고인돌", "화순 고인돌", "강화 고인돌"] },
+        "01-2|sm|화순고인돌": { topic: "01-2", kind: "sm", title: "화순 고인돌", secTitle: "청동기 주요 유적 (민무늬 토기 · 벼농사 · 고인돌)", detail: "유네스코 세계 유산 · 채석장 흔적", siblings: ["부여 송국리", "여주 흔암리", "울주 검단리", "고창 고인돌", "화순 고인돌", "강화 고인돌"] },
+        "01-2|sm|강화고인돌": { topic: "01-2", kind: "sm", title: "강화 고인돌", secTitle: "청동기 주요 유적 (민무늬 토기 · 벼농사 · 고인돌)", detail: "유네스코 세계 유산", siblings: ["부여 송국리", "여주 흔암리", "울주 검단리", "고창 고인돌", "화순 고인돌", "강화 고인돌"] },
+        "01-2|sm|철기주요유적교류": { topic: "01-2", kind: "sm", title: "철기 주요 유적 · 교류", secTitle: "철기 주요 유적 · 교류 (철제 농기구 · 중국과 교류)", detail: "창원 다호리(붓) · 명도전 · 반량전 · 오수전 통합", siblings: ["창원 다호리", "명도전", "반량전", "오수전"] },
+      };
+
+      function buildFullHtml(kind, raw, secTitle) {
+        if (kind === "sm") {
+          const sibs = (raw.siblings || []).map((n) => `<span class="m-full-cmp-pill ${n === raw.title ? "is-self" : ""}">${esc(n)}</span>`).join("");
+          return `<div class="m-full">
+            <div class="m-full-sec-meta">${esc(raw.secTitle || "")}</div>
+            <div class="m-full-sm">
+              ${raw.img ? `<img class="m-full-sm-coin" src="${esc(raw.img)}" alt="${esc(raw.title)}">` : ""}
+              <div><p class="m-full-lead"><strong>${esc(raw.title)}</strong> — ${esc(raw.detail || "")}</p></div>
+            </div>
+            ${sibs ? `<div class="m-full-cmp">${sibs}</div>` : ""}
+          </div>`;
+        }
+        if (kind === "def") {
+          const d = raw.desc;
+          let inner = secTitle ? `<div class="m-full-sec-meta">${esc(secTitle)}</div>` : "";
+          if (typeof d === "string") {
+            inner += `<p class="m-full-lead">${esc(d)}</p>`;
+          } else if (d && typeof d === "object") {
+            if (d.lead) inner += `<p class="m-full-lead">${esc(d.lead)}</p>`;
+            if (d.body) inner += `<p class="m-full-body">${esc(d.body)}</p>`;
+            if (Array.isArray(d.points) && d.points.length) {
+              inner += `<ul class="m-full-pts">${d.points.map((p) => `<li>${p.sub ? `<strong>${esc(p.sub)}</strong>: ` : ""}${esc(p.text || "")}</li>`).join("")}</ul>`;
+            }
+            if (d.compare && Array.isArray(d.compare.items) && d.compare.items.length) {
+              inner += `<div class="m-full-cmp">${d.compare.label ? `<span style="font-size:11.5px;font-weight:700;color:var(--rv-muted);">${esc(d.compare.label)}</span>` : ""}${d.compare.items.map((it) => `<span class="m-full-cmp-pill ${it.self ? "is-self" : ""}">${it.era ? `${esc(it.era)} · ` : ""}${esc(it.name || "")}</span>`).join("")}</div>`;
+            }
+          }
+          return `<div class="m-full">${inner}</div>`;
+        }
+        if (kind === "clue") {
+          return `<div class="m-full">
+            <div class="m-full-sec-meta">05 시험지에 이 표현이 보이면 바로 정답!${raw.era ? ` · ${esc(raw.era)}` : ""}</div>
+            <p class="m-full-lead">${esc(raw.keyword || "")}</p>
+            <p class="m-full-body">${esc(raw.meaning || "")}</p>
+          </div>`;
+        }
+        if (kind === "trap") {
+          const detail = String(raw.detail || "");
+          const parts = detail.includes("↔") ? detail.split(/\s*↔\s*/) : detail.includes(" / ") ? detail.split(/\s+\/\s+/) : [detail];
+          return `<div class="m-full">
+            <div class="m-full-sec-meta">! 자주 나오는 오답 함정 & 비교</div>
+            <div class="m-full-trap-parts">${parts.map((pt) => `<div class="m-full-trap-part">${esc(pt.trim())}</div>`).join("")}</div>
+          </div>`;
+        }
+        return "";
+      }
+
+      const notes = (window.__KHPT_THEORY2__ && window.__KHPT_THEORY2__.notes) || {};
+      const TOPIC_NAMES = {};
+      Object.values(notes).forEach((note) => {
+        TOPIC_NAMES[note.id] = note.title;
+      });
+
+      // Extract 100% IDENTICAL real 이론정리2 rendered DOM cards for every referenced topic
+      const REAL_CARDS = new Map();
+      const cleanNodeTxt = (el) => {
+        if (!el) return "";
+        const cl = el.cloneNode(true);
+        cl.querySelectorAll(".t2-src-ic, .sr-only, .t2-freq").forEach((x) => x.remove());
+        return cl.textContent || "";
+      };
+
+      const topicsNeeded = new Set();
+      Object.keys(window.__KHPT_BADGE_MAP2__ || {}).forEach((k) => topicsNeeded.add(k.split("|")[0]));
+      [...BORDERLINE_011, ...BORDERLINE_012, ...BORDERLINE_013, ...BORDERLINE_014, ...BORDERLINE_021, ...BORDERLINE_022, ...BORDERLINE_023].forEach((b) => topicsNeeded.add(b.topic));
+
+      if (window.KHPT_Theory2 && typeof window.KHPT_Theory2.renderPage === "function") {
+        const tmp = document.createElement("div");
+        topicsNeeded.forEach((tid) => {
+          if (!notes[tid]) return;
+          tmp.innerHTML = window.KHPT_Theory2.renderPage({
+            theoryDb: window.__KHPT_THEORY2__,
+            unitsDb: window.__KHPT_UNITS__,
+            artifactsDb: window.__KHPT_ARTIFACTS__,
+            activeId: tid,
+            embed: true,
+          });
+          tmp.querySelectorAll(".t2-def").forEach((el) => {
+            const t = el.querySelector(".t2-def-term");
+            if (!t) return;
+            const key = `${tid}|def|${mapNorm(cleanNodeTxt(t))}`;
+            REAL_CARDS.set(key, `<div class="rv-t2-real"><dl class="t2-defs">${el.outerHTML}</dl></div>`);
+          });
+          tmp.querySelectorAll(".t2-clue").forEach((el) => {
+            const kws = [...el.querySelectorAll(".t2-clue-kw > span")].map(cleanNodeTxt).join("");
+            if (!kws) return;
+            const key = `${tid}|clue|${mapNorm(kws)}`;
+            REAL_CARDS.set(key, `<div class="rv-t2-real"><div class="t2-clues">${el.outerHTML}</div></div>`);
+          });
+          tmp.querySelectorAll(".t2-trap").forEach((el) => {
+            const s = el.querySelector(":scope > .t2-trap-title strong");
+            if (!s) return;
+            const key = `${tid}|trap|${mapNorm(cleanNodeTxt(s))}`;
+            REAL_CARDS.set(key, `<div class="rv-t2-real"><div class="t2-traps">${el.outerHTML}</div></div>`);
+          });
+        });
+      }
+
+      let smUid = 0;
+      function buildRealSmHtml(siteTitle) {
+        if (!window.KHPT_SiteMap2 || !window.KHPT_SiteMap2.ERAS) return "";
+        const targetNorm = mapNorm(siteTitle);
+        for (const era of window.KHPT_SiteMap2.ERAS) {
+          const isWholeEra = mapNorm(era.title) === targetNorm;
+          const siteIdx = (era.sites || []).findIndex((s) => mapNorm(s.name) === targetNorm);
+          const flowIdx = (era.flows || []).findIndex((f) => mapNorm(f.name) === targetNorm);
+          if (!isWholeEra && siteIdx < 0 && flowIdx < 0) continue;
+          const uid = ++smUid;
+          const html = window.KHPT_SiteMap2.blockHtml(era)
+            .replaceAll(`t2-sm-clip-${era.key}`, `t2-sm-clip-${era.key}-rv${uid}`)
+            .replaceAll(`t2-sm-arrow-${era.key}`, `t2-sm-arrow-${era.key}-rv${uid}`);
+          const wrap = document.createElement("div");
+          wrap.innerHTML = html;
+          const box = wrap.firstElementChild;
+          if (box && !isWholeEra) {
+            box.classList.add("has-hot");
+            if (siteIdx >= 0) {
+              box.querySelectorAll(`[data-i="${siteIdx}"]`).forEach((el) => el.classList.add("is-hot"));
+            } else {
+              box.querySelectorAll(".t2-sm-row").forEach((row) => {
+                const b = row.querySelector("b");
+                if (b && mapNorm(b.textContent) === targetNorm) row.classList.add("is-hot");
+              });
+            }
+          }
+          return `<div class="rv-t2-real">${wrap.innerHTML}</div>`;
+        }
+        return "";
+      }
+
+      Object.entries(SM_META).forEach(([k, v]) => {
+        const real = buildRealSmHtml(v.title);
+        SLOT_META.set(k, { ...v, fullHtml: real || buildFullHtml("sm", v), isReal: !!real });
+      });
+
+      Object.values(notes).forEach((note) => {
+        (note.sections || []).forEach((s) => {
+          const secLabel = `${s.num ? s.num + " · " : ""}${s.title || ""}`;
+          (s.bullets || []).forEach((b) => {
+            const key = `${note.id}|def|${mapNorm(splitParen(b.term).main)}`;
+            const real = REAL_CARDS.get(key);
+            SLOT_META.set(key, { topic: note.id, kind: "def", title: b.term, fullHtml: real || buildFullHtml("def", b, secLabel), isReal: !!real });
+          });
+        });
+        (note.clues || []).forEach((c) => {
+          const key = `${note.id}|clue|${mapNorm(c.keyword)}`;
+          const real = REAL_CARDS.get(key);
+          SLOT_META.set(key, { topic: note.id, kind: "clue", title: c.keyword, fullHtml: real || buildFullHtml("clue", c), isReal: !!real });
+        });
+        (note.traps || []).forEach((tr) => {
+          const key = `${note.id}|trap|${mapNorm(tr.title)}`;
+          const real = REAL_CARDS.get(key);
+          SLOT_META.set(key, { topic: note.id, kind: "trap", title: tr.title, fullHtml: real || buildFullHtml("trap", tr), isReal: !!real });
+        });
+      });
+
+      const focusHref = (topic, slotKey) => `index.html#theory2/${encodeURIComponent(topic)}?focus=${encodeURIComponent(slotKey)}`;
+      const examHref = (qid) => {
+        const [ex, num] = qid.split("-");
+        return `index.html#exam/${ex}/${Number(num)}`;
+      };
+
+      // ================= INSTANT QUESTION PREVIEW MODAL (1 / 2 / 3-up) =================
+      const qModal = document.getElementById("rv-qmodal");
+      const qmTitle = document.getElementById("rv-qm-title");
+      const qmSub = document.getElementById("rv-qm-sub");
+      const qmStrip = document.getElementById("rv-qm-strip");
+      const qmGrid = document.getElementById("rv-qm-grid");
+      const qmPrev = document.getElementById("rv-qm-prev");
+      const qmNext = document.getElementById("rv-qm-next");
+      const COLS_KEY = "khpt_rv_qm_cols";
+      let qmColsPref = 3;
+      try { qmColsPref = Math.min(3, Math.max(1, Number(localStorage.getItem(COLS_KEY)) || 3)); } catch (_) {}
+      let qmState = { items: [], idx: 0, cardTitle: "", topic: "", seq: 0 };
+
+      const qmMaxCols = () => (window.innerWidth >= 1280 ? 3 : window.innerWidth >= 880 ? 2 : 1);
+      const qmColsNow = () => Math.max(1, Math.min(qmColsPref, qmMaxCols(), qmState.items.length || 1));
+
+      async function showModalIndex(idx) {
+        if (!qmState.items.length) return;
+        const n = qmState.items.length;
+        const cols = qmColsNow();
+        const clamped = Math.max(0, Math.min(n - 1, idx));
+        const page = Math.floor(clamped / cols);
+        const pageCount = Math.ceil(n / cols);
+        const start = page * cols;
+        const end = Math.min(n, start + cols);
+        const shown = end - start;
+        qmState.idx = start;
+        const mySeq = ++qmState.seq;
+
+        qModal.dataset.cols = String(shown);
+        qmGrid.style.setProperty("--qm-cols", String(shown));
+        qModal.querySelectorAll("[data-qm-cols]").forEach((b) => {
+          b.classList.toggle("is-active", Number(b.dataset.qmCols) === qmColsPref);
+        });
+
+        qmTitle.textContent = `[${qmState.topic}] ${qmState.cardTitle}`;
+        const rangeTxt = shown > 1 ? `${start + 1}~${end} / ${n}문제` : `${start + 1} / ${n}문제`;
+        const pageTxt = pageCount > 1 ? ` (${page + 1}/${pageCount}쪽)` : "";
+        qmSub.textContent = `${rangeTxt}${pageTxt} · ← → 이동 · 화면 클릭 시 닫기`;
+        qmPrev.disabled = start <= 0;
+        qmNext.disabled = end >= n;
+
+        qmStrip.querySelectorAll(".m-qpill").forEach((b, i) => {
+          b.classList.toggle("is-active", i >= start && i < end);
+        });
+
+        qmGrid.innerHTML = "";
+        for (let i = start; i < end; i++) {
+          const it = qmState.items[i];
+          const [ex, num] = it.qid.split("-");
+          const pane = document.createElement("div");
+          pane.className = "rv-qm-pane";
+          pane.innerHTML = `
+            <div class="rv-qm-pane-head">
+              <span>제${ex}회 ${Number(num)}번</span>
+              <span class="${it.role === "c" ? "pill-c" : "pill-r"}">${it.role === "c" ? "직접 출제" : "선지 등장"}</span>
+              <a class="m-open-link" style="margin-left:auto;" href="${examHref(it.qid)}" target="_blank">기출 풀기 ↗</a>
+            </div>
+            <div class="rv-qm-pane-body"><div class="ann-host"></div></div>`;
+          qmGrid.appendChild(pane);
+          const ann = await getAnn(it.qid);
+          if (mySeq !== qmState.seq) return;
+          renderAnnInto(pane.querySelector(".ann-host"), it.qid, ann, it.rel, qmState.cardTitle);
+        }
+      }
+
+      function openItemsModal(items, startIdx, cardTitle, topic) {
+        if (!items || !items.length) return;
+        const idx = Math.max(0, Math.min(items.length - 1, startIdx || 0));
+        qmState = { items, idx, cardTitle: cardTitle || "", topic: topic || "", seq: 0 };
+        qmStrip.innerHTML = items.map((it, i) => {
+          const [ex, num] = it.qid.split("-");
+          const roleTxt = it.role === "c" ? "직접" : it.role === "r" ? "선지" : "";
+          return `<button type="button" class="m-qpill ${it.role === "c" ? "is-c" : "is-r"}" data-mi="${i}">${ex}회 ${Number(num)}번${roleTxt ? ` (${roleTxt})` : ""}</button>`;
+        }).join("");
+        qmStrip.querySelectorAll("[data-mi]").forEach((b) => {
+          b.addEventListener("click", () => showModalIndex(Number(b.dataset.mi)));
+        });
+        if (!qModal.open) qModal.showModal();
+        showModalIndex(idx);
+      }
+
+      function openSlotModal(slotKey, initialQid) {
+        const entry = BM[slotKey];
+        if (!entry) return;
+        const meta = SLOT_META.get(slotKey) || { topic: slotKey.split("|")[0], title: slotKey };
+        const items = [
+          ...(entry.c || []).filter((q) => curQSet.has(q)).map((q) => ({ qid: q, role: "c", rel: (entry.m && entry.m[q]) || null })),
+          ...(entry.r || []).filter((q) => curQSet.has(q)).map((q) => ({ qid: q, role: "r", rel: (entry.m && entry.m[q]) || null })),
+        ];
+        if (!items.length) return;
+        const startIdx = initialQid ? Math.max(0, items.findIndex((x) => x.qid === initialQid)) : 0;
+        openItemsModal(items, startIdx, meta.title, meta.topic);
+      }
+
+      const stepModalPage = (dir) => {
+        const cols = qmColsNow();
+        const nextStart = qmState.idx + dir * cols;
+        if (nextStart < 0 || nextStart >= qmState.items.length) return;
+        showModalIndex(nextStart);
+      };
+      qmPrev.addEventListener("click", () => stepModalPage(-1));
+      qmNext.addEventListener("click", () => stepModalPage(1));
+      qModal.querySelectorAll("[data-qm-cols]").forEach((b) => {
+        b.addEventListener("click", () => {
+          qmColsPref = Number(b.dataset.qmCols);
+          try { localStorage.setItem(COLS_KEY, String(qmColsPref)); } catch (_) {}
+          showModalIndex(qmState.idx);
+        });
+      });
+      document.getElementById("rv-qm-close").addEventListener("click", () => qModal.close());
+      qModal.addEventListener("click", (e) => {
+        if (e.target === qModal) { qModal.close(); return; }
+        if (e.target.closest(".rv-qm-body") && !e.target.closest("a, button")) {
+          if (window.getSelection && window.getSelection().toString()) return;
+          qModal.close();
+        }
+      });
+      qModal.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") { e.preventDefault(); stepModalPage(-1); }
+        else if (e.key === "ArrowRight") { e.preventDefault(); stepModalPage(1); }
+      });
+
+      function linkedChipsHtml(slotKey, currentQid) {
+        const entry = BM[slotKey];
+        if (!entry) return "";
+        const cList = (entry.c || []).filter((q) => curQSet.has(q));
+        const rList = (entry.r || []).filter((q) => curQSet.has(q));
+        const total = cList.length + rList.length;
+        const allTotal = (entry.c || []).length + (entry.r || []).length;
+        if (!total) return "";
+        const chip = (q, role) => {
+          const [ex, num] = q.split("-");
+          const isCur = q === currentQid;
+          return `<button type="button" class="m-qpill ${role === "c" ? "is-c" : "is-r"} ${isCur ? "is-cur" : ""}" data-open-slot="${esc(slotKey)}" data-open-q="${esc(q)}" title="제${ex}회 ${Number(num)}번 바로 보기 (${role === "c" ? "직접 출제" : "선지 등장"})">${ex}회 ${Number(num)}번${isCur ? " · 현재" : ""}</button>`;
+        };
+        const cumTxt = allTotal > total ? ` / 전체 누적 ${allTotal}건` : "";
+        return `<div class="m-qlinks">
+          <span class="m-qlinks-label">이번 단원 연결 ${total}건${cumTxt} (클릭해서 3개씩 보기):</span>
+          ${cList.map((q) => chip(q, "c")).join("")}
+          ${rList.map((q) => chip(q, "r")).join("")}
+        </div>`;
+      }
+
+      const KIND_LABEL = { sm: "지도", def: "개념 카드", clue: "사료 단서", trap: "오답 함정" };
+      const BM = window.__KHPT_BADGE_MAP2__ || {};
+
+      // Feedback state (persisted)
+      const FB_KEY = "khpt_t2v2_review_fb_v1";
+      let fb = { slots: {}, borderline: {} };
+      try {
+        const parsed = JSON.parse(localStorage.getItem(FB_KEY) || "{}");
+        if (parsed && typeof parsed === "object") {
+          fb.slots = parsed.slots || {};
+          fb.borderline = parsed.borderline || {};
+        }
+      } catch (_) {}
+
+      const saveFb = () => {
+        try { localStorage.setItem(FB_KEY, JSON.stringify(fb)); } catch (_) {}
+        updateFbUI();
+      };
+
+      function buildFeedbackText() {
+        const lines = [];
+        Object.entries(fb.borderline).forEach(([bid, decision]) => {
+          const b = BORDERLINE.find((x) => x.id === bid);
+          if (!b) return;
+          const want = decision === "in" ? "넣기(적용)" : "빼기(제외)";
+          lines.push(`[${bid}] ${want} — ${b.title}`);
+        });
+        Object.entries(fb.slots).forEach(([sk, action]) => {
+          const [qid, ...rest] = sk.split("::");
+          const key = rest.join("::");
+          const meta = SLOT_META.get(key) || { topic: key.split("|")[0], kind: key.split("|")[1], title: key };
+          lines.push(`[${qid}] ${action === "remove" ? "빼기" : "넣기"} → [${meta.topic} ${KIND_LABEL[meta.kind] || meta.kind}] ${meta.title}`);
+        });
+        return lines.join("\n");
+      }
+
+      function updateFbUI() {}
+
+      function toast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("is-show");
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => el.classList.remove("is-show"), 1800);
+      }
+
+      function relSummary(rel) {
+        if (!rel || !rel.length) return "";
+        const C = ["", "①", "②", "③", "④", "⑤"];
+        return rel.map((r) => (r.startsWith("c") ? `${C[Number(r.slice(1))]} 선지` : r.startsWith("s:") ? `지문 '${r.slice(2)}'` : r)).join(" · ");
+      }
+
+      // Cache annotations
+      const annCache = new Map();
+      async function getAnn(qid) {
+        if (annCache.has(qid)) return annCache.get(qid);
+        const ann = await window.KHPT_Ann2.load(qid);
+        annCache.set(qid, ann);
+        return ann;
+      }
+
+      const ANN_ON_KEY = "khpt_rv_ann_on";
+      let annEnabled = true;
+      try {
+        const savedAnn = localStorage.getItem(ANN_ON_KEY);
+        if (savedAnn === "0") annEnabled = false;
+      } catch (_) {}
+
+      function syncAnnButtons() {
+        const topBtn = document.getElementById("btn-toggle-ann");
+        const modBtn = document.getElementById("rv-qm-ann");
+        if (topBtn) {
+          topBtn.textContent = annEnabled ? "해설 보기 ON" : "해설 꺼짐 OFF";
+          topBtn.classList.toggle("is-off", !annEnabled);
+          topBtn.setAttribute("aria-pressed", String(annEnabled));
+        }
+        if (modBtn) {
+          modBtn.textContent = annEnabled ? "해설 ON" : "해설 OFF";
+          modBtn.classList.toggle("is-off", !annEnabled);
+          modBtn.setAttribute("aria-pressed", String(annEnabled));
+        }
+      }
+
+      function toggleAnnMode() {
+        annEnabled = !annEnabled;
+        try { localStorage.setItem(ANN_ON_KEY, annEnabled ? "1" : "0"); } catch (_) {}
+        syncAnnButtons();
+        document.querySelectorAll(".ann-host").forEach((host) => {
+          const st = host._rvAnnArgs;
+          if (st) renderAnnInto(host, st.qid, st.ann, st.rel, st.title);
+        });
+      }
+
+      document.getElementById("btn-toggle-ann").addEventListener("click", toggleAnnMode);
+      document.getElementById("rv-qm-ann").addEventListener("click", toggleAnnMode);
+      syncAnnButtons();
+
+      function renderAnnInto(host, qid, ann, rel, title) {
+        host._rvAnnArgs = { qid, ann, rel, title };
+        if (host._annRO) { try { host._annRO.disconnect(); } catch (_) {} host._annRO = null; }
+        host.innerHTML = "";
+        const [e, n] = qid.split("-");
+        if (!annEnabled || !ann) {
+          host.innerHTML = `<div class="rv-plain-img"><img src="data/assets/${e}/q${n}.webp" alt="제${e}회 ${Number(n)}번"></div>`;
+          return;
+        }
+        window.KHPT_Ann2.render(host, {
+          ann,
+          src: `data/assets/${e}/q${n}.webp`,
+          alt: `제${e}회 ${Number(n)}번`,
+          rel: rel || null,
+          wholeChoice: false,
+          title: title || `제${e}회 ${Number(n)}번`,
+          mode: "all",
+          inline: true,
+        });
+      }
+
+      let curMode = "questions";
+      let renderSeq = 0;
+      const eraCls = (era) => (curTopic === "02-1" ? "is-goguryeo" : curTopic === "02-2" ? "is-baekje" : curTopic === "02-3" ? "is-silla" : era === "구석기" ? "is-paleo" : era === "청동기" ? "is-bronze" : era === "고조선" ? "is-gojoseon" : era === "신석기" ? "is-neo" : "is-states");
+
+      // ================= MODE 1: 문항별 보기 =================
+      async function renderQuestionsMode() {
+        const mySeq = ++renderSeq;
+        const jump = document.getElementById("jump-bar");
+        jump.innerHTML = `<span class="rv-jump-label">바로 이동</span>` + QIDS.map((qid) => {
+          const m = Q_META[qid];
+          const [e, n] = qid.split("-");
+          return `<a href="#q-${qid}" class="${eraCls(m.era)}">제${e}회 ${Number(n)}번 (${m.era})</a>`;
+        }).join("");
+
+        const main = document.getElementById("main");
+        main.innerHTML = "";
+
+        for (const qid of QIDS) {
+          if (mySeq !== renderSeq) return;
+          const [e, n] = qid.split("-");
+          const qm = Q_META[qid];
+
+          // Find all badge-map2 entries containing this qid
+          const coreSlots = [], refSlots = [], trapSlots = [];
+          Object.entries(BM).forEach(([key, entry]) => {
+            const kind = key.split("|")[1];
+            const inC = (entry.c || []).includes(qid);
+            const inR = (entry.r || []).includes(qid);
+            if (!inC && !inR) return;
+            const item = { key, rel: (entry.m && entry.m[qid]) || null, role: inC ? "c" : "r" };
+            if (kind === "trap") trapSlots.push(item);
+            else if (inC) coreSlots.push(item);
+            else refSlots.push(item);
+          });
+          const bHits = BORDERLINE.filter((b) => b.qids.includes(qid));
+
+          const section = document.createElement("section");
+          section.className = "q-card";
+          section.id = `q-${qid}`;
+          section.innerHTML = `
+            <div class="q-head">
+              <span class="q-id">제${e}회 ${Number(n)}번</span>
+              <span class="q-era-pill ${eraCls(qm.era)}">${qm.era}</span>
+              <span class="q-ans">정답 ${esc(qm.ans)}</span>
+              <span style="font-size:13px;color:var(--rv-muted);">${esc(qm.clue)}</span>
+              <div class="q-stats">
+                <span>직접 <b>${coreSlots.length}</b></span>
+                <span>선지 <b>${refSlots.length}</b></span>
+                <span>함정 <b>${trapSlots.length}</b></span>
+                <a class="rv-btn" style="height:26px;padding:0 10px;font-size:11.5px;" href="${examHref(qid)}" target="_blank">기출 풀기 ↗</a>
+              </div>
+            </div>
+            <div class="q-body">
+              <div class="q-photo-col">
+                <div class="q-photo-bar">
+                  <span class="q-spot-label">전체 단서 표시 중 — 오른쪽 카드를 누르면 해당 근거가 파랗게 강조됩니다</span>
+                  <button type="button" class="q-spot-reset">전체 보기</button>
+                </div>
+                <div class="q-photo-stage"><div class="ann-host" style="cursor:zoom-in;" title="클릭하면 전체화면으로 크게 보기"></div></div>
+              </div>
+              <div class="q-map-col"></div>
+            </div>`;
+          main.appendChild(section);
+
+          const ann = await getAnn(qid);
+          const host = section.querySelector(".ann-host");
+          const spotLabel = section.querySelector(".q-spot-label");
+          let curSpotRel = null;
+          let curSpotTitle = `제${e}회 ${Number(n)}번`;
+          renderAnnInto(host, qid, ann, null, curSpotTitle);
+          host.addEventListener("click", () => {
+            openItemsModal([{ qid, role: "c", rel: curSpotRel }], 0, curSpotTitle, curTopic);
+          });
+
+          const mapCol = section.querySelector(".q-map-col");
+          const renderGroup = (title, cls, list) => {
+            if (!list.length) return;
+            const grp = document.createElement("div");
+            grp.innerHTML = `<div class="m-group-head ${cls}"><span class="dot"></span><span>${title} (${list.length})</span></div><div class="m-list"></div>`;
+            const listEl = grp.querySelector(".m-list");
+            list.forEach((it) => {
+              const meta = SLOT_META.get(it.key) || { topic: it.key.split("|")[0], kind: it.key.split("|")[1], title: it.key, excerpt: "" };
+              const div = document.createElement("div");
+              div.className = "m-item";
+              div.innerHTML = `
+                <div class="m-item-top">
+                  <span class="tag-topic ${meta.topic !== curTopic ? "is-other" : ""}">${esc(meta.topic)} ${esc(TOPIC_NAMES[meta.topic] || "")}</span>
+                  <span class="tag-kind">${KIND_LABEL[meta.kind] || meta.kind}</span>
+                  ${it.rel ? `<span class="tag-rel">근거: ${esc(relSummary(it.rel))}</span>` : ""}
+                </div>
+                ${meta.isReal ? "" : `<div class="m-title">${esc(meta.title)}</div>`}
+                ${meta.fullHtml || ""}
+                ${linkedChipsHtml(it.key, qid)}
+                <div class="m-foot">
+                  <a class="m-open-link" href="${focusHref(meta.topic, it.key)}" target="_blank">이론정리2(${esc(meta.topic)}) 해당 위치로 바로 열기 ↗</a>
+                </div>`;
+              div.addEventListener("click", (ev) => {
+                const qBtn = ev.target.closest("[data-open-slot]");
+                if (qBtn) {
+                  ev.stopPropagation();
+                  openSlotModal(qBtn.dataset.openSlot, qBtn.dataset.openQ);
+                  return;
+                }
+                if (ev.target.closest("a")) return;
+                mapCol.querySelectorAll(".m-item.is-selected").forEach((x) => x.classList.remove("is-selected"));
+                div.classList.add("is-selected");
+                spotLabel.innerHTML = `강조 중: <strong>[${esc(meta.topic)}] ${esc(meta.title)}</strong>`;
+                curSpotRel = it.rel;
+                curSpotTitle = `[${meta.topic}] ${meta.title}`;
+                renderAnnInto(host, qid, ann, it.rel, meta.title);
+              });
+              listEl.appendChild(div);
+            });
+            mapCol.appendChild(grp);
+          };
+
+          renderGroup("직접 출제 연결 (지문 · 정답)", "is-core", coreSlots);
+          renderGroup("선지 등장 연결 (타 시대 포함 오답 선지)", "is-ref", refSlots);
+          renderGroup("오답 함정 연결", "is-trap", trapSlots);
+
+          if (bHits.length) {
+            const grp = document.createElement("div");
+            grp.innerHTML = `<div class="m-group-head is-border"><span class="dot"></span><span>관련 경계선 항목 (${bHits.length})</span></div><div class="m-list"></div>`;
+            const listEl = grp.querySelector(".m-list");
+            bHits.forEach((b) => {
+              const effIn = (fb.borderline[b.id] || (b.applied ? "in" : "out")) === "in";
+              const div = document.createElement("div");
+              div.className = "m-item " + (effIn ? "is-bmini-in" : "is-bmini-out");
+              div.innerHTML = `
+                <div class="m-item-top">
+                  <span class="tag-topic" style="background:${effIn ? "#147054" : "#c5342d"};">${b.id}</span>
+                  <span class="tag-kind" style="background:${effIn ? "#147054" : "#c5342d"};color:#fff;">${effIn ? "✅ 적용됨" : "❌ 제외됨"}</span>
+                </div>
+                <div class="m-title">${esc(b.title)}</div>`;
+              div.addEventListener("click", () => {
+                mapCol.querySelectorAll(".m-item.is-selected").forEach((x) => x.classList.remove("is-selected"));
+                div.classList.add("is-selected");
+                spotLabel.innerHTML = `경계선 <strong>${b.id}</strong> 근거 확인 중`;
+                curSpotRel = b.rels[qid] || null;
+                curSpotTitle = `${b.id} · ${b.title}`;
+                renderAnnInto(host, qid, ann, curSpotRel, b.title);
+              });
+              listEl.appendChild(div);
+            });
+            mapCol.appendChild(grp);
+          }
+
+          section.querySelector(".q-spot-reset").addEventListener("click", () => {
+            mapCol.querySelectorAll(".m-item.is-selected").forEach((x) => x.classList.remove("is-selected"));
+            spotLabel.textContent = "전체 단서 표시 중 — 오른쪽 카드를 누르면 해당 근거가 파랗게 강조됩니다";
+            curSpotRel = null;
+            curSpotTitle = `제${e}회 ${Number(n)}번`;
+            renderAnnInto(host, qid, ann, null, curSpotTitle);
+          });
+        }
+      }
+
+      // ================= MODE 2: 이론 카드별 보기 =================
+      async function renderSlotsMode() {
+        const mySeq = ++renderSeq;
+        const byTopic = new Map();
+        Object.entries(BM).forEach(([key, entry]) => {
+          const curC = (entry.c || []).filter((q) => curQSet.has(q));
+          const curR = (entry.r || []).filter((q) => curQSet.has(q));
+          if (!curC.length && !curR.length) return;
+          const topic = key.split("|")[0];
+          if (!byTopic.has(topic)) byTopic.set(topic, []);
+          byTopic.get(topic).push([key, entry, curC, curR]);
+        });
+        const sortedTopics = [...byTopic.keys()].sort((a, b) => (a === curTopic ? -1 : b === curTopic ? 1 : a.localeCompare(b)));
+
+        const jump = document.getElementById("jump-bar");
+        jump.innerHTML = `<span class="rv-jump-label">주제 바로 이동</span>` + sortedTopics.map((t) =>
+          `<a href="#topic-${t}">${t} ${esc(TOPIC_NAMES[t] || "")} (${byTopic.get(t).length}개 배지)</a>`
+        ).join("");
+
+        const main = document.getElementById("main");
+        main.innerHTML = "";
+
+        for (const topic of sortedTopics) {
+          if (mySeq !== renderSeq) return;
+          const entries = byTopic.get(topic);
+          const h = document.createElement("h2");
+          h.className = "t-sec-title";
+          h.id = `topic-${topic}`;
+          h.innerHTML = `<span>${esc(topic)} ${esc(TOPIC_NAMES[topic] || "")}</span><a class="rv-btn" style="height:28px;font-size:12px;" href="index.html#theory2/${esc(topic)}" target="_blank">이론정리2에서 보기 ↗</a>`;
+          main.appendChild(h);
+
+          for (const [key, entry, curC, curR] of entries) {
+            if (mySeq !== renderSeq) return;
+            const meta = SLOT_META.get(key) || { topic, kind: key.split("|")[1], title: key, excerpt: "" };
+            const allQs = [
+              ...curC.map((q) => ({ qid: q, role: "c" })),
+              ...curR.map((q) => ({ qid: q, role: "r" })),
+            ];
+            const cumTotal = (entry.c || []).length + (entry.r || []).length;
+            const cumNote = cumTotal > allQs.length ? ` · 전체 누적 ${cumTotal}회` : "";
+            const card = document.createElement("section");
+            card.className = "t-slot-card";
+            card.innerHTML = `
+              <div class="t-slot-head">
+                <div class="t-slot-toprow">
+                  <div><span class="tag-topic ${topic !== curTopic ? "is-other" : ""}">${esc(topic)}</span> <span class="tag-kind">${KIND_LABEL[meta.kind] || meta.kind}</span> <a class="m-open-link" style="margin-left:6px;" href="${focusHref(topic, key)}" target="_blank">해당 위치로 바로 열기 ↗</a></div>
+                  <button type="button" class="t-slot-count-btn" data-slot-open="${esc(key)}" title="연결된 문제 3개씩 크게 보기">이번 단원 ${allQs.length}회 (직접 ${curC.length} · 선지 ${curR.length})${cumNote} · 3개씩 크게 보기</button>
+                </div>
+                <div class="t-slot-info">
+                  ${meta.isReal ? "" : `<div class="t-slot-title">${esc(meta.title)}</div>`}
+                  ${meta.fullHtml || ""}
+                </div>
+              </div>
+              <div class="t-slot-gallery"></div>`;
+            main.appendChild(card);
+
+            card.querySelector("[data-slot-open]").addEventListener("click", () => openSlotModal(key, allQs[0] && allQs[0].qid));
+
+            const gal = card.querySelector(".t-slot-gallery");
+            for (const { qid, role } of allQs) {
+              if (mySeq !== renderSeq) return;
+              const [e, n] = qid.split("-");
+              const tile = document.createElement("div");
+              tile.className = "t-q-tile";
+              tile.innerHTML = `
+                <div class="t-q-tile-head">
+                  <button type="button" class="m-qpill ${role === "c" ? "is-c" : "is-r"}" data-tile-open="${esc(key)}" data-tile-q="${esc(qid)}" title="여기서부터 3개씩 크게 보기">제${e}회 ${Number(n)}번 크게 보기</button>
+                  <span class="${role === "c" ? "pill-c" : "pill-r"}">${role === "c" ? "직접 출제" : "선지 등장"}</span>
+                  <span style="font-size:11.5px;color:var(--rv-muted);">${esc(relSummary(entry.m && entry.m[qid]))}</span>
+                  <a class="m-open-link" style="margin-left:auto;" href="${examHref(qid)}" target="_blank">풀기 ↗</a>
+                </div>
+                <div class="t-q-tile-body" style="cursor:pointer;" title="클릭하면 3개씩 크게 보기"><div class="ann-host"></div></div>`;
+              gal.appendChild(tile);
+              const ann = await getAnn(qid);
+              if (mySeq !== renderSeq) return;
+              renderAnnInto(tile.querySelector(".ann-host"), qid, ann, entry.m && entry.m[qid], meta.title);
+              const openFromHere = () => openSlotModal(key, qid);
+              tile.querySelector("[data-tile-open]").addEventListener("click", openFromHere);
+              tile.querySelector(".t-q-tile-body").addEventListener("click", openFromHere);
+            }
+          }
+        }
+      }
+
+      // ================= MODE 3: 경계선 B1~B12 집중 보기 =================
+      let activeBCard = null;
+      function setActiveBCard(card) {
+        if (activeBCard && activeBCard !== card) activeBCard.classList.remove("is-kb-active");
+        activeBCard = card || null;
+        if (activeBCard) activeBCard.classList.add("is-kb-active");
+      }
+
+      function pickVisibleBCard() {
+        if (activeBCard && activeBCard.isConnected) {
+          const r = activeBCard.getBoundingClientRect();
+          if (r.bottom > 80 && r.top < window.innerHeight - 60) return activeBCard;
+        }
+        const cards = [...document.querySelectorAll(".b-card")];
+        if (!cards.length) return null;
+        const mid = window.innerHeight * 0.45;
+        let best = null, bestDist = Infinity;
+        for (const c of cards) {
+          const r = c.getBoundingClientRect();
+          if (r.bottom < 0 || r.top > window.innerHeight) continue;
+          const dist = Math.abs((r.top + r.bottom) / 2 - mid);
+          if (dist < bestDist) { bestDist = dist; best = c; }
+        }
+        if (best) setActiveBCard(best);
+        return best;
+      }
+
+      function renderBorderlineJump() {
+        const jump = document.getElementById("jump-bar");
+        let inCnt = 0, outCnt = 0;
+        const chips = BORDERLINE.map((b) => {
+          const effIn = (fb.borderline[b.id] || (b.applied ? "in" : "out")) === "in";
+          if (effIn) inCnt++; else outCnt++;
+          return `<a href="#b-${b.id}" data-jump-b="b-${b.id}" class="${effIn ? "is-b-in" : "is-b-out"}">${b.id} ${effIn ? "✅ 적용" : "❌ 제외"}</a>`;
+        }).join("");
+        jump.innerHTML = `<span class="rv-b-summary"><span class="s-in">✅ 적용 ${inCnt}</span><span class="s-out">❌ 제외 ${outCnt}</span></span>${chips}`;
+        jump.querySelectorAll("[data-jump-b]").forEach((a) => {
+          a.addEventListener("click", () => {
+            const target = document.getElementById(a.dataset.jumpB);
+            if (target) setActiveBCard(target);
+          });
+        });
+      }
+
+      async function renderBorderlineMode() {
+        const mySeq = ++renderSeq;
+        activeBCard = null;
+        renderBorderlineJump();
+
+        const main = document.getElementById("main");
+        main.innerHTML = "";
+
+        for (const b of BORDERLINE) {
+          if (mySeq !== renderSeq) return;
+          const meta = SLOT_META.get(b.slotKey) || { topic: b.topic, kind: b.slotKey.split("|")[1], title: b.slotKey, excerpt: "" };
+          const dec = fb.borderline[b.id];
+          const effIn = (dec || (b.applied ? "in" : "out")) === "in";
+          const statusLabel = (d) => {
+            if (d === "in") return "✅ 적용 확정 (사용자 선택)";
+            if (d === "out") return "❌ 제외 확정 (사용자 선택)";
+            if (b.confirmed) return b.applied ? "✅ 적용 확정 (반영 완료)" : "❌ 제외 확정 (반영 완료)";
+            return b.applied ? "✅ 현재 적용됨 (AI 추천)" : "❌ 현재 제외됨 (AI 추천)";
+          };
+          const card = document.createElement("section");
+          card.className = "b-card " + (effIn ? "is-state-in" : "is-state-out");
+          card.id = `b-${b.id}`;
+          card.innerHTML = `
+            <div class="b-head">
+              <span class="b-code">${b.id}</span>
+              <strong style="font-size:14.5px;">${esc(b.title)}</strong>
+              <span class="b-status ${effIn ? "is-in" : "is-out"}" style="margin-left:auto;">${statusLabel(dec)}</span>
+            </div>
+            <div class="b-body">
+              <div class="b-photo">
+                <div class="b-qchips" style="margin-bottom:10px;align-items:center;">
+                  ${b.qids.map((q, idx) => `<button type="button" class="b-qchip ${idx === 0 ? "is-active" : ""}" data-q="${q}" data-idx="${idx}">제${q.split("-")[0]}회 ${Number(q.split("-")[1])}번</button>`).join("")}
+                  ${b.qids.length > 1 ? `<span class="b-kb-hint">← → 키 이동 (1/${b.qids.length})</span>` : ""}
+                </div>
+                <div class="ann-host" style="cursor:zoom-in;" title="클릭하면 전체화면으로 크게 보기"></div>
+              </div>
+              <div class="b-desc">
+                ${b.rule ? `<div class="b-rule ${effIn ? "is-in" : "is-out"}"><b>📌 확정된 판단 기준</b>${esc(b.rule)}</div>` : ""}
+                <div class="b-box">
+                  <h4>이론정리2 후보 카드 전문 — [${esc(meta.topic)} · ${KIND_LABEL[meta.kind] || meta.kind}] ${esc(meta.title)}</h4>
+                  ${meta.fullHtml || "<p>(이론정리2 본문 참조)</p>"}
+                  <div style="margin-top:8px;"><a class="m-open-link" href="${focusHref(meta.topic, b.slotKey)}" target="_blank">이론정리2(${esc(meta.topic)}) 해당 위치로 바로 열기 ↗</a></div>
+                </div>
+                <div class="b-pros">
+                  <div class="b-pro is-yes"><b>✅ 넣을 이유</b>${esc(b.pro)}</div>
+                  <div class="b-pro is-no"><b>❌ 뺄 이유</b>${esc(b.con)}</div>
+                </div>
+              </div>
+            </div>`;
+          main.appendChild(card);
+
+          const host = card.querySelector(".ann-host");
+          const chips = [...card.querySelectorAll(".b-qchip")];
+          const hintEl = card.querySelector(".b-kb-hint");
+          let curIdx = 0;
+          let qSeq = 0;
+
+          const selectIdx = async (nextIdx) => {
+            if (!chips.length) return;
+            curIdx = ((nextIdx % chips.length) + chips.length) % chips.length;
+            chips.forEach((x, i) => x.classList.toggle("is-active", i === curIdx));
+            if (hintEl) hintEl.textContent = `← → 키 이동 (${curIdx + 1}/${chips.length})`;
+            const qid = chips[curIdx].dataset.q;
+            const mySeq = ++qSeq;
+            const ann = await getAnn(qid);
+            if (mySeq !== qSeq) return;
+            renderAnnInto(host, qid, ann, b.rels[qid] || null, b.title);
+          };
+
+          card._stepQ = (delta) => {
+            if (chips.length > 1) selectIdx(curIdx + delta);
+          };
+
+          await selectIdx(0);
+
+          card.addEventListener("pointerdown", () => setActiveBCard(card));
+          host.addEventListener("click", () => {
+            const bItems = b.qids.map((q) => ({
+              qid: q,
+              role: effIn ? "c" : "r",
+              rel: (b.rels && b.rels[q]) || null,
+            }));
+            openItemsModal(bItems, curIdx, b.title, b.id);
+          });
+          chips.forEach((btn, idx) => {
+            btn.addEventListener("click", () => {
+              setActiveBCard(card);
+              selectIdx(idx);
+            });
+          });
+        }
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (curMode !== "borderline" || qModal.open) return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const tag = document.activeElement && document.activeElement.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        const target = pickVisibleBCard();
+        if (!target || typeof target._stepQ !== "function") return;
+        if (target.querySelectorAll(".b-qchip").length <= 1) return;
+        e.preventDefault();
+        target._stepQ(e.key === "ArrowRight" ? 1 : -1);
+      });
+
+      const doneBtn = document.getElementById("btn-done-topics");
+      const donePop = document.getElementById("rv-done-pop");
+      const curWorkBtn = document.getElementById("btn-cur-work-topic");
+
+      function closeDonePop() {
+        donePop.classList.remove("is-open");
+        doneBtn.setAttribute("aria-expanded", "false");
+      }
+
+      function renderDoneMenu() {
+        const doneList = Object.values(REVIEW_SETS).filter((x) => x.confirmed);
+        const byEra = new Map();
+        doneList.forEach((x) => {
+          if (!byEra.has(x.era)) byEra.set(x.era, []);
+          byEra.get(x.era).push(x);
+        });
+        let html = "";
+        for (const [era, items] of byEra.entries()) {
+          html += `<div class="rv-done-era">${esc(era)}</div>`;
+          items.forEach((it) => {
+            html += `<button type="button" class="rv-done-item ${it.id === curTopic ? "is-active" : ""}" data-rv-topic="${esc(it.id)}" role="menuitem"><span>${esc(it.short)}</span><span class="d-chk">✓ 확정</span></button>`;
+          });
+        }
+        donePop.innerHTML = html;
+        donePop.querySelectorAll("[data-rv-topic]").forEach((b) => {
+          b.addEventListener("click", () => {
+            closeDonePop();
+            setTopic(b.dataset.rvTopic);
+          });
+        });
+      }
+
+      function syncTopicChrome() {
+        const rs = REVIEW_SETS[curTopic];
+        const doneCount = Object.values(REVIEW_SETS).filter((x) => x.confirmed).length;
+        document.title = `이론정리2 배당 시각 검토 · ${rs.label}`;
+        document.getElementById("rv-topic-badge").textContent = rs.label;
+        document.getElementById("btn-mode-q").textContent = `문항별 보기 (${rs.qids.length})`;
+        document.getElementById("btn-mode-b").textContent = rs.bLabel;
+        document.getElementById("rv-open-t2").href = `index.html#theory2/${rs.id}`;
+
+        const workSet = REVIEW_SETS[ACTIVE_WORK_TOPIC];
+        curWorkBtn.dataset.rvTopic = workSet.id;
+        curWorkBtn.textContent = workSet.short;
+        curWorkBtn.classList.toggle("is-active", curTopic === workSet.id);
+
+        if (rs.confirmed) {
+          doneBtn.textContent = `✓ ${rs.short} ▾`;
+          doneBtn.classList.add("is-active");
+        } else {
+          doneBtn.textContent = `✓ 확정 완료 (${doneCount}) ▾`;
+          doneBtn.classList.remove("is-active");
+        }
+        renderDoneMenu();
+      }
+
+      async function setTopic(topicId) {
+        if (!REVIEW_SETS[topicId]) return;
+        curTopic = topicId;
+        QIDS = REVIEW_SETS[curTopic].qids;
+        BORDERLINE = REVIEW_SETS[curTopic].borderline;
+        curQSet = new Set(QIDS);
+        syncTopicChrome();
+        try {
+          const u = new URL(location.href);
+          u.searchParams.set("topic", curTopic);
+          history.replaceState(null, "", u);
+        } catch (_) {}
+        await setMode(curMode);
+      }
+
+      async function setMode(mode) {
+        curMode = mode;
+        document.querySelectorAll(".rv-mode-btn").forEach((b) => b.classList.toggle("is-active", b.dataset.mode === mode));
+        if (mode === "questions") await renderQuestionsMode();
+        else if (mode === "slots") await renderSlotsMode();
+        else if (mode === "borderline") await renderBorderlineMode();
+      }
+
+      doneBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = !donePop.classList.contains("is-open");
+        donePop.classList.toggle("is-open", open);
+        doneBtn.setAttribute("aria-expanded", String(open));
+      });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".rv-done-wrap")) closeDonePop();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeDonePop();
+      });
+      curWorkBtn.addEventListener("click", () => {
+        closeDonePop();
+        setTopic(curWorkBtn.dataset.rvTopic);
+      });
+      document.querySelectorAll(".rv-mode-btn").forEach((b) => {
+        b.addEventListener("click", () => setMode(b.dataset.mode));
+      });
+
+      syncTopicChrome();
+      setMode("questions");
+    })();
+  </script>
+</body>
+</html>

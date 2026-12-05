@@ -584,3 +584,38 @@ dialog.t2-qp.is-multi {
 .t2-qp-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 @media (max-width: 720px) { .t2-qp-toast { bottom: 118px; } }
 @media (prefers-reduced-motion: reduce) { .t2-qp-toast { transition: none; transform: translate(-50%, 0); } }
+
+/* ---------- 좌우 넘김 화살표를 크고 진하게 ---------- */
+.t2-qp .t2-qp-view { grid-template-columns: 68px minmax(0, 1fr) 68px; }
+.t2-qp.is-multi .t2-qp-view { grid-template-columns: 62px minmax(0, 1fr) 62px; }
+.t2-qp .t2-qp-nav {
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--green);
+  background: var(--green);
+  color: var(--qp-on);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 20%, transparent), 0 6px 16px rgba(0, 0, 0, 0.24);
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+.t2-qp.is-multi .t2-qp-nav { width: 52px; height: 52px; }
+.t2-qp .t2-qp-nav svg { width: 32px; height: 32px; stroke-width: 3.2; }
+.t2-qp .t2-qp-nav:hover:not([aria-disabled="true"]) {
+  color: var(--qp-on);
+  filter: brightness(1.15);
+  transform: scale(1.1);
+}
+.t2-qp .t2-qp-nav:active:not([aria-disabled="true"]) { transform: scale(0.96); }
+.t2-qp .t2-qp-nav:focus-visible { outline: 2px solid var(--ink-primary); outline-offset: 4px; }
+/* 처음·끝: 비어 있는 흐린 동그라미 (누르면 안내가 뜸) */
+.t2-qp .t2-qp-nav[aria-disabled="true"] {
+  border-color: var(--border);
+  background: var(--bg-surface);
+  color: var(--ink-muted);
+  box-shadow: none;
+  opacity: 0.55;
+}
+@media (max-width: 720px) {
+  .t2-qp .t2-qp-view { grid-template-columns: minmax(0, 1fr); }
+  .t2-qp .t2-qp-nav { width: 52px; height: 52px; margin: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .t2-qp .t2-qp-nav { transition: none; } }

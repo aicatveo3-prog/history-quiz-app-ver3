@@ -56,9 +56,10 @@
 
   const ui = {
     view: "home", // 'home' | 'study' | 'result'
-    homeTab: "all", // 'all' | 'units' | 'theory' | 'artifacts' | 'wrong' | 'bookmarks' | 'corpus'
+    homeTab: "all", // 'all' | 'units' | 'theory' | 'theory2' | 'artifacts' | 'wrong' | 'bookmarks' | 'corpus'
     openEraId: null, // currently expanded era accordion in 'units' tab
     theoryId: "03-3", // active theory topic ID
+    theory2Id: null, // active theory2 topic ID (null = follow theoryId or first available)
     artifactEra: "all",
     artifactCat: "all",
     artifactSearch: "",
@@ -79,6 +80,7 @@
   let unitsDb = null;
   let corpusMeta = null;
   let theoryDb = null;
+  let theory2Db = null;
   let artifactsDb = null;
 
   function loadCorpusEra(eraId) {
@@ -295,6 +297,7 @@
     if (ui.view === "home") {
       if (ui.homeTab === "units") return "#units";
       if (ui.homeTab === "theory") return ui.theoryId ? `#theory/${ui.theoryId}` : "#theory";
+      if (ui.homeTab === "theory2") return ui.theory2Id ? `#theory2/${ui.theory2Id}` : "#theory2";
       if (ui.homeTab === "artifacts") return ui.artifactEra && ui.artifactEra !== "all" ? `#artifacts/${ui.artifactEra}` : "#artifacts";
       if (ui.homeTab === "wrong") return "#wrong";
       if (ui.homeTab === "bookmarks") return "#bookmarks";
@@ -358,6 +361,14 @@
         ui.view = "home";
         ui.homeTab = "theory";
         ui.theoryId = availableIds.includes(tid) ? tid : availableIds[0] || "03-3";
+        render();
+      } else if (h === "theory2" || h.startsWith("theory2/")) {
+        const pathOnly = h.split("?")[0];
+        const tid = pathOnly.split("/")[1] || "";
+        const availableIds = theory2Db ? Object.keys(theory2Db.notes || {}) : [];
+        ui.view = "home";
+        ui.homeTab = "theory2";
+        ui.theory2Id = availableIds.includes(tid) ? tid : availableIds[0] || "01-1";
         render();
       } else if (h === "artifacts" || h.startsWith("artifacts/")) {
         const eid = h.split("/")[1] || "all";
@@ -1052,8 +1063,17 @@
     if (ui.homeTab === "theory" && window.KHPT_Theory) {
       return `
         ${renderHeader(false, "t2-header-inner")}
-        <main id="main-content" class="t2-page">
+        <main id="main-content" class="t2-page" data-theory-ver="1">
           ${window.KHPT_Theory.renderPage({ theoryDb, unitsDb, artifactsDb, activeId: ui.theoryId })}
+        </main>
+      `;
+    }
+    // 이론정리2 탭(임시 작업용): js/theory2/* · styles/theory2/* · data/bundle/theory2.js 완전 분리
+    if (ui.homeTab === "theory2" && window.KHPT_Theory2) {
+      return `
+        ${renderHeader(false, "t2-header-inner")}
+        <main id="main-content" class="t2-page" data-theory-ver="2">
+          ${window.KHPT_Theory2.renderPage({ theoryDb: theory2Db, unitsDb, artifactsDb, activeId: ui.theory2Id || ui.theoryId })}
         </main>
       `;
     }
@@ -1299,6 +1319,7 @@
       all: ["학습할 회차를 선택하세요.", "문제를 풀고, 정답을 확인한 뒤 다음 문제로 넘어가세요."],
       units: ["학습할 단원을 선택하세요.", "시대별 10개 대단원, 62개 세부 주제, 특수 테마 4종으로 집중 학습할 수 있습니다."],
       theory: ["기출 완결형 이론정리", "제61~81회 실제 기출 지문·사료·①~⑤ 선지·유물을 빠짐없이 녹여 쉽고 명쾌하게 정리했습니다."],
+      theory2: ["기출 완결형 이론정리2 (임시)", "이론정리 전체 사본에서 자유롭게 개편 작업을 진행하는 임시 탭입니다."],
       artifacts: ["기출 유물 · 문화유산 도감", "유물 문제에 출제된 사진 94점을 개별 추출해 이름·지정 현황·핵심 특징을 한눈에 정리했습니다."],
       wrong: ["틀린 문제를 다시 풀어 보세요.", "21개 회차와 단원 학습에서 틀린 문항이 자동으로 모입니다."],
       bookmarks: ["북마크한 문항을 복습하세요.", "별표로 저장한 핵심 사료와 헷갈리는 문항만 모아 풀 수 있습니다."],
@@ -1335,6 +1356,12 @@
             <div>
               <span class="mode-tab-title">이론정리 <span class="mode-tab-badge">샘플</span></span>
               <span class="mode-tab-sub num">${theoryDb ? `${theoryDb.count} / ${unitsDb ? unitsDb.totalThemes : 62} 주제 · 기출 기반` : "기출 기반 핵심 정리"}</span>
+            </div>
+          </button>
+          <button type="button" class="mode-tab ${ui.homeTab === "theory2" ? "is-active" : ""}" data-action="home-tab" data-tab="theory2">
+            <div>
+              <span class="mode-tab-title">이론정리2 <span class="mode-tab-badge">임시</span></span>
+              <span class="mode-tab-sub num">${theory2Db ? `${theory2Db.count} / ${unitsDb ? unitsDb.totalThemes : 62} 주제 · 작업 사본` : "이론정리 작업 사본"}</span>
             </div>
           </button>
           <button type="button" class="mode-tab ${ui.homeTab === "artifacts" ? "is-active" : ""}" data-action="home-tab" data-tab="artifacts">
@@ -1770,9 +1797,18 @@
     `;
   }
 
+  function syncTheoryStyles() {
+    const isV2 = ui.view === "home" && ui.homeTab === "theory2";
+    const isV1 = ui.view === "home" && ui.homeTab === "theory";
+    document.documentElement.dataset.theoryVer = isV2 ? "2" : isV1 ? "1" : "";
+    document.querySelectorAll('link[data-theory-css="v1"]').forEach((l) => { l.disabled = isV2; });
+    document.querySelectorAll('link[data-theory-css="v2"]').forEach((l) => { l.disabled = !isV2; });
+  }
+
   function render() {
     const app = document.getElementById("app");
     if (!manifest) return;
+    syncTheoryStyles();
     if (ui.view === "home") app.innerHTML = renderHome();
     else if (ui.view === "study") app.innerHTML = renderStudy();
     else if (ui.view === "result") app.innerHTML = renderResult();
@@ -1795,6 +1831,10 @@
         if (target.dataset.tab === "corpus") {
           openCorpusTab(ui.corpusEraId, ui.corpusThemeId, true);
         } else {
+          if (target.dataset.tab === "theory2" && !ui.theory2Id) {
+            const avail = theory2Db ? Object.keys(theory2Db.notes || {}) : [];
+            ui.theory2Id = avail.includes(ui.theoryId) ? ui.theoryId : avail[0] || "01-1";
+          }
           ui.homeTab = target.dataset.tab;
           render();
           syncHash(true);
@@ -1803,6 +1843,13 @@
       case "select-theory":
         ui.homeTab = "theory";
         ui.theoryId = target.dataset.theory;
+        render();
+        syncHash(true);
+        window.scrollTo({ top: 0, behavior: "instant" });
+        break;
+      case "select-theory2":
+        ui.homeTab = "theory2";
+        ui.theory2Id = target.dataset.theory;
         render();
         syncHash(true);
         window.scrollTo({ top: 0, behavior: "instant" });
@@ -2066,6 +2113,7 @@
     unitsDb = window.__KHPT_UNITS__ || null;
     corpusMeta = window.__KHPT_CORPUS_META__ || null;
     theoryDb = window.__KHPT_THEORY__ || null;
+    theory2Db = window.__KHPT_THEORY2__ || null;
     artifactsDb = window.__KHPT_ARTIFACTS__ || null;
     if (!manifest) {
       document.getElementById("app").innerHTML = `<div class="boot-loading">데이터 파일(<code>data/bundle/manifest.js</code>)을 찾지 못했습니다.</div>`;

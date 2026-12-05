@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="../">
+<title>이론정리2 본문 수정 전후 비교 보고서</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/theory2/theory.css?v=20261202-t8">
+<link rel="stylesheet" href="styles/theory2/theory-ann.css?v=20261204-t26">
+<style>
+  :root {
+    --df-bg: #f4f6f2;
+    --df-card: #ffffff;
+    --df-border: #d9e1d6;
+    --df-ink: #16211c;
+    --df-muted: #52635a;
+    --df-green: #165b4c;
+    --df-green-soft: #e6f2ee;
+    --df-red: #b92c25;
+    --df-red-soft: #fdecec;
+    --df-blue: #1d57b8;
+    --df-blue-soft: #e9f1fe;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--df-bg);
+    color: var(--df-ink);
+    font-family: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+    line-height: 1.55;
+  }
+  .df-top {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--df-border);
+    padding: 12px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+  }
+  .df-brand h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .df-brand p {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    color: var(--df-muted);
+  }
+  .df-badge {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--df-green);
+    color: #fff;
+  }
+  .df-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .df-btn {
+    height: 34px;
+    padding: 0 13px;
+    border-radius: 999px;
+    border: 1px solid var(--df-border);
+    background: #fff;
+    color: var(--df-ink);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .df-btn:hover { border-color: var(--df-green); color: var(--df-green); }
+  .df-btn.is-primary {
+    background: var(--df-green);
+    border-color: var(--df-green);
+    color: #fff;
+  }
+  .df-btn.is-primary:hover { filter: brightness(1.06); color: #fff; }
+
+  .df-jump {
+    background: #fff;
+    border-bottom: 1px solid var(--df-border);
+    padding: 9px 22px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .df-jump-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--df-muted);
+  }
+  .df-jump a {
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--df-border);
+    background: #f8faf7;
+    color: var(--df-ink);
+    text-decoration: none;
+  }
+  .df-jump a.is-new {
+    background: var(--df-green-soft);
+    border-color: #96cbb8;
+    color: var(--df-green);
+  }
+  .df-jump a:hover { border-color: var(--df-green); color: var(--df-green); }
+
+  .df-main {
+    max-width: 1720px;
+    margin: 0 auto;
+    padding: 22px 24px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .df-entry {
+    background: var(--df-card);
+    border: 1.5px solid var(--df-border);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(20, 40, 30, 0.05);
+    scroll-margin-top: 90px;
+  }
+  .df-entry.is-latest {
+    border-color: #6ab39a;
+  }
+  .df-head {
+    padding: 15px 22px;
+    background: #f8fbf8;
+    border-bottom: 1px solid var(--df-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .df-entry.is-latest .df-head {
+    background: #e9f6f0;
+    border-bottom-color: #b7e0cf;
+  }
+  .df-num {
+    font-size: 13px;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 8px;
+    background: var(--df-green);
+    color: #fff;
+  }
+  .df-topic-pill {
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #1d4e89;
+    color: #fff;
+  }
+  .df-date {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--df-muted);
+  }
+  .df-title {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--df-ink);
+  }
+  .df-head-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .df-reason {
+    padding: 14px 22px;
+    background: #fbfdfb;
+    border-bottom: 1px solid #e6ece4;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    font-size: 14px;
+  }
+  .df-reason strong {
+    color: var(--df-green);
+  }
+  .df-qtag {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--df-blue-soft);
+    color: var(--df-blue);
+  }
+
+  .df-body {
+    padding: 20px 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* Side-by-side Before / After Grid */
+  .df-part-label {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--df-muted);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .df-part-label span {
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #eef2ec;
+    color: #2f433a;
+    font-size: 11.5px;
+  }
+  .df-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 980px) {
+    .df-grid { grid-template-columns: 1fr; }
+  }
+  .df-col {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1.5px solid var(--df-border);
+    display: flex;
+    flex-direction: column;
+  }
+  .df-col.is-before {
+    border-color: #efc2bf;
+    background: #fffafa;
+  }
+  .df-col.is-after {
+    border-color: #9bd3be;
+    background: #f6fcf9;
+  }
+  .df-col-head {
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .df-col.is-before .df-col-head {
+    background: #fde9e8;
+    color: #9c221b;
+    border-bottom: 1px solid #f2c6c3;
+  }
+  .df-col.is-after .df-col-head {
+    background: #dff4ea;
+    color: #0e523e;
+    border-bottom: 1px solid #b3dfcc;
+  }
+  .df-col-body {
+    padding: 16px 18px;
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+  .df-card-term {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--df-ink);
+    margin: 0 0 8px;
+  }
+  .df-card-lead {
+    margin: 0 0 12px;
+    font-weight: 600;
+    color: #1c2b24;
+  }
+  .df-pts {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .df-pts li strong {
+    color: var(--df-green);
+  }
+  .df-new-block {
+    background: #daf6e8;
+    border: 1px solid #79c7a6;
+    border-radius: 10px;
+    padding: 10px 12px;
+    list-style: none;
+    margin-left: -18px;
+  }
+  .df-new-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #147054;
+    color: #fff;
+    margin-right: 6px;
+    vertical-align: 1px;
+  }
+  del.diff-del {
+    background: #ffd8d6;
+    color: #8f1d17;
+    text-decoration: line-through;
+    padding: 1px 4px;
+    border-radius: 4px;
+  }
+  ins.diff-ins {
+    background: #c5f2dc;
+    color: #0a4735;
+    text-decoration: none;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 4px;
+    box-shadow: inset 0 -1.5px 0 #1f8a5b;
+  }
+  .df-tl-box {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid var(--df-border);
+  }
+  .df-tl-box b { font-size: 13.5px; color: var(--df-green); }
+  .df-tl-box span { font-size: 13.5px; }
+
+  /* Related Question Visual Preview */
+  .df-qref {
+    border-top: 1px dashed var(--df-border);
+    padding-top: 18px;
+  }
+  .df-qref-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(460px, 580px));
+    gap: 16px;
+    margin-top: 10px;
+  }
+  .df-qtile {
+    border: 1px solid var(--df-border);
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .df-qtile-head {
+    padding: 8px 14px;
+    background: #f6f9f5;
+    border-bottom: 1px solid var(--df-border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .df-qtile-body {
+    padding: 12px;
+  }
+  .df-qtile-body .ann-host {
+    width: 100%;
+    min-height: 520px;
+  }
+</style>
+</head>
+<body>
+  <header class="df-top">
+    <div class="df-brand">
+      <h1>📝 이론정리2 본문 수정 전후 비교 보고서 <span class="df-badge" id="df-count">총 6건</span></h1>
+      <p>기출문제 배당 과정에서 학습 완성도를 높이기 위해 <strong>이론정리2</strong> 본문을 보강한 모든 수정 내역을 전·후 나란히 기록합니다. (이론정리1 원본은 미수정)</p>
+    </div>
+    <div class="df-actions">
+      <a class="df-btn" href="tools/theory2-review.html?topic=03-1">← 시각 검토 보고서</a>
+      <a class="df-btn is-primary" href="index.html#theory2/04-5" target="_blank">이론정리2(04-5) 열기 ↗</a>
+    </div>
+  </header>
+
+  <nav class="df-jump" aria-label="수정 이력 바로 이동">
+    <span class="df-jump-label">수정 이력 (최신순)</span>
+    <a href="#diff-6" class="is-new">#6 · 04-5 공민왕 명 대통력 도입(1370) 보강 (최신)</a>
+    <a href="#diff-5">#5 · 02-1 연개소문 당 도사 파견·도교 장려 보강</a>
+    <a href="#diff-4">#4 · 10-1 평양 안동도호부 설치(668) 보강</a>
+    <a href="#diff-3">#3 · 02-1 고구려 유리왕 국내성 천도 보강</a>
+    <a href="#diff-2">#2 · 10-2 통사 철기 화폐(반량전·오수전·화천) 보강</a>
+    <a href="#diff-1">#1 · 10-1 지역사 화순 고인돌 보강</a>
+  </nav>
+
+  <main class="df-main" id="df-main"></main>
+
+  <script src="js/theory2/theory-ann.js?v=20261204-t48"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const DIFF_LOGS = [
+        {
+          id: "diff-6",
+          num: "#6",
+          latest: true,
+          date: "2026-12-04",
+          topic: "04-5",
+          topicName: "몽골 항쟁 · 원 간섭기와 공민왕의 개혁",
+          slotKey: "04-5|def|친원세력숙청과원간섭기구철폐",
+          title: "공민왕 반원 자주 개혁 개념 카드에 ‘명 대통력 도입(1370)’ 보강",
+          trigger: "03-1 경계선 L1 · 제80회 6번 ① ‘새로운 역법으로 대통력을 도입하였다’",
+          reason: "공민왕이 반원 자주 정책의 일환으로 원 연호 사용을 금지하고, 명나라 건국 이후 명의 새 역법인 대통력을 도입(1370)한 사실이 기존 [04-5] 본문에 빠져 있었습니다. 공민왕 개념 카드에 1문장을 보강하고, 80-06 ① 선지를 [04-5] 공민왕과 [05-7] 칠정산(명 대통력 참고) 양쪽에 함께 연결했습니다.",
+          parts: [
+            {
+              area: "04 개념 카드 — 친원 세력 숙청과 원 간섭 기구 철폐 (1356)",
+              beforeHtml: `
+                <ul class="df-pts">
+                  <li><strong>관제 복구와 몽골풍 금지</strong>: 격하되었던 첨의부·4사·밀직사·감찰사를 문종 때의 2성 6부 관제로 복구하고, 원의 연호 사용과 변발·호복 등 몽골풍을 금지해 자주 국가의 위상을 되살렸습니다.</li>
+                </ul>
+              `,
+              afterHtml: `
+                <ul class="df-pts">
+                  <li><strong>관제 복구와 몽골풍 금지 <ins class="diff-ins">· 대통력 도입</ins></strong>: 격하되었던 첨의부·4사·밀직사·감찰사를 문종 때의 2성 6부 관제로 복구하고, 원의 연호 사용과 변발·호복 등 몽골풍을 금지해 자주 국가의 위상을 되살렸습니다. <ins class="diff-ins">이후 명나라가 건국되자 원과의 관계를 청산하며 명의 새 역법인 대통력을 도입했습니다(1370).</ins></li>
+                </ul>
+              `,
+            },
+          ],
+          qRefs: [
+            { qid: "80-06", rel: ["c1"], note: "① 선지 ‘대통력 도입’ [04-5] 공민왕 · [05-7] 칠정산 양쪽 연결" },
+          ],
+        },
+        {
+          id: "diff-5",
+          num: "#5",
+          latest: false,
+          date: "2026-12-04",
+          topic: "02-1",
+          topicName: "고구려의 발전과 대외 항쟁",
+          slotKey: "02-1|def|천리장성축조연개소문정변642과안시성전투",
+          title: "고구려 연개소문 개념 카드에 ‘당 도사 파견 요청 · 도교 장려(643)’ 보강",
+          trigger: "02-6 경계선 K7 · 제70회 5번 ② ‘연개소문이 당에 도사 파견을 요청하였습니다’",
+          reason: "연개소문 정변(642) 직후 보장왕 대에 귀족 세력과 밀착한 불교를 견제하려 당에 도사 파견을 요청하고 도교를 장려한(643) 사실은 정치사와 문화사를 잇는 핵심 기출 포인트입니다. [02-1] 연개소문 개념 카드에 1문장을 자연스럽게 보강하고 70-05 기출을 [02-1]·[02-6] 양쪽에 연결했습니다.",
+          parts: [
+            {
+              area: "03 개념 카드 — 천리장성 축조 · 연개소문 정변(642)과 안시성 전투(645)",
+              beforeHtml: `
+                <ul class="df-pts">
+                  <li><strong>천리장성 축조(631~647)와 연개소문 정변(642)</strong>: 당나라가 사신을 보내 수나라 승전 기념탑(경관)을 허무는 등 압박을 높이자, 영류왕은 부여성에서 비사성에 이르는 천리장성을 쌓아 방어선을 구축했습니다. 영류왕의 대당 유화책에 반발한 장성 축조 감독관 연개소문이 642년 정변을 일으켜 영류왕을 시해하고 보장왕을 세운 뒤 스스로 대막리지가 되어 정권을 장악했습니다.</li>
+                </ul>
+              `,
+              afterHtml: `
+                <ul class="df-pts">
+                  <li><strong>천리장성 축조(631~647)와 연개소문 정변(642)</strong>: 당나라가 사신을 보내 수나라 승전 기념탑(경관)을 허무는 등 압박을 높이자, 영류왕은 부여성에서 비사성에 이르는 천리장성을 쌓아 방어선을 구축했습니다. 영류왕의 대당 유화책에 반발한 장성 축조 감독관 연개소문이 642년 정변을 일으켜 영류왕을 시해하고 보장왕을 세운 뒤 스스로 대막리지가 되어 정권을 장악했습니다. <ins class="diff-ins">집권 직후에는 귀족 세력과 밀착한 불교를 견제하기 위해 당에 도사 파견을 요청하고 도교를 장려했습니다(643).</ins></li>
+                </ul>
+              `,
+            },
+          ],
+          qRefs: [
+            { qid: "70-05", rel: ["c2"], note: "② 선지 ‘연개소문 · 도사 파견 요청’ [02-1]·[02-6] 입체 연결" },
+          ],
+        },
+        {
+          id: "diff-4",
+          num: "#4",
+          latest: false,
+          date: "2026-12-04",
+          topic: "10-1",
+          topicName: "지역사 · 도시 · 지도 탐구",
+          slotKey: "10-1|def|개성송악개주vs평양",
+          title: "지역사 ‘평양’ 개념 카드에 고구려 멸망 직후 ‘안동도호부 설치(668)’ 보강",
+          trigger: "02-3 경계선 H8 · 제71회 8번 지문 ‘평양에 안동도호부를 두어’",
+          reason: "지역사 친숙화 원칙에 따라 ‘평양’이 등장한 고구려 멸망 기출(71-08)을 연결할 때, 기존 장수왕 평양 천도(427)와 고려 서경·근현대 항쟁 사이에 ‘고구려 멸망 직후 당이 평양에 안동도호부를 설치(668)’한 사실까지 함께 기억할 수 있도록 본문·핵심 대비·요약표를 보강했습니다.",
+          parts: [
+            {
+              area: "03 개념 카드 — 개성 (송악 · 개주) vs 평양 (서경 · 서도 · 호경)",
+              beforeHtml: `
+                <ul class="df-pts">
+                  <li><strong>평양 — 고구려 도읍 · 고려 서경 · 근현대 항쟁</strong>: 427년 고구려 장수왕이 천도한 도읍이자, 고려 때는 북진의 전진 기지 서경(서도·호경)으로 중시되어 묘청의 서경 천도 운동(1135), 무신 집권기 유수 조위총의 난(1174), 원 간섭기 동녕부 설치(1270)가 벌어졌습니다. …</li>
+                </ul>
+                <div class="df-tl-box" style="margin-top:10px;">
+                  <b>평양 (서경) 핵심 대비</b>
+                  <span>장수왕 천도 · 묘청 · 조위총 · 동녕부 · 셔먼호 · 을밀대 강주룡</span>
+                </div>
+              `,
+              afterHtml: `
+                <ul class="df-pts">
+                  <li><strong>평양 — 고구려 도읍 · 고려 서경 · 근현대 항쟁</strong>: 427년 고구려 장수왕이 천도한 도읍이자 <ins class="diff-ins">고구려 멸망 직후 당이 안동도호부를 설치(668)한 곳이며,</ins> 고려 때는 북진의 전진 기지 서경(서도·호경)으로 중시되어 묘청의 서경 천도 운동(1135), 무신 집권기 유수 조위총의 난(1174), 원 간섭기 동녕부 설치(1270)가 벌어졌습니다. …</li>
+                </ul>
+                <div class="df-tl-box" style="margin-top:10px;">
+                  <b>평양 (서경) 핵심 대비</b>
+                  <span>장수왕 천도 · <ins class="diff-ins">안동도호부(668)</ins> · 묘청 · 조위총 · 동녕부 · 셔먼호 · 을밀대 강주룡</span>
+                </div>
+              `,
+            },
+            {
+              area: "03 단원 하단 요약표 — 개성 / 평양 행",
+              beforeHtml: `
+                <p style="margin:0;">개성: 만월대·나성·숭양서원·송상 / 평양: 묘청·조위총·동녕부</p>
+              `,
+              afterHtml: `
+                <p style="margin:0;">개성: 만월대·나성·숭양서원·송상 / 평양: <ins class="diff-ins">장수왕 천도·안동도호부·</ins>묘청·조위총·동녕부</p>
+              `,
+            },
+          ],
+          qRefs: [
+            { qid: "71-08", rel: ["s:평양", "s:안동도호부"], note: "지문 ‘평양’ · ‘안동도호부’ 지역사 통사 연결" },
+          ],
+        },
+        {
+          id: "diff-3",
+          num: "#3",
+          latest: false,
+          date: "2026-12-04",
+          topic: "02-1",
+          topicName: "고구려의 발전과 대외 항쟁",
+          slotKey: "02-1|def|유리왕태조왕고국천왕국내성천도와왕위세습진대법",
+          title: "고구려 초기 개념 카드에 ‘유리왕의 국내성 천도(3년)’ 신설 보강",
+          trigger: "02-1 경계선 F6 · 제65회 5번 ① ‘유리왕이 졸본에서 국내성으로 천도하였다’",
+          reason: "기존 이론정리2 본문(01 섹션 도입부 외)에 유리왕 항목이 없어 기출 선지를 연결하기 어려웠습니다. 01 첫 번째 개념 카드와 상단 요약·흐름 연표에 유리왕의 국내성 천도(3년)를 명확히 보강하고, 427년 장수왕 평양 천도와 자연스럽게 구분되도록 정리했습니다.",
+          parts: [
+            {
+              area: "01 개념 카드 (첫 번째 카드)",
+              beforeHtml: `
+                <div class="df-card-term"><del class="diff-del">태조왕 · 고국천왕 — 왕위 세습과 진대법</del></div>
+                <p class="df-card-lead"><del class="diff-del">태조왕 때 계루부 고씨의 독점적 왕위 세습이 자리 잡았고,</del> 고국천왕 때 부자 상속과 빈민 구제 제도인 진대법이 시행되었습니다.</p>
+                <ul class="df-pts">
+                  <li><strong>태조왕과 고국천왕의 내부 정비</strong>: 1세기 후반 태조왕은 5부족 연맹을 통합해 계루부 고씨의 왕위 계승을 확립하고, 함경도 옥저를 복속해 공납을 받으며 요동 방면으로 진출했습니다. 2세기 말 고국천왕은 형제 상속에서 부자 상속으로 왕위 계승을 바꾸고 5부를 행정적 5부로 개편했습니다. 또한 재상 을파소를 등용해 봄에 곡식을 빌려주고 가을에 갚게 하는 빈민 구제 제도인 진대법(194)을 실시해 농민 몰락을 막았습니다.</li>
+                </ul>
+              `,
+              afterHtml: `
+                <div class="df-card-term"><ins class="diff-ins">유리왕 · 태조왕 · 고국천왕 — 국내성 천도와 왕위 세습 · 진대법</ins></div>
+                <p class="df-card-lead"><ins class="diff-ins">유리왕 때 졸본에서 국내성으로 도읍을 옮겨 성장의 기틀을 다졌고,</ins> 태조왕 때 계루부 고씨의 왕위 세습, 고국천왕 때 부자 상속과 빈민 구제 제도인 진대법이 시행되었습니다.</p>
+                <ul class="df-pts">
+                  <li class="df-new-block"><span class="df-new-tag">신설</span><strong>유리왕의 국내성 천도 (3년)</strong>: 고구려 2대 왕인 유리왕은 산악 지대였던 첫 도읍 졸본에서 압록강 중류의 교통 요지인 국내성으로 도읍을 옮겨 대외 팽창과 중앙 집권의 기틀을 마련했습니다. 이후 고구려는 약 400년간 국내성을 수도로 삼다가 427년 장수왕 때 평양으로 천도했습니다.</li>
+                  <li><strong>태조왕과 고국천왕의 내부 정비</strong>: 1세기 후반 태조왕은 5부족 연맹을 통합해 계루부 고씨의 왕위 계승을 확립하고, 함경도 옥저를 복속해 공납을 받으며 요동 방면으로 진출했습니다. 2세기 말 고국천왕은 형제 상속에서 부자 상속으로 왕위 계승을 바꾸고 5부를 행정적 5부로 개편했습니다. 또한 재상 을파소를 등용해 봄에 곡식을 빌려주고 가을에 갚게 하는 빈민 구제 제도인 진대법(194)을 실시해 농민 몰락을 막았습니다.</li>
+                </ul>
+              `,
+            },
+            {
+              area: "상단 3줄 핵심 요약 & 흐름 연표 (첫 항목)",
+              beforeHtml: `
+                <p style="margin:0 0 12px;">주몽이 졸본에서 세운 고구려는 태조왕의 정복 활동과 고국천왕의 부자 상속·진대법, 미천왕의 낙랑군 축출을 거쳐…</p>
+                <div class="df-tl-box">
+                  <b><del class="diff-del">태조왕 · 고국천왕 (1~2세기)</del></b>
+                  <span><del class="diff-del">계루부 세습·옥저 복속 → 부자 상속·을파소 진대법</del></span>
+                </div>
+              `,
+              afterHtml: `
+                <p style="margin:0 0 12px;">주몽이 졸본에서 세우고 <ins class="diff-ins">유리왕이 국내성으로 도읍을 옮긴</ins> 고구려는 태조왕의 정복 활동과 고국천왕의 부자 상속·진대법, 미천왕의 낙랑군 축출을 거쳐…</p>
+                <div class="df-tl-box">
+                  <b><ins class="diff-ins">유리왕 · 태조왕 · 고국천왕 (1~2세기)</ins></b>
+                  <span><ins class="diff-ins">국내성 천도(3) ·</ins> 계루부 세습·옥저 복속 → 부자 상속·진대법</span>
+                </div>
+              `,
+            },
+          ],
+          qRefs: [
+            { qid: "65-05", rel: ["c1", "c4"], note: "① 유리왕 국내성 천도 (‘유리왕’ 파란 네모 추가!) + ④ 고국천왕 진대법 함께 연결" },
+          ],
+        },
+        {
+          id: "diff-2",
+          num: "#2",
+          latest: false,
+          date: "2026-12-02",
+          topic: "10-2",
+          topicName: "제도 · 경제 · 근대 개혁 통사",
+          slotKey: "10-2|clue|명도전반량전오수전화천철기중국교류→해동통보의천은병→상평통보법화→당백전대원군→백동화전환국",
+          title: "통사 화폐 변천에 철기 중국 화폐 ‘반량전 · 오수전 · 화천’ 보강",
+          trigger: "01-2 경계선 C6 · 제80·70·68회 1번 ‘오수전, 화천’ 선지",
+          reason: "기존 10-2 화폐 변천사 개념·사료단서 카드에는 철기 화폐로 ‘명도전’만 적혀 있어, 실제 기출에 반복 출제되는 ‘반량전·오수전·화천’을 함께 명시해 통사 통합본으로 완벽히 연결했습니다.",
+          parts: [
+            {
+              area: "05 사료 단서 & 02 개념 카드 ‘화폐의 변천’",
+              beforeHtml: `
+                <div class="df-card-term"><del class="diff-del">명도전(연 교류)</del> → 해동통보(의천)·은병 → 상평통보(법화) → 당백전(대원군) → 백동화(전환국)</div>
+                <p style="margin:0;">초기 철기 시대 <del class="diff-del">중국 연나라 교류를 보여 주는 명도전</del>을 거쳐, 고려 성종 때 최초의 철전 건원중보…</p>
+              `,
+              afterHtml: `
+                <div class="df-card-term"><ins class="diff-ins">명도전·반량전·오수전·화천(철기 중국 교류)</ins> → 해동통보(의천)·은병 → 상평통보(법화) → 당백전(대원군) → 백동화(전환국)</div>
+                <p style="margin:0;">초기 철기 시대 <ins class="diff-ins">중국과의 교류를 보여 주는 명도전·반량전·오수전·화천</ins>을 거쳐, 고려 성종 때 최초의 철전 건원중보…</p>
+              `,
+            },
+          ],
+          qRefs: [
+            { qid: "80-01", rel: ["c3"], note: "③ 오수전, 화천 선지 연결" },
+          ],
+        },
+        {
+          id: "diff-1",
+          num: "#1",
+          latest: false,
+          date: "2026-12-02",
+          topic: "10-1",
+          topicName: "지역사 · 도시 · 지도 탐구",
+          slotKey: "10-1|trap|전주경기전전주화약vs김제금산사vs부안유형원반계수록vs화순조광조사사",
+          title: "지역사 화순 항목에 ‘고인돌 유네스코 유산’ 보강",
+          trigger: "01-2 경계선 C7 · 제80회 1번 ‘화순 고인돌’ 지문",
+          reason: "지역사 친숙화 원칙에 따라 ‘화순’이 등장한 청동기 기출을 연결할 때, 기존 ‘능주 조광조 유배·사사’ 내용에 더해 ‘화순 고인돌(유네스코 세계유산)’을 함께 익히도록 보강했습니다.",
+          parts: [
+            {
+              area: "! 오답 함정 카드 — 전주 · 김제 · 부안 · 화순",
+              beforeHtml: `
+                <p style="margin:0;">전주(완산주·경기전·풍패지관·전주 화약) ↔ 김제(금산사 견훤 유폐·벽골제) ↔ 부안(유형원 반계수록) ↔ 정읍 태인(최익현·임병찬 무성 서원) ↔ <del class="diff-del">화순 능주(조광조 유배·사사)</del></p>
+              `,
+              afterHtml: `
+                <p style="margin:0;">전주(완산주·경기전·풍패지관·전주 화약) ↔ 김제(금산사 견훤 유폐·벽골제) ↔ 부안(유형원 반계수록) ↔ 정읍 태인(최익현·임병찬 무성 서원) ↔ <ins class="diff-ins">화순(고인돌 유네스코 유산 · 능주 조광조 유배·사사)</ins></p>
+              `,
+            },
+          ],
+          qRefs: [
+            { qid: "80-01", rel: ["s:화순 고인돌"], note: "지문 ‘화순 고인돌’ 지역사 친숙화 연결" },
+          ],
+        },
+      ];
+
+      const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+      const focusHref = (topic, slotKey) => `index.html#theory2/${encodeURIComponent(topic)}?focus=${encodeURIComponent(slotKey)}`;
+      const examHref = (qid) => {
+        const [ex, num] = qid.split("-");
+        return `index.html#exam/${ex}/${Number(num)}`;
+      };
+
+      document.getElementById("df-count").textContent = `총 ${DIFF_LOGS.length}건 수정`;
+      const main = document.getElementById("df-main");
+
+      async function renderAll() {
+        for (const item of DIFF_LOGS) {
+          const sec = document.createElement("section");
+          sec.className = "df-entry" + (item.latest ? " is-latest" : "");
+          sec.id = item.id;
+          sec.innerHTML = `
+            <div class="df-head">
+              <span class="df-num">${esc(item.num)}</span>
+              <span class="df-topic-pill">${esc(item.topic)} ${esc(item.topicName)}</span>
+              <span class="df-title">${esc(item.title)}</span>
+              <div class="df-head-right">
+                <span class="df-date">${esc(item.date)}</span>
+                <a class="df-btn is-primary" style="height:30px;font-size:12px;" href="${focusHref(item.topic, item.slotKey)}" target="_blank">이론정리2(${esc(item.topic)}) 해당 카드 열기 ↗</a>
+              </div>
+            </div>
+            <div class="df-reason">
+              <strong>수정 계기</strong>
+              <span class="df-qtag">${esc(item.trigger)}</span>
+              <span>${esc(item.reason)}</span>
+            </div>
+            <div class="df-body">
+              ${item.parts.map((pt) => `
+                <div>
+                  <div class="df-part-label"><span>수정 위치</span> ${esc(pt.area)}</div>
+                  <div class="df-grid">
+                    <div class="df-col is-before">
+                      <div class="df-col-head"><span>수정 전 (기존 이론정리1 원본)</span><span>Before</span></div>
+                      <div class="df-col-body">${pt.beforeHtml}</div>
+                    </div>
+                    <div class="df-col is-after">
+                      <div class="df-col-head"><span>수정 후 (현재 이론정리2 반영본)</span><span>After</span></div>
+                      <div class="df-col-body">${pt.afterHtml}</div>
+                    </div>
+                  </div>
+                </div>
+              `).join("")}
+              ${item.qRefs && item.qRefs.length ? `
+                <div class="df-qref">
+                  <div class="df-part-label"><span>연결 확인</span> 실제 기출 문제에 반영된 파란 네모 근거</div>
+                  <div class="df-qref-grid"></div>
+                </div>
+              ` : ""}
+            </div>
+          `;
+          main.appendChild(sec);
+
+          if (item.qRefs && item.qRefs.length && window.KHPT_Ann2) {
+            const grid = sec.querySelector(".df-qref-grid");
+            for (const qr of item.qRefs) {
+              const [e, n] = qr.qid.split("-");
+              const tile = document.createElement("div");
+              tile.className = "df-qtile";
+              tile.innerHTML = `
+                <div class="df-qtile-head">
+                  <span>제${e}회 ${Number(n)}번</span>
+                  <span style="font-weight:600;color:var(--df-muted);">${esc(qr.note)}</span>
+                  <a style="margin-left:auto;color:var(--df-green);text-decoration:none;font-size:12px;" href="${examHref(qr.qid)}" target="_blank">기출 풀기 ↗</a>
+                </div>
+                <div class="df-qtile-body"><div class="ann-host"></div></div>
+              `;
+              grid.appendChild(tile);
+              const ann = await window.KHPT_Ann2.load(qr.qid);
+              if (ann) {
+                window.KHPT_Ann2.render(tile.querySelector(".ann-host"), {
+                  ann,
+                  src: `data/assets/${e}/q${n}.webp`,
+                  alt: `제${e}회 ${Number(n)}번`,
+                  rel: qr.rel,
+                  wholeChoice: false,
+                  title: item.title,
+                  mode: "all",
+                  inline: true,
+                });
+              }
+            }
+          }
+        }
+      }
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

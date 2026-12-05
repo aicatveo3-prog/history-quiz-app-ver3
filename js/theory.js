@@ -434,6 +434,7 @@
   // 바탕 해안선: Natural Earth 1:50m 육지 데이터(퍼블릭 도메인)를 이 지도 범위로 잘라 단순화한 것.
   // 발해·신라 경계는 선왕 무렵 최대 영역을 나타낸 대략적인 선입니다(역사 지도마다 조금씩 다름).
   const GEO_LAND = "M735.9,666.0L597.3,666.0L609.1,662.4L614.0,662.7L616.8,666.0L645.8,665.6L656.3,663.6L667.0,658.3L686.0,656.2L699.1,651.2L703.2,652.7L701.7,660.5L703.3,663.0L705.9,664.4L721.6,665.8L735.9,655.7ZM735.9,-60.0L735.9,129.3L730.3,133.6L715.0,157.7L712.8,165.9L702.8,174.9L697.2,184.5L647.1,219.1L633.8,226.2L628.3,226.3L609.2,234.1L604.7,232.7L602.0,227.5L596.1,228.4L589.2,223.4L583.2,223.7L579.0,221.4L571.0,223.0L572.5,201.6L571.3,197.2L558.8,208.8L555.1,210.3L551.6,210.3L553.0,205.7L558.0,199.2L554.8,197.9L548.4,200.7L535.9,216.2L530.4,226.6L525.9,229.7L520.0,238.4L510.5,238.0L502.0,235.6L499.9,236.6L505.5,244.7L500.9,256.4L496.7,259.6L488.7,257.9L478.9,265.0L476.3,270.2L468.6,276.5L462.8,287.7L457.5,293.3L454.3,300.3L454.1,306.3L457.5,312.5L457.8,317.8L455.4,328.6L456.9,340.1L455.3,344.6L438.9,352.5L434.7,356.3L428.6,366.5L421.2,370.3L416.7,374.4L410.5,376.9L406.3,384.1L401.9,388.2L392.6,393.8L383.8,394.0L377.5,396.2L373.2,402.3L359.9,409.1L358.0,414.2L358.9,428.3L357.8,433.4L354.9,431.9L353.3,433.6L351.5,438.2L352.2,443.5L369.5,451.0L377.9,462.1L393.8,475.2L406.8,505.5L426.0,535.4L438.7,559.5L442.4,572.5L444.8,591.5L443.1,597.8L443.5,607.8L441.3,616.6L441.8,632.9L444.2,635.6L449.3,633.0L442.4,666.0L311.8,666.0L317.3,661.7L311.6,659.6L311.7,657.1L321.8,649.8L323.4,643.7L318.8,640.7L320.9,635.2L314.0,626.0L314.3,607.3L311.7,594.3L307.2,596.9L297.9,594.5L297.1,589.6L299.5,583.7L305.6,578.5L309.0,577.9L311.6,575.6L315.7,574.9L320.5,578.4L324.9,579.1L328.7,586.5L329.1,584.2L333.4,579.6L328.7,577.5L323.1,564.4L325.2,558.3L318.9,549.1L319.3,543.0L315.1,533.0L318.1,529.1L306.4,523.3L299.0,526.3L295.2,531.4L292.1,523.8L287.3,523.6L279.6,516.8L276.2,518.2L271.3,527.1L265.3,532.1L261.3,532.6L259.2,525.4L249.9,523.1L244.8,520.1L256.3,512.6L254.6,511.1L245.1,511.3L241.2,509.2L235.4,510.0L231.6,508.3L239.8,502.0L239.9,495.5L244.1,487.1L248.3,482.6L259.0,476.1L270.0,474.9L264.2,471.2L258.6,471.4L252.8,467.7L252.3,463.7L263.5,438.7L261.5,424.4L249.7,420.6L235.3,410.5L233.7,411.5L233.4,416.8L229.2,419.1L225.5,408.6L216.2,401.6L217.5,396.2L216.3,395.3L212.6,400.6L205.4,405.6L190.0,406.6L185.2,403.1L182.0,408.8L171.7,410.2L166.2,414.8L157.6,415.6L154.4,418.8L148.9,420.0L126.4,434.0L117.0,446.8L110.7,452.8L105.4,456.2L97.0,455.8L95.1,458.7L96.7,462.5L95.9,464.1L81.1,467.5L74.2,472.1L71.7,460.8L97.2,449.4L95.0,442.8L103.5,432.8L79.2,432.9L80.3,428.8L78.9,423.3L85.0,418.7L90.0,417.7L88.0,410.7L90.0,405.3L102.7,398.9L120.0,374.6L123.2,366.0L123.7,363.5L119.5,359.9L117.8,354.8L105.2,345.5L104.1,337.6L99.4,345.3L74.7,341.9L63.5,355.0L56.7,360.7L43.7,382.2L4.1,401.8L-4.9,410.9L-10.7,422.4L-12.3,431.5L-20.5,442.7L-26.3,446.0L-39.0,445.4L-44.6,448.3L-44.6,509.8L-31.2,508.4L-25.0,513.4L-21.1,521.7L-20.7,529.4L-18.4,533.9L-22.7,537.6L-24.3,556.1L-17.3,563.9L-9.4,567.7L-2.2,568.5L11.6,566.7L17.2,560.8L17.1,555.0L29.3,546.3L36.2,538.6L33.8,535.3L55.8,526.0L69.1,532.5L76.7,540.0L84.2,541.3L95.4,548.4L109.9,549.3L114.1,544.2L116.3,544.6L119.0,548.6L126.6,551.7L138.3,550.4L141.2,551.8L137.0,556.9L137.7,565.2L131.4,571.9L134.8,575.9L134.6,579.2L126.7,586.1L122.2,585.1L118.7,578.5L108.4,578.4L96.7,585.8L69.3,599.3L66.4,600.2L61.6,597.9L58.5,598.1L57.9,599.5L61.7,603.7L62.2,609.3L60.1,610.5L56.9,608.6L54.0,611.2L52.7,625.9L50.8,628.2L39.9,632.8L37.0,629.4L37.0,622.3L30.4,623.8L26.6,628.9L30.4,635.0L35.1,636.9L24.8,644.3L21.4,651.6L16.3,657.3L9.9,660.7L6.1,666.0L-44.6,666.0L-44.6,-60.0Z";
+  window.KHPT_LAND_NE = GEO_LAND; // 만주까지의 해안선 (theory-eramaps.js 에서도 씀)
 
   const GEO = {
     // [경도, 위도]
@@ -1246,6 +1247,7 @@
     ["all", "회차별 풀기"],
     ["units", "단원별 풀기"],
     ["theory", "이론정리"],
+    ["theory2", "이론정리2"],
     ["artifacts", "유물 도감"],
     ["wrong", "오답 복습"],
     ["bookmarks", "북마크"],
@@ -1253,6 +1255,7 @@
   ];
 
   function renderPage({ theoryDb, unitsDb, artifactsDb, activeId, embed = false }) {
+    if (!embed) restorePageWidth();
     const notesMap = (theoryDb && theoryDb.notes) || {};
     const ids = Object.keys(notesMap);
     if (!ids.length) {
@@ -1525,6 +1528,7 @@
   }
 
   // ================= 화면 폭 조절 (양쪽 끝을 끌어서 넓히기·줄이기, 이 브라우저에 저장) =================
+  const isV2 = () => document.documentElement.dataset.theoryVer === "2";
   const WIDTH_KEY = "khpt_t2_page_width";
   const WIDTH_MIN = 760;
   const WIDTH_MAX = 3200;
@@ -1545,13 +1549,19 @@
     }
   }
 
-  try {
-    const saved = parseInt(localStorage.getItem(WIDTH_KEY), 10);
-    if (saved) setPageWidth(saved, false);
-  } catch (_) {}
+  function restorePageWidth() {
+    try {
+      const saved = parseInt(localStorage.getItem(WIDTH_KEY), 10);
+      if (saved) setPageWidth(saved, false);
+      else rootStyle.removeProperty("--t2-page-max");
+    } catch (_) {}
+  }
+
+  if (!isV2()) restorePageWidth();
 
   let drag = null;
   document.addEventListener("pointerdown", (e) => {
+    if (isV2()) return;
     const h = e.target.closest && e.target.closest(".t2-resize");
     if (!h || e.button !== 0) return;
     const page = h.closest(".t2-page");
@@ -1578,9 +1588,11 @@
   document.addEventListener("pointerup", endDrag);
   document.addEventListener("pointercancel", endDrag);
   document.addEventListener("dblclick", (e) => {
+    if (isV2()) return;
     if (e.target.closest && e.target.closest(".t2-resize")) setPageWidth(null, true);
   });
   document.addEventListener("keydown", (e) => {
+    if (isV2()) return;
     const h = e.target.closest && e.target.closest(".t2-resize");
     if (!h || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
     e.preventDefault();
@@ -1594,6 +1606,7 @@
   const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   document.addEventListener("click", (e) => {
+    if (isV2()) return;
     // 창 바깥(배경)을 누르면 닫기
     if (e.target instanceof HTMLDialogElement && e.target.classList.contains("t2-dialog") && e.target.open) {
       const r = e.target.getBoundingClientRect();
@@ -1661,6 +1674,7 @@
       ticking = true;
       requestAnimationFrame(() => {
         ticking = false;
+        if (isV2()) return;
         const btn = document.querySelector(".t2-top");
         if (btn) btn.hidden = window.scrollY < 700;
       });
@@ -1686,6 +1700,7 @@
     if (!srcPop) {
       srcPop = document.createElement("aside");
       srcPop.className = "t2-src-pop";
+      srcPop.dataset.theoryVer = "1";
       srcPop.setAttribute("role", "dialog");
       srcPop.setAttribute("aria-label", "사료 원문 보기");
       srcPop.hidden = true;
@@ -1784,7 +1799,7 @@
   }
 
   document.addEventListener("mouseover", (e) => {
-    if (isTouchOrNarrow()) return;
+    if (isV2() || isTouchOrNarrow()) return;
     const ref = e.target.closest(".t2-src-ref");
     if (ref && !srcPinned) {
       showSrcPopover(ref, false);
@@ -1792,7 +1807,7 @@
   });
 
   document.addEventListener("mouseout", (e) => {
-    if (isTouchOrNarrow()) return;
+    if (isV2() || isTouchOrNarrow()) return;
     const ref = e.target.closest(".t2-src-ref");
     if (ref && !srcPinned) {
       scheduleHideSrc();
@@ -1800,6 +1815,10 @@
   });
 
   document.addEventListener("click", (e) => {
+    if (isV2()) {
+      if (srcPop && !srcPop.hidden) hideSrcPopover(true);
+      return;
+    }
     const ref = e.target.closest(".t2-src-ref");
     if (ref) {
       e.preventDefault();

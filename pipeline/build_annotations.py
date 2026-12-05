@@ -94,8 +94,39 @@ def load_extra():
             p = [x.strip() for x in raw.split("|")]
             if raw.startswith("#") or len(p) < 3 or not re.match(r"^(s|c[1-5])$", p[1]):
                 continue
-            out.setdefault(p[0], []).append({"at": p[1], "kw": p[2], "note": "-", "extra": True})
+            col = p[4] if len(p) > 4 else ""
+            if col == "연결":  # 이미 있는 표시를 버튼에 연결만 함 (build_badge_assign.py)
+                continue
+            m = {"at": p[1], "kw": p[2], "note": "-", "extra": True}
+            if col:  # 사진 위 좌표를 직접 적음: "x,y,w,h / x,y,w,h"
+                m["rects"] = [[int(v) for v in r.split(",")] for r in col.split("/")]
+            out.setdefault(p[0], []).append(m)
     return out
+
+
+def load_phrases():
+    """phrases.txt → {선지 문장(글자만) 또는 '문제:c번호': [칠할 핵심 구절]}"""
+    out = {}
+    path = os.path.join(SRC, "phrases.txt")
+    if not os.path.exists(path):
+        return out
+    for line in open(path, encoding="utf-8"):
+        if line.startswith("#") or "|" not in line:
+            continue
+        key, kws = [x.strip() for x in line.split("|", 1)]
+        key = key if re.match(r"^\d\d-\d\d:c[1-5]$", key) else nrm(key)
+        out[key] = [k.strip() for k in kws.split(";") if k.strip()]
+    return out
+
+
+def phrase_rects(ws, rng, text, kw):
+    """선지 단어 범위 안에서 핵심 구절의 위치 (선지 표시와 같은 방식)"""
+    score, rects = find_phrase(ws, kw, rng)
+    if score < 0.99:
+        better = find_by_text(ws, rng, text, kw)
+        if better:
+            rects = better
+    return rects or find_by_jamo(ws, rng[0], rng[1], kw)
 
 
 # ---------- OCR 단어 목록 ----------
@@ -318,6 +349,7 @@ def build(era):
     choices, exams = load_choices(), load_exams()
     shared = load_passages()
     extra = load_extra()
+    phrases = load_phrases()
     result, report = {}, []
     # 사진에서 글자를 읽지 못한 곳은 사람이 위치를 지정 ("문제|위치|핵심어": {"r": 문제 사진, "pr": 공통 지문 사진})
     ov_path = os.path.join(SRC, "rect-overrides.json")
@@ -416,6 +448,8 @@ def build(era):
                     rects = find_by_jamo(ws, 0, max(0, first_choice - 1), kw, 0.8)
                     score = 0.85 if rects else 0
             over = overrides.get(f"{qid}|{at}|{kw}") or {}
+            if m.get("rects"):
+                over = {"r": m["rects"]}
             if m.get("extra") and not over and (not rects or score <= 0.5 or m.get("mismatch")):
                 report.append(f"{qid} {at} '{kw}' (더하는 표시) 위치 못 찾음")
                 continue  # 선지 전체를 칠하지 않고 건너뜀
@@ -475,6 +509,50 @@ def build(era):
             report.append(f"{qid}: 찾는 것(a) 메모 없음")
         if not ans_rects:
             report.append(f"{qid}: 정답 선지 줄 위치 못 찾음")
+        # 선지 문장 전체의 줄별 사각형 (배지에서 열었을 때 관련 선지를 통째로 파랗게 칠함)
+        # 계산이 틀린 곳은 사람이 지정 ("문제|c3|줄": {"r": 줄별 사각형})
+        lines = {}
+        for c in range(1, 6):
+            at = f"c{c}"
+            if (choices.get(qid) or {}).get(at, "").startswith("[이미지]"):
+                continue
+            fixed = (overrides.get(f"{qid}|{at}|줄") or {}).get("r") or (fix["L"] if fix and at == ac else None)
+            if fixed:
+                lines[at] = fixed
+            elif at in ch_range:
+                pseudo = [{"at": at, "kw": "", "r": char_rects(ws, *ch_range[at], 0, 10**6)}]
+                snap_rects.snap_marks(qid, pseudo, os.path.join(data_dir, q["image"]))
+                lines[at] = pseudo[0]["r"]
+        result[qid]["cl"] = lines
+        # 선지의 핵심 구절 사각형 (phrases.txt 에 있는 선지만. 있으면 화면은 문장 전체 대신 이것을 칠함)
+        spots = {}
+        for c in range(1, 6):
+            at = f"c{c}"
+            text = (choices.get(qid) or {}).get(at, "")
+            kws = phrases.get(f"{qid}:{at}") or phrases.get(nrm(text))
+            if not kws or at not in lines:
+                continue
+            found = []
+            for kw in kws:
+                over = overrides.get(f"{qid}|{at}|{kw}") or {}
+                rects = over.get("r")
+                if not rects and at in ch_range:
+                    rects = phrase_rects(ws, ch_range[at], text, kw)
+                    if rects:
+                        pseudo = [{"at": at, "kw": kw, "r": rects}]
+                        snap_rects.snap_marks(qid, pseudo, os.path.join(data_dir, q["image"]))
+                        rects = pseudo[0]["r"]
+                        if kw.endswith(")"):  # 위치 계산은 글자만 세므로 닫는 괄호 폭을 더함
+                            x, y, w, h = rects[-1]
+                            rects = rects[:-1] + [[x, y, w + round(h * 0.28), h]]
+                if not rects:
+                    report.append(f"{qid} {at} 핵심 구절 '{kw}' 위치 못 찾음 → 문장 전체를 칠함")
+                    found = None
+                    break
+                found += rects
+            if found:
+                spots[at] = found
+        result[qid]["cp"] = spots
 
     os.makedirs(OUT, exist_ok=True)
     js = "window.__KHPT_ANN__ = Object.assign(window.__KHPT_ANN__ || {}, " + json.dumps(result, ensure_ascii=False, separators=(",", ":")) + ");\n"
