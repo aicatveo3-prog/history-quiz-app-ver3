@@ -1194,7 +1194,7 @@
         : qBadge;
       return `
         <li>
-          <button type="button" class="t2-sheet-topic ${cur ? "is-active" : ""}" data-action="select-theory2" data-theory="${esc(t.id)}" ${cur ? 'aria-current="page"' : ""}>
+          <button type="button" class="t2-sheet-topic ${cur ? "is-active" : ""}" data-action="select-theory" data-theory="${esc(t.id)}" ${cur ? 'aria-current="page"' : ""}>
             <span class="t2-sheet-topic-id num">${esc(t.id)}</span>
             <span class="t2-sheet-topic-name">${esc(t.name)}</span>
             ${tail}
@@ -1248,7 +1248,6 @@
     ["all", "회차별 풀기"],
     ["units", "단원별 풀기"],
     ["theory", "이론정리"],
-    ["theory2", "이론정리2"],
     ["artifacts", "유물 도감"],
     ["wrong", "오답 복습"],
     ["bookmarks", "북마크"],
@@ -1263,7 +1262,7 @@
     const notesMap = (theoryDb && theoryDb.notes) || {};
     const ids = Object.keys(notesMap);
     if (!ids.length) {
-      return `<section class="t2-section"><h2>이론정리2 데이터를 불러오지 못했습니다</h2><p><code>data/bundle/theory2.js</code> 파일을 확인해 주세요.</p></section>`;
+      return `<section class="t2-section"><h2>이론정리 데이터를 불러오지 못했습니다</h2><p><code>data/bundle/theory2.js</code> 파일을 확인해 주세요.</p></section>`;
     }
     const id = notesMap[activeId] ? activeId : ids[0];
     const note = notesMap[id];
@@ -1433,7 +1432,7 @@
         <span class="t2-nb-title"><span class="num">${esc(t.id)}</span> ${esc(t.name)}</span>
         ${ready ? "" : `<span class="t2-nb-state">준비 중</span>`}`;
       return ready
-        ? `<button type="button" class="t2-nb is-${dir}" data-action="select-theory2" data-theory="${esc(t.id)}">${inner}</button>`
+        ? `<button type="button" class="t2-nb is-${dir}" data-action="select-theory" data-theory="${esc(t.id)}">${inner}</button>`
         : `<span class="t2-nb is-${dir} is-pending" aria-disabled="true">${inner}</span>`;
     };
 
@@ -1510,8 +1509,8 @@
       <div class="t2-tabs-wrap">
         <nav class="t2-tabs" aria-label="학습 메뉴">
           ${TABS.map(([tab, label]) =>
-            tab === "theory2"
-              ? `<button type="button" class="t2-tab is-active" aria-current="page" data-action="home-tab" data-tab="theory2">${esc(label)}</button>`
+            tab === "theory"
+              ? `<button type="button" class="t2-tab is-active" aria-current="page" data-action="home-tab" data-tab="theory">${esc(label)}</button>`
               : `<button type="button" class="t2-tab" data-action="home-tab" data-tab="${tab}">${esc(label)}</button>`
           ).join("")}
         </nav>
@@ -1945,4 +1944,5 @@
   }
 
   window.KHPT_Theory2 = { renderPage, freqBadge };
+  window.KHPT_Theory = window.KHPT_Theory2;
 })();

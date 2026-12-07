@@ -8,3 +8,8 @@ __pycache__/
 Thumbs.db
 .DS_Store
 .claude/
+# 로컬 실행 스크립트 (GitHub 미반영)
+한국사_서버실행.bat
+검토보고서_열기.bat
+tools/미리보기_서버_켜기.bat
+tools/run-local-server.py

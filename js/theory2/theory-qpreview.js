@@ -72,7 +72,7 @@
   const stripJosa = (w) => w.replace(/(의|과|와|을|를|은|는|이|가|에|로|으로|에서)$/, "");
 
   function topicInfo() {
-    const m = (location.hash || "").match(/theory2\/(\d{2})-(\d+)/);
+    const m = (location.hash || "").match(/theory2?\/(\d{2})-(\d+)/);
     if (!m) return null;
     const id = `${m[1]}-${m[2]}`;
     let name = "";
