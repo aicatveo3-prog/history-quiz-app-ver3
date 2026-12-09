@@ -1,6 +1,6 @@
 /**
  * 이론정리 본문 글자 크기 조절 슬라이더
- * - 이론정리 화면(.t2-page) 오른쪽 위에 붙어서 스크롤을 내려도 따라다닙니다.
+ * - 본문(.t2-article) 오른쪽 위에 붙어서 스크롤을 내려도 따라다닙니다. 목차 위로는 올라가지 않습니다.
  * - 85% ~ 140% (5% 단위), 이 브라우저에 저장됩니다.
  * - theory.js와 분리된 파일이라 이론정리 화면이 다시 그려질 때마다 자동으로 다시 붙습니다.
  */
@@ -95,12 +95,13 @@
 
   function mount() {
     const page = document.querySelector('.t2-page[data-theory-ver="2"]');
-    if (!page || !page.querySelector(".t2-article")) return;
-    if (page.firstElementChild && page.firstElementChild.classList.contains("t2-fontbar-wrap")) return;
+    const article = page && page.querySelector(".t2-article");
+    if (!article) return;
+    if (article.firstElementChild && article.firstElementChild.classList.contains("t2-fontbar-wrap")) return;
     const old = page.querySelector(".t2-fontbar-wrap");
     if (old) old.remove();
     root.style.setProperty("--t2-user-fz", String(pct / 100));
-    page.prepend(build());
+    article.prepend(build());
   }
 
   // 끄는 중 표시 해제 · 바깥을 누르면 접기

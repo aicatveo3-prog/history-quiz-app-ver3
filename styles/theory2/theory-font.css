@@ -6,10 +6,11 @@
   --t2-fz: var(--t2-user-fz, 1);
 }
 
-/* 스크롤을 내려도 헤더 바로 아래 오른쪽에 붙어 따라다님 (높이 0이라 아래 내용을 밀지 않음) */
+/* 본문 첫머리(제목 카드 오른쪽 위)에서 시작해, 스크롤을 내리면 헤더 바로 아래에 붙어 따라다님.
+   본문 안에 있으므로 위쪽 목차까지는 올라가지 않음. 높이 0이라 아래 내용을 밀지 않음 */
 .t2-fontbar-wrap {
   position: sticky;
-  top: calc(var(--header-h) + 10px);
+  top: calc(var(--header-h) + 5px);
   z-index: 30;
   height: 0;
   display: flex;
@@ -23,7 +24,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  margin-top: 7px;
+  margin: 12px 12px 0 0;
   padding: 5px 5px 5px 6px;
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
@@ -210,6 +211,11 @@
   cursor: default;
 }
 
+/* 바로 뒤의 제목 카드에는 구역 간격을 주지 않음 (막대는 자리를 차지하지 않으므로) */
+.t2-article > .t2-fontbar-wrap + * { margin-top: 0; }
+/* 막대가 본문 칸 안에 있으므로, 연표 노트 패널만큼 비우던 여백(theory-rail.css)은 필요 없음 */
+.t2-page[data-theory-ver="2"] .t2-article > .t2-fontbar-wrap.t2-fontbar-wrap { padding-right: 0; }
+
 /* 좁은 화면: 탭과 겹치지 않게 왼쪽 아래에 떠 있는 작은 막대로 */
 @media (max-width: 720px) {
   .t2-fontbar-wrap {
@@ -222,7 +228,7 @@
     justify-content: flex-start;
   }
   .t2-fontbar {
-    margin-top: 0;
+    margin: 0;
     box-shadow: var(--shadow-md);
     opacity: 0.85;
   }
