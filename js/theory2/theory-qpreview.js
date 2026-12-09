@@ -148,22 +148,12 @@
       }
       return groups;
     }
-    const cmp = badge.closest(".t2-cmp, .t2-art");
+    const cmp = badge.closest(".t2-cmp, .t2-art, .t2-ag-item");
     if (cmp) {
-      const name = cmp.querySelector(".t2-cmp-top b, .t2-art-name");
+      const name = cmp.querySelector(".t2-cmp-top b, .t2-art-name, .t2-ag-name");
       if (name) fromPhrase(name.textContent);
     }
     return groups;
-  }
-
-  // 유물 카드: 유물 DB의 문제 목록 그대로
-  function artifactQuestions(badge) {
-    const box = badge.closest(".t2-art, .t2-cmp, .t2-ag-media, figure");
-    const img = box && box.querySelector("img");
-    const db = window.__KHPT_ARTIFACTS__;
-    if (!img || !db) return null;
-    const art = (db.items || []).find((a) => a.name === img.alt);
-    return art && art.questions && art.questions.length ? art.questions.slice() : null;
   }
 
   function titleFor(badge) {
@@ -177,6 +167,8 @@
       pick({ box: ".t2-clue", name: ".t2-clue-kw" }) ||
       pick({ box: ".t2-sm-row", name: "b" }) ||
       pick({ box: ".t2-sm-head", name: "strong" }) ||
+      pick({ box: ".t2-ag-item", name: ".t2-ag-name" }) ||
+      pick({ box: ".t2-ag-head", name: "span:nth-of-type(2)" }) ||
       pick({ box: ".t2-art", name: ".t2-art-name" }) ||
       pick({ box: ".t2-cmp", name: ".t2-cmp-top b" }) ||
       pick({ box: ".t2-trap-title", name: "strong" }) ||
@@ -188,7 +180,7 @@
   const usable = (badge) =>
     badge.closest('.t2-page[data-theory-ver="2"]') &&
     !badge.closest(SKIP) &&
-    !!badge.closest(".t2-def, .t2-clue, .t2-sm-row, .t2-sm-head, .t2-art, .t2-cmp, .t2-trap-title");
+    !!badge.closest(".t2-def, .t2-clue, .t2-sm-row, .t2-sm-head, .t2-art, .t2-ag-item, .t2-ag-head, .t2-cmp, .t2-trap-title");
 
   let curGroups = []; // 지금 연 배지의 핵심어 (단서 표시에서 관련 것만 고를 때 사용)
   let curRel = null; // 지금 연 배지의 '관련 줄' (badge-map.js 의 m: {문제: ["a","c3","s:단어"]})
@@ -232,9 +224,53 @@
     return null;
   }
 
+  function mergeArtifactEntries(bm, ids) {
+    const coreSet = new Set();
+    const refSet = new Set();
+    const mergedM = {};
+    for (const id of ids) {
+      const e = bm[`art|${id}`];
+      if (!e) continue;
+      for (const q of e.c || []) coreSet.add(q);
+      for (const q of e.r || []) refSet.add(q);
+      if (e.m) {
+        for (const [q, tags] of Object.entries(e.m)) {
+          if (!mergedM[q]) mergedM[q] = [];
+          for (const t of tags || []) {
+            if (!mergedM[q].includes(t)) mergedM[q].push(t);
+          }
+        }
+      }
+    }
+    const qSort = (a, b) => {
+      const [ae, an] = a.split("-").map(Number);
+      const [be, bn] = b.split("-").map(Number);
+      return be !== ae ? be - ae : an - bn;
+    };
+    const c = [...coreSet].sort(qSort);
+    const r = [...refSet].filter((q) => !coreSet.has(q)).sort(qSort);
+    return c.length || r.length ? { c, r, m: mergedM, img: true } : null;
+  }
+
   function lookupMapped(badge, topic) {
     const bm = window.__KHPT_BADGE_MAP2__;
     if (!bm) return null;
+    // 유물 도감 개별 카드(.t2-ag-item / .t2-art) 및 이미지 선지 비교 카드(.t2-cmp.is-visual)
+    const artHolder = badge.closest("[data-art-id]");
+    if (artHolder) {
+      const aid = artHolder.getAttribute("data-art-id");
+      const artKey = aid ? `art|${aid}` : "";
+      if (artKey && Object.prototype.hasOwnProperty.call(bm, artKey)) return bm[artKey];
+    }
+    // 유물 계통 그룹 헤더(.t2-ag-head)
+    const artGroup = badge.closest("[data-art-ids]");
+    if (artGroup) {
+      const ids = String(artGroup.getAttribute("data-art-ids") || "")
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      if (ids.length) return mergeArtifactEntries(bm, ids);
+    }
     const key = badgeKeyFor(badge, topic);
     if (!key || !Object.prototype.hasOwnProperty.call(bm, key)) return null;
     const cmp = badge.closest(".t2-cmp");
@@ -676,7 +712,7 @@
       b.classList.add(`lv-${lv}`);
       const card = b.closest(".t2-def, .t2-clue");
       if (card) card.classList.toggle("is-hot", lv === 3);
-      const isCompact = !!b.closest(".t2-sm-row, .t2-cmp, .t2-art");
+      const isCompact = !!b.closest(".t2-sm-row, .t2-cmp, .t2-art, .t2-ag-item, .t2-ag-head");
       const hotEl = b.querySelector(".t2-freq-hot");
       if (lv === 3 && !isCompact && !hotEl && numEl) {
         numEl.insertAdjacentHTML("afterend", '<span class="t2-freq-hot">최다</span>');

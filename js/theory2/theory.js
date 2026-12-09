@@ -151,10 +151,18 @@
     const set = new Set();
     for (const c of note.clues || []) {
       String(c.keyword)
-        .split(/\s*·\s*|[『』「」]/)
+        .split(/\s*(?<!\d)·\s*|\s*·(?!\d)\s*|[『』「」]/) // 5·16처럼 숫자 사이 가운뎃점은 날짜 이름이라 자르지 않음
         .map((k) => k.trim())
         .filter((k) => k.length >= 2)
-        .forEach((k) => set.add(k));
+        .forEach((k) => {
+          set.add(k);
+          // 날짜가 든 이름은 줄여 쓴 모양도 칠함: 제주 4·3 사건 → 4·3 사건, 제주 4·3 / 10·26 사태 → 10·26
+          const m = k.match(/제?\d+·\d+차?/);
+          if (!m) return;
+          set.add(k.slice(m.index));
+          const head = k.slice(0, m.index + m[0].length);
+          if (head.indexOf("·") >= 2) set.add(head); // 5·16처럼 앞이 한 글자면 날짜만으로는 칠하지 않음
+        });
     }
     // 두 글자 키워드(황후·인안 등)는 '효의황후'처럼 다른 낱말 속에 섞인 경우는 강조하지 않음
     const kws = [...set]
@@ -412,7 +420,7 @@
             const shortName = art.name.replace(/^발해\s+/, "");
             const points = (art.examPoints || []).slice(0, 2);
             return `
-              <div class="t2-art" role="listitem">
+              <div class="t2-art" role="listitem" data-art-id="${esc(art.id)}">
                 <span class="t2-art-stage">
                   <img src="data/${esc(art.image)}" width="${art.width}" height="${art.height}" loading="lazy" decoding="async" alt="${esc(art.name)}">
                 </span>
@@ -1008,8 +1016,9 @@
         ${groups
           .map((g) => {
             const gQs = collectGroupQs(g);
+            const gArtIds = [...new Set(g.items.filter((it) => it.art && it.art.id).map((it) => it.art.id))];
             const headBtn = gQs.length
-              ? `<span class="t2-ag-quiz-zero">${freqBadge(0, { compact: true })}</span>`
+              ? `<span class="t2-ag-quiz-zero" data-art-ids="${esc(gArtIds.join(","))}">${freqBadge(0, { compact: true })}</span>`
               : "";
             return `
               <section class="t2-ag-group tone-${g.tone}" aria-label="${esc(g.title)}">
@@ -1021,8 +1030,9 @@
                       const qLink = hasQs
                         ? `${freqBadge(0, { compact: true })}`
                         : "";
+                      const artAttr = it.art && it.art.id ? ` data-art-id="${esc(it.art.id)}"` : "";
                       return `
-                        <li class="t2-ag-item ${it.art || (it.text && ((it.text.photo && it.text.photo.src) || (it.text.diagram && DIAGRAMS[it.text.diagram]))) ? "has-photo" : ""}"${qAttr(it)}>
+                        <li class="t2-ag-item ${it.art || (it.text && ((it.text.photo && it.text.photo.src) || (it.text.diagram && DIAGRAMS[it.text.diagram]))) ? "has-photo" : ""}"${qAttr(it)}${artAttr}>
                           ${media(it)}
                           <div class="t2-ag-top">
                             <strong class="t2-ag-name">${esc(it.name)}</strong>
@@ -1087,15 +1097,16 @@
                 }
               }
               const art = visualMode ? matched[i] : null;
-              if (!freqHtml && art && art.appearanceCount) {
+              if (!freqHtml && art && (art.appearanceCount || (art.questions && art.questions.length))) {
                 freqHtml = freqBadge(0, { compact: true });
               }
               if (visualMode) {
                 const thumb = art
                   ? `<span class="t2-cmp-thumb"><img src="data/${esc(art.image)}" width="${art.width}" height="${art.height}" loading="lazy" decoding="async" alt="${esc(art.name)}"></span>`
                   : `<span class="t2-cmp-thumb is-empty" aria-hidden="true"></span>`;
+                const artAttr = art && art.id ? ` data-art-id="${esc(art.id)}"` : "";
                 return `
-                  <div class="t2-cmp is-visual ${i === 0 ? "is-self" : ""}" role="listitem">
+                  <div class="t2-cmp is-visual ${i === 0 ? "is-self" : ""}" role="listitem"${artAttr}>
                     ${thumb}
                     <div class="t2-cmp-info">
                       <span class="t2-cmp-top"><b>${esc(it.main)}</b>${freqHtml}</span>
@@ -1402,7 +1413,7 @@
               ${c.era ? `<div class="t2-clue-era num">${esc(c.era)}</div>` : ""}
               <div class="t2-clue-head">
                 <div class="t2-clue-kw">${String(c.keyword)
-                  .split(/\s*·\s*/)
+                  .split(/\s*(?<!\d)·\s*|\s*·(?!\d)\s*/) // 5·16 같은 날짜 이름은 한 덩어리
                   .map((k) => `<span>${hlSrcOnly(k, { zone: "clues" })}</span>`)
                   .join('<i aria-hidden="true">·</i>')}</div>
                 ${c.freq != null ? freqBadge(c.freq, { compact: false }) : ""}
