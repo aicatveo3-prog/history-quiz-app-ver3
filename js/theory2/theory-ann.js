@@ -8827,13 +8827,18 @@
       body += slice(cuts[cuts.length - 1], h);
     }
 
-    host.innerHTML = `<div class="ann-inline"><div class="ann-sheet${lay.cells ? " is-pic" : ""}">${body}</div></div>`;
+    host.innerHTML = `<div class="ann-inline${opts.mobile ? " is-mobile-scroll" : ""}"><div class="ann-sheet${lay.cells ? " is-pic" : ""}">${body}</div></div>`;
     const scroller = host.firstElementChild;
     const sheet = scroller.firstElementChild;
 
     // 선지 해설은 기본적으로 문장 오른쪽에 두되, 사진 오른쪽 밖으로 길게 넘치는 해설만 해당 선지 아래 줄로 자동 줄바꿈
     const tips = [...sheet.querySelectorAll(".ann-tip")];
     const doFit = () => {
+      if (opts.mobile) {
+        sheet.style.left = "0px";
+        sheet.style.width = "100%";
+        return;
+      }
       const bw = scroller.clientWidth;
       const bh = scroller.clientHeight;
       if (!bw || !bh) return;
@@ -8880,7 +8885,7 @@
     return marks.length;
   }
 
-  // 공통 지문 문제: 왼쪽에 지문 사진(단서 형광펜), 오른쪽에 문제 사진(해설) — 스크롤 없이 나란히
+  // 공통 지문 문제: PC는 지문 | 문제 나란히, 모바일은 지문 위 · 문제 아래 세로 스크롤
   function renderShared(host, opts, marks, rel) {
     const sh = opts.ann.lay.shared;
     const pct = (v, t) => `${((v / t) * 100).toFixed(3)}%`;
@@ -8893,9 +8898,17 @@
           `<span class="ann-hl${isR ? " is-rel" : ""}" style="left:${pct(x, sh.w)};top:${pct(y - 3, sh.h)};width:${pct(rw, sh.w)};height:${pct(rh + 6, sh.h)}"></span>`
       )
       .join("");
-    host.innerHTML = `<div class="ann-shared"><div class="ann-passage" style="aspect-ratio:${sh.w}/${sh.h};width:min(46cqw, calc(100cqh * ${sh.w / sh.h}))"><img src="${esc(sh.src)}" alt="${esc(`${opts.alt || ""} 공통 지문`)}" decoding="async">${over}</div><div class="ann-host ann-qside"></div></div>`;
+    const passStyle = opts.mobile
+      ? `aspect-ratio:${sh.w}/${sh.h};width:100%`
+      : `aspect-ratio:${sh.w}/${sh.h};width:min(46cqw, calc(100cqh * ${sh.w / sh.h}))`;
+    host.innerHTML = `<div class="ann-shared${opts.mobile ? " is-mobile-stack" : ""}"><div class="ann-passage" style="${passStyle}"><img src="${esc(sh.src)}" alt="${esc(`${opts.alt || ""} 공통 지문`)}" decoding="async">${over}</div><div class="ann-host ann-qside"></div></div>`;
     const side = host.querySelector(".ann-qside");
-    if (marks.length) return renderInline(side, opts, marks, rel);
+    if (marks.length) {
+      const nextOpts = opts.mobile
+        ? { ...opts, ann: { ...opts.ann, lay: { ...opts.ann.lay, below: true } } }
+        : opts;
+      return renderInline(side, nextOpts, marks, rel);
+    }
     side.innerHTML = `<img class="ann-qplain" src="${esc(opts.src)}" alt="${esc(opts.alt || "")}" decoding="async">`;
     return 0;
   }
@@ -8961,9 +8974,15 @@
     const rel = relOf(marks, marks.length ? opts.rel : null);
     rel.lines = marks.length ? wholeLines(opts) : {};
     const wide = window.matchMedia("(min-width: 721px)").matches;
-    if (opts.inline && ann && ann.lay && wide) {
-      if (ann.lay.shared) return renderShared(host, opts, marks, rel); // 해설을 꺼도 두 칸 유지
-      if (marks.length) return (opts.compact ? renderCompact : renderInline)(host, opts, marks, rel);
+    if (opts.inline && ann && ann.lay) {
+      if (ann.lay.shared) return renderShared(host, { ...opts, mobile: !wide }, marks, rel); // 해설을 꺼도 공통 지문 유지
+      if (marks.length) {
+        if (!wide) {
+          const mobileOpts = { ...opts, mobile: true, ann: { ...ann, lay: { ...ann.lay, below: true } } };
+          return renderInline(host, mobileOpts, marks, rel);
+        }
+        return (opts.compact ? renderCompact : renderInline)(host, opts, marks, rel);
+      }
     }
     const w = (ann && ann.w) || opts.w || 814;
     const h = (ann && ann.h) || opts.h || 1000;

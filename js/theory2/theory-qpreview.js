@@ -481,7 +481,7 @@
     if (!window.KHPT_Ann2) return;
     window.KHPT_Ann2.load(it.id).then((ann) => {
       if (!ann || seq !== drawSeq || !dlg.open) return;
-      if (it.shared && !(ann.lay && ann.lay.shared && window.matchMedia("(min-width: 721px)").matches)) return;
+      if (it.shared && !(ann.lay && ann.lay.shared)) return;
       const modeBar = dlg.querySelector(".t2-qp-mode");
       modeBar.hidden = false;
       modeBar.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === annMode)));
@@ -601,9 +601,13 @@
     WHEEL.turned = now;
   }
 
-  // 창 폭이 바뀌어 놓을 수 있는 문제 수가 달라지면 다시 그림
+  // 창 폭이 바뀌어 놓을 수 있는 문제 수나 PC/모바일 전환(720px 경계)이 달라지면 다시 그림
+  let lastWide = window.matchMedia("(min-width: 721px)").matches;
   window.addEventListener("resize", () => {
-    if (dlg && dlg.open && cur >= 0 && colsNow() !== shown) showOne(cur);
+    const nowWide = window.matchMedia("(min-width: 721px)").matches;
+    const modeChanged = nowWide !== lastWide;
+    lastWide = nowWide;
+    if (dlg && dlg.open && cur >= 0 && (colsNow() !== shown || modeChanged)) showOne(cur);
   });
 
   async function open(badge) {

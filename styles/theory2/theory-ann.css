@@ -618,3 +618,117 @@
     column-gap: 14px;
   }
 }
+
+/* ================= 모바일(≤720px) 인라인 해설 최적화 =================
+   PC와 동일한 '사진 벌려 끼우기' 해설을 가로 100% 맞춤 + 세로 스크롤로 표시 */
+@media (max-width: 720px) {
+  .t2-qp:has(.ann-inline),
+  .t2-qp:has(.ann-shared.is-mobile-stack) {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+  .t2-qp:has(.ann-inline) .t2-qp-head,
+  .t2-qp:has(.ann-shared.is-mobile-stack) .t2-qp-head {
+    padding: 8px 10px 8px 14px;
+  }
+  .t2-qp:has(.ann-inline) .t2-qp-titles,
+  .t2-qp:has(.ann-shared.is-mobile-stack) .t2-qp-titles {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+  }
+  .t2-qp:has(.ann-inline) .t2-qp-titles strong,
+  .t2-qp:has(.ann-shared.is-mobile-stack) .t2-qp-titles strong {
+    max-width: none;
+  }
+  .t2-qp:has(.ann-inline) .t2-qp-view,
+  .t2-qp:has(.ann-shared.is-mobile-stack) .t2-qp-view {
+    padding: 6px;
+    gap: 6px;
+  }
+  .t2-qp:has(.ann-inline) .t2-qp-imgs,
+  .t2-qp:has(.ann-shared.is-mobile-stack) .t2-qp-imgs {
+    padding: 4px;
+    overflow: hidden;
+  }
+  .t2-qp-imgs.is-ann .ann-host {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+  .ann-inline.is-mobile-scroll {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+  .ann-inline.is-mobile-scroll .ann-sheet {
+    width: 100% !important;
+    margin: 0 auto;
+    padding-bottom: 14px;
+  }
+  .ann-inline.is-mobile-scroll .ann-sheet > * {
+    font-size: clamp(11.5px, 3.15cqw, 14px);
+    line-height: 1.42;
+  }
+  .ann-inline.is-mobile-scroll .ann-sheet.is-pic > * {
+    font-size: clamp(10px, 3.05cqw, 13.5px);
+    line-height: 1.28;
+  }
+  .ann-inline.is-mobile-scroll .ann-band {
+    padding: 6px 8px 8px 14px;
+    gap: 5px;
+  }
+  .ann-inline.is-mobile-scroll .ann-line {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+  .ann-inline.is-mobile-scroll .ann-under {
+    padding: 3px 8px 6px 26px;
+  }
+  .ann-inline.is-mobile-scroll .ann-under .ann-tip {
+    gap: 0.35em;
+  }
+  .ann-inline.is-mobile-scroll .ann-tip b {
+    padding: 0.08em 0.42em;
+  }
+  .ann-inline.is-mobile-scroll .ann-capline .ann-arrow {
+    margin-top: 0.52em;
+  }
+  /* 공통 지문 문제: 지문 위 → 문제 + 인라인 해설 아래 단일 세로 스크롤 */
+  .ann-shared.is-mobile-stack {
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    container-type: normal;
+    padding-bottom: 14px;
+  }
+  .ann-shared.is-mobile-stack .ann-passage {
+    width: 100% !important;
+    align-self: stretch;
+  }
+  .ann-shared.is-mobile-stack .ann-qside {
+    flex: none;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .ann-shared.is-mobile-stack .ann-inline.is-mobile-scroll {
+    overflow: visible;
+    height: auto;
+  }
+  .ann-shared.is-mobile-stack .ann-qside > img.ann-qplain {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+}
